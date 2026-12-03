@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>短剧投放系统</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles/main.css?v=20261120a" />
+    <link rel="stylesheet" href="styles/main.css?v=20261202a" />
     <link rel="stylesheet" href="styles/theme-antd.css?v=20261009a" />
     <link rel="stylesheet" href="styles/multi-select.css" />
   </head>
@@ -1525,9 +1525,11 @@
                           <th>操作</th>
                         </tr>
                       </thead>
-                      <!-- 测出状态规则：
+                      <!-- 测出状态规则（首测投放优化后口径）：
                            1) AI素材 >= 50（含等于 50）→ 测试中，并开始 3 天测试期
-                           2) 3 天测试期内按控损结果回写 → 测出 / 未测出；3 天结束仍未达标 → 未测出 -->
+                           2) 3 天测试期内按控损结果回写 → 测出 / 未测出；3 天结束仍未达标 → 未测出
+                           3) AI原片与素材复刻各【有且仅有一轮】首测机会；先投放方测出/未测出/测试中任一状态，后推送方均投放
+                           4) 后推送方投放时：短剧测出/测试中保持不变，未测出更新为测试中；先投放方测试中时测试期顺延 3 天 -->
                       <tbody>
                         <tr>
                           <td><input type="checkbox" class="ai-drama-row-checkbox" onchange="updateAiDramaSelectedCount()" /></td>
@@ -1549,9 +1551,9 @@
                             <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1</div>
                           </td>
                           <td data-col="test-status"><span class="tag tag-success">测出</span></td>
-                          <!-- AI素材列：主数字=AI素材总数（AI原片+素材复刻+素材追加三者之和）；小字一行展示三类数量；「素材追加 N」仅在测出状态展示（测出未收到追加素材时显示 0），测试中/未测出不展示该行（四期 R9）；点击打开素材信息弹框按类型分组展示 -->
+                          <!-- AI素材列：主数字=AI素材总数（AI原片+素材复刻+素材追加三者之和）；小字一行展示三类数量，素材类型按各自测试状态标色：橙=测试中、绿=测出、灰=未测出（首测投放优化 R5；素材追加不参与首测、不标色）；「素材追加 N」仅在测出状态展示（测出未收到追加素材时显示 0），测试中/未测出不展示该行（四期 R9）；点击打开素材信息弹框按类型分组展示 -->
                           <td><span class="link" title="查看素材信息" onclick="openAiMaterialBreakdown('短剧1')">145</span>
-                            <div class="ai-created-est">AI原片 90 / 素材复刻 35 / 素材追加 20</div>
+                            <div class="ai-created-est"><span class="ai-mat-hit">AI原片 90</span> / <span class="ai-mat-hit">素材复刻 35</span> / 素材追加 20</div>
                           </td>
                           <td>2026-10-20 12:30:00</td>
                           <td><span class="link" onclick="drillAiDramaToScope('standard', '5001')">2026-10-20 10:30:00</span></td>
@@ -1573,8 +1575,8 @@
                           <td>5003</td>
                           <td>
                             <div class="drama-switch-cell">
-                              <label class="toggle-switch is-disabled" title="未测出状态不支持开启">
-                                <input type="checkbox" disabled onchange="toggleAiDramaTask(this)" />
+                              <label class="toggle-switch" title="控制该执行记录是否继续执行（短剧测试 + 新素材投放）">
+                                <input type="checkbox" checked onchange="toggleAiDramaTask(this)" />
                                 <span class="toggle-slider"></span>
                               </label>
                             </div>
@@ -1587,9 +1589,9 @@
                             <span>任务2</span>
                             <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 2</div>
                           </td>
-                          <td data-col="test-status"><span class="tag tag-default">未测出</span></td>
-                          <td><span class="link" title="查看素材信息" onclick="openAiMaterialBreakdown('短剧3')">95</span>
-                            <div class="ai-created-est">AI原片 95 / 素材复刻 0</div>
+                          <td data-col="test-status"><span class="tag tag-warning">测试中</span></td>
+                          <td><span class="link" title="查看素材信息" onclick="openAiMaterialBreakdown('短剧3')">107</span>
+                            <div class="ai-created-est"><span class="ai-mat-miss">AI原片 95</span> / <span class="ai-mat-testing">素材复刻 12</span></div>
                           </td>
                           <td>2026-10-20 11:20:00</td>
                           <td><span class="link" onclick="drillAiDramaToScope('standard', '5003')">2026-10-20 08:10:00</span></td>
@@ -1601,6 +1603,8 @@
                           </td>
                           <td>
                             <div class="row-actions">
+                              <!-- 重新投放：仅「测试中」状态展示；标准/全域均报错时系统自动选账户新增投放记录 -->
+                              <button class="row-action-btn redeploy-btn" onclick="retryAiDramaRedeploy('5003', '任务2', '短剧3')">重新投放</button>
                               <button class="row-action-btn" onclick="openAiExecLogDrawer('短剧3', '1003', '任务2')">日志</button>
                             </div>
                           </td>
@@ -1624,9 +1628,9 @@
                             <span>任务2</span>
                             <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 2</div>
                           </td>
-                          <td data-col="test-status"><span class="tag tag-warning">测试中</span></td>
+                          <td data-col="test-status"><span class="tag tag-success">测出</span></td>
                           <td><span class="link" title="查看素材信息" onclick="openAiMaterialBreakdown('短剧4')">120</span>
-                            <div class="ai-created-est">AI原片 95 / 素材复刻 25</div>
+                            <div class="ai-created-est"><span class="ai-mat-hit">AI原片 95</span> / <span class="ai-mat-testing">素材复刻 25</span></div>
                           </td>
                           <td>2026-10-20 11:00:00</td>
                           <td><span class="link" onclick="drillAiDramaToScope('standard', '5004')">2026-10-20 07:30:00</span></td>
@@ -1638,8 +1642,6 @@
                           </td>
                           <td>
                             <div class="row-actions">
-                              <!-- 重新投放：仅「测试中」状态展示；标准/全域均报错时系统自动选账户新增投放记录 -->
-                              <button class="row-action-btn redeploy-btn" onclick="retryAiDramaRedeploy('5004', '任务2', '短剧4')">重新投放</button>
                               <button class="row-action-btn" onclick="openAiExecLogDrawer('短剧4', '1004', '任务2')">日志</button>
                             </div>
                           </td>
@@ -1666,7 +1668,7 @@
                           <td data-col="test-status"><span class="tag tag-success">测出</span></td>
                           <!-- 测出但尚未接收到追加素材：展示「素材追加 0」 -->
                           <td><span class="link" title="查看素材信息" onclick="openAiMaterialBreakdown('短剧5')">67</span>
-                            <div class="ai-created-est">AI原片 55 / 素材复刻 12 / 素材追加 0</div>
+                            <div class="ai-created-est"><span class="ai-mat-hit">AI原片 55</span> / <span class="ai-mat-miss">素材复刻 12</span> / 素材追加 0</div>
                           </td>
                           <td>2026-10-21 10:15:00</td>
                           <td><span class="link" onclick="drillAiDramaToScope('standard', '5005')">2026-10-21 09:30:00</span></td>
@@ -1679,6 +1681,43 @@
                           <td>
                             <div class="row-actions">
                               <button class="row-action-btn" onclick="openAiExecLogDrawer('短剧5', '1005', '任务3')">日志</button>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td><input type="checkbox" class="ai-drama-row-checkbox" onchange="updateAiDramaSelectedCount()" /></td>
+                          <td>5006</td>
+                          <td>
+                            <div class="drama-switch-cell">
+                              <label class="toggle-switch is-disabled" title="未测出状态不支持开启">
+                                <input type="checkbox" disabled onchange="toggleAiDramaTask(this)" />
+                                <span class="toggle-slider"></span>
+                              </label>
+                            </div>
+                          </td>
+                          <td>
+                            <span class="link" onclick="drillAiDramaToAccount('5006')">短剧6</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1006</div>
+                          </td>
+                          <td>
+                            <span>任务3</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 3</div>
+                          </td>
+                          <td data-col="test-status"><span class="tag tag-default">未测出</span></td>
+                          <td><span class="link" title="查看素材信息" onclick="openAiMaterialBreakdown('短剧6')">62</span>
+                            <div class="ai-created-est"><span class="ai-mat-miss">AI原片 50</span> / <span class="ai-mat-miss">素材复刻 12</span></div>
+                          </td>
+                          <td>2026-10-21 10:40:00</td>
+                          <td><span class="link" onclick="drillAiDramaToScope('standard', '5006')">2026-10-21 09:30:00</span></td>
+                          <td><span class="link" onclick="drillAiDramaToScope('global', '5006')">2026-10-21 10:00:00</span></td>
+                          <td>小C</td>
+                          <td>
+                            2026-10-21 09:00:00
+                            <div class="ai-created-est"><span title="预估投放时间">预</span> 2026-10-21 09:00:00</div>
+                          </td>
+                          <td>
+                            <div class="row-actions">
+                              <button class="row-action-btn" onclick="openAiExecLogDrawer('短剧6', '1006', '任务3')">日志</button>
                             </div>
                           </td>
                         </tr>
@@ -1861,7 +1900,7 @@
                   </div>
 
                   <div class="pagination">
-                    <span class="pagination-info">共 3 条</span>
+                    <span class="pagination-info">共 5 条</span>
                     <div class="pagination-pages">
                       <button class="page-btn" onclick="changePage('prev')">&lt;</button>
                       <button class="page-btn active" onclick="changePage(1)">1</button>
@@ -4299,6 +4338,15 @@
                             <td>admin</td>
                             <td></td>
                           </tr>
+                          <tr>
+                            <td>2026-11-12 10:00:35</td>
+                            <td>测剧状态</td>
+                            <td>--</td>
+                            <td><span class="link">未测出 → 测试中</span></td>
+                            <td>（素材复刻）后推送投放，短剧测出状态由未测出更新为测试中（首测优化：先投放方任一状态后推送方均投放）</td>
+                            <td>admin</td>
+                            <td></td>
+                          </tr>
                           <!-- 「素材更新」类型实际为追加素材留痕，已统一迁移至「追加日志」页签；执行日志不再保留该类型 -->
                           <!-- 素材复刻示例：测出后追加投放的执行日志，说明最前面带素材类型标注（素材复刻） -->
                           <tr>
@@ -4344,7 +4392,7 @@
                     </div>
                   </div>
                   <div class="pagination" style="justify-content: flex-end;">
-                    <span class="pagination-info">共 10 条</span>
+                    <span class="pagination-info">共 11 条</span>
                     <div class="pagination-pages">
                       <button class="page-btn" onclick="changePage('prev')">&lt;</button>
                       <button class="page-btn active" onclick="changePage(1)">1</button>
@@ -5289,7 +5337,456 @@
             </div>
           </div>
 
-          <!-- ===== 全域推广 · 半自动投放 ===== -->
+          <!-- ===== 全域推广 · 素材更新 ===== -->
+          <div id="page-roi3-material-update" class="page">
+            <div class="breadcrumb">
+              <a href="#" onclick="showPage('dashboard')">首页</a>
+              <span class="breadcrumb-sep">/</span>
+              <span>巨量</span>
+              <span class="breadcrumb-sep">/</span>
+              <span>推广管理</span>
+              <span class="breadcrumb-sep">/</span>
+              <span>全域推广</span>
+              <span class="breadcrumb-sep">/</span>
+              <span>素材更新</span>
+            </div>
+
+            <div class="content-card">
+              <div class="tabs-bar">
+                <div class="tabs" id="rmu-tabs">
+                  <button class="tab active" onclick="switchRmuTab('project')">ROI3全局项目</button>
+                  <button class="tab" onclick="switchRmuTab('task')">素材自动任务</button>
+                  <button class="tab" onclick="switchRmuTab('detail')">素材更新明细</button>
+                </div>
+              </div>
+
+              <!-- ===== 页签 1：ROI3全局项目 ===== -->
+              <div id="rmu-project" class="tab-content">
+                <div class="filter-bar rmu-filter-bar">
+                  <div class="filter-bar-row">
+                    <div class="filter-combo rmu-combo">
+                      <select class="filter-combo-select"><option>短剧名</option><option>短剧ID</option><option>原始剧名</option></select>
+                      <input type="text" class="filter-combo-input" placeholder="短剧名" />
+                      <button class="rmu-icon-btn" title="搜索" onclick="rmuToast('按短剧名检索项目')"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4 L14 14"/></svg></button>
+                    </div>
+                    <div class="segmented-control rmu-seg-sm" data-seg="rmuMatch">
+                      <button class="segmented-item active" type="button" onclick="rmuSetSeg(this)">模糊</button>
+                      <button class="segmented-item" type="button" onclick="rmuSetSeg(this)">精准</button>
+                    </div>
+                    <input type="text" class="filter-input" placeholder="抖音号" style="min-width:150px;" />
+                    <div class="filter-combo rmu-combo">
+                      <select class="filter-combo-select"><option>账户ID</option><option>账户名称</option></select>
+                      <input type="text" class="filter-combo-input" placeholder="输入关键字" />
+                      <button class="rmu-icon-btn" title="搜索" onclick="rmuToast('按账户检索项目')"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4 L14 14"/></svg></button>
+                    </div>
+                    <div class="filter-combo rmu-combo">
+                      <select class="filter-combo-select"><option>项目ID</option><option>项目名称</option></select>
+                      <input type="text" class="filter-combo-input" placeholder="项目ID" />
+                      <button class="rmu-icon-btn" title="搜索" onclick="rmuToast('按项目检索项目')"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4 L14 14"/></svg></button>
+                    </div>
+                    <select class="filter-select"><option value="">选择项目状态</option><option>启用中</option><option>已删除</option></select>
+                  </div>
+                  <div class="filter-bar-row">
+                    <select class="filter-select"><option value="">选择用户/团队</option><option>紫鸾</option><option>鸣蝉</option><option>乐霄</option></select>
+                    <select class="filter-select"><option value="">允许自动更新素材</option><option>是</option><option>否</option></select>
+                    <input type="text" class="filter-input" placeholder="请输入短剧专辑" style="min-width:190px;" />
+                    <a class="form-link rmu-more-filter" onclick="rmuToast('展开更多筛选条件')">▽ 更多筛选</a>
+                    <div class="filter-actions">
+                      <button class="btn btn-info btn-sm" onclick="rmuToast('已按当前条件查询 ROI3全局项目')">查询</button>
+                      <button class="btn btn-outline btn-sm" onclick="resetRmuFilters('project')">重置</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rmu-batch-bar">
+                  <span>已选数量 <b id="rmuProjectSelectedCount">0</b> 个</span>
+                  <button class="row-action-btn" onclick="rmuBatchAction('设置短剧名称')">设置短剧名称</button>
+                  <button class="row-action-btn" onclick="rmuBatchAction('添加素材')">添加素材</button>
+                  <button class="row-action-btn" onclick="rmuBatchAction('允许自动更新素材')">允许自动更新素材</button>
+                </div>
+
+                <div class="roi3-table-tools">
+                  <span title="列设置" onclick="rmuToast('列设置')">⚙</span>
+                  <span title="全屏" onclick="rmuToast('全屏查看')">⛶</span>
+                </div>
+
+                <div class="table-card">
+                  <div class="table-wrapper">
+                    <table class="data-table rmu-table rmu-table-project">
+                      <thead>
+                        <tr>
+                          <th class="checkbox-col"><input type="checkbox" id="rmuSelectAllProjects" onchange="rmuToggleAllProjects(this)" title="全选本页" /></th>
+                          <th>短剧名称</th>
+                          <th>抖音号</th>
+                          <th>项目名称</th>
+                          <th>项目状态</th>
+                          <th>账户名称</th>
+                          <th>投放主体</th>
+                          <th>原始剧名</th>
+                          <th>专辑链接</th>
+                          <th>用户</th>
+                          <th>素材更新最新完成时间</th>
+                          <th>允许自动更新素材</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><input type="checkbox" class="rmu-project-checkbox" onchange="rmuUpdateProjectCount()" /></td>
+                          <td><div class="rmu-cell-main">婚礼上，我妈抱着照片闯…</div><div class="rmu-cell-sub">ID: 683290</div></td>
+                          <td><div class="rmu-cell-main">必看短剧</div><div class="rmu-cell-sub">ID: Bikanduanju</div></td>
+                          <td><div class="rmu-cell-main">紫鸾#683290#A-437_婚礼上，我妈抱…</div><div class="rmu-cell-sub">ID: 7709817708764315674</div></td>
+                          <td><span class="rmu-state-danger">已删除</span></td>
+                          <td><div class="rmu-cell-main">SNK-漫剧-IAA-番茄-月沙分公司-…</div><div class="rmu-cell-sub">ID: 1870324425881866</div></td>
+                          <td><div class="rmu-cell-main">重庆捧月文化传媒有限公…</div></td>
+                          <td><div class="rmu-cell-main">婚礼上，我妈抱着照片闯进来</div></td>
+                          <td>7703027503497775130</td>
+                          <td>紫鸾</td>
+                          <td>2026-11-19 18:35:03</td>
+                          <td>是</td>
+                        </tr>
+                        <tr>
+                          <td><input type="checkbox" class="rmu-project-checkbox" onchange="rmuUpdateProjectCount()" /></td>
+                          <td><div class="rmu-cell-main">婚礼上，我妈抱着照片闯…</div><div class="rmu-cell-sub">ID: 683290</div></td>
+                          <td><div class="rmu-cell-main">麦兜漫剧社</div><div class="rmu-cell-sub">ID: 73838728444</div></td>
+                          <td><div class="rmu-cell-main">紫鸾#683290#A-437_婚礼上，我妈抱…</div><div class="rmu-cell-sub">ID: 7709817385255731238</div></td>
+                          <td><span class="rmu-state-danger">已删除</span></td>
+                          <td><div class="rmu-cell-main">SNK-漫剧-IAA-番茄-月沙分公司-…</div><div class="rmu-cell-sub">ID: 1870324425881866</div></td>
+                          <td><div class="rmu-cell-main">重庆捧月文化传媒有限公…</div></td>
+                          <td><div class="rmu-cell-main">婚礼上，我妈抱着照片闯进来</div></td>
+                          <td>7703027503497775130</td>
+                          <td>紫鸾</td>
+                          <td>2026-11-19 18:30:02</td>
+                          <td>否</td>
+                        </tr>
+                        <tr>
+                          <td><input type="checkbox" class="rmu-project-checkbox" onchange="rmuUpdateProjectCount()" /></td>
+                          <td><div class="rmu-cell-main">七旬老太重回九零拆迁前…</div><div class="rmu-cell-sub">ID: 697700</div></td>
+                          <td><div class="rmu-cell-main">必看短剧</div><div class="rmu-cell-sub">ID: Bikanduanju</div></td>
+                          <td><div class="rmu-cell-main">紫鸾#697700#A-437_七旬老太重回九…</div><div class="rmu-cell-sub">ID: 7709787627717460011</div></td>
+                          <td><span class="rmu-state-danger">已删除</span></td>
+                          <td><div class="rmu-cell-main">SNK-漫剧-IAA-番茄-月沙分公司-…</div><div class="rmu-cell-sub">ID: 1870324425881866</div></td>
+                          <td><div class="rmu-cell-main">重庆捧月文化传媒有限公…</div></td>
+                          <td><div class="rmu-cell-main">七旬老太重回九零拆迁前</div></td>
+                          <td>7709555525100242959</td>
+                          <td>紫鸾</td>
+                          <td>--</td>
+                          <td>是</td>
+                        </tr>
+                        <tr>
+                          <td><input type="checkbox" class="rmu-project-checkbox" onchange="rmuUpdateProjectCount()" /></td>
+                          <td><div class="rmu-cell-main">七旬老太重回九零拆迁前…</div><div class="rmu-cell-sub">ID: 697700</div></td>
+                          <td><div class="rmu-cell-main">麦兜漫剧社</div><div class="rmu-cell-sub">ID: 73838728444</div></td>
+                          <td><div class="rmu-cell-main">紫鸾#697700#A-437_七旬老太重回九…</div><div class="rmu-cell-sub">ID: 7709787293143351347</div></td>
+                          <td><span class="rmu-state-danger">已删除</span></td>
+                          <td><div class="rmu-cell-main">SNK-漫剧-IAA-番茄-月沙分公司-…</div><div class="rmu-cell-sub">ID: 1870324425881866</div></td>
+                          <td><div class="rmu-cell-main">重庆捧月文化传媒有限公…</div></td>
+                          <td><div class="rmu-cell-main">七旬老太重回九零拆迁前</div></td>
+                          <td>7709555525100242959</td>
+                          <td>紫鸾</td>
+                          <td>--</td>
+                          <td>是</td>
+                        </tr>
+                        <tr>
+                          <td><input type="checkbox" class="rmu-project-checkbox" onchange="rmuUpdateProjectCount()" /></td>
+                          <td><div class="rmu-cell-main">凡人歌[端原生]</div><div class="rmu-cell-sub">ID: 18167</div></td>
+                          <td><div class="rmu-cell-main">鎏光说剧</div><div class="rmu-cell-sub">ID: 55610429652</div></td>
+                          <td><div class="rmu-cell-main">鸣蝉#18167#A-16402_凡人歌[端原生]…</div><div class="rmu-cell-sub">ID: 770905380093579291</div></td>
+                          <td><span class="rmu-state-ok">启用中</span></td>
+                          <td><div class="rmu-cell-main">LO-奢之旭渝北五分-文鲤晟-ROI3…</div><div class="rmu-cell-sub">ID: 1879554979551235</div></td>
+                          <td><div class="rmu-cell-main">重庆睿之旭文化传媒有限…</div></td>
+                          <td><div class="rmu-cell-main">余生无劫</div></td>
+                          <td>7527516119230318638</td>
+                          <td>鸣蝉</td>
+                          <td>--</td>
+                          <td>是</td>
+                        </tr>
+                        <tr>
+                          <td><input type="checkbox" class="rmu-project-checkbox" onchange="rmuUpdateProjectCount()" /></td>
+                          <td><div class="rmu-cell-main">云卿皇后路[端原生]</div><div class="rmu-cell-sub">ID: 20395</div></td>
+                          <td><div class="rmu-cell-main">鎏光说剧</div><div class="rmu-cell-sub">ID: 55610429652</div></td>
+                          <td><div class="rmu-cell-main">鸣蝉#20395#A-16402_云卿皇后路[端…</div><div class="rmu-cell-sub">ID: 7709052524246663210</div></td>
+                          <td><span class="rmu-state-ok">启用中</span></td>
+                          <td><div class="rmu-cell-main">LO-奢之旭渝北五分-文鲤晟-ROI3…</div><div class="rmu-cell-sub">ID: 1879554979551235</div></td>
+                          <td><div class="rmu-cell-main">重庆睿之旭文化传媒有限…</div></td>
+                          <td><div class="rmu-cell-main">归来凤栖处</div></td>
+                          <td>7507552517920671807</td>
+                          <td>鸣蝉</td>
+                          <td>--</td>
+                          <td>是</td>
+                        </tr>
+                        <tr>
+                          <td><input type="checkbox" class="rmu-project-checkbox" onchange="rmuUpdateProjectCount()" /></td>
+                          <td><div class="rmu-cell-main">绣球劫重生[端原生]</div><div class="rmu-cell-sub">ID: 21541</div></td>
+                          <td><div class="rmu-cell-main">鎏光说剧</div><div class="rmu-cell-sub">ID: 55610429652</div></td>
+                          <td><div class="rmu-cell-main">鸣蝉#21541#A-16402_绣球劫重生[端…</div><div class="rmu-cell-sub">ID: 7709052509499211817</div></td>
+                          <td><span class="rmu-state-ok">启用中</span></td>
+                          <td><div class="rmu-cell-main">LO-奢之旭渝北五分-文鲤晟-ROI3…</div><div class="rmu-cell-sub">ID: 1879554979551235</div></td>
+                          <td><div class="rmu-cell-main">重庆睿之旭文化传媒有限…</div></td>
+                          <td><div class="rmu-cell-main">归来凤栖处</div></td>
+                          <td>7507166309302405146</td>
+                          <td>鸣蝉</td>
+                          <td>--</td>
+                          <td>是</td>
+                        </tr>
+                        <tr>
+                          <td><input type="checkbox" class="rmu-project-checkbox" onchange="rmuUpdateProjectCount()" /></td>
+                          <td><div class="rmu-cell-main">血契[端原生]</div><div class="rmu-cell-sub">ID: 22140</div></td>
+                          <td><div class="rmu-cell-main">鎏光说剧</div><div class="rmu-cell-sub">ID: 55610429652</div></td>
+                          <td><div class="rmu-cell-main">鸣蝉#22140#A-16402_血契[端原生]…</div><div class="rmu-cell-sub">ID: 7709052382353899556</div></td>
+                          <td><span class="rmu-state-ok">启用中</span></td>
+                          <td><div class="rmu-cell-main">LO-奢之旭渝北五分-文鲤晟-ROI3…</div><div class="rmu-cell-sub">ID: 1879554979551235</div></td>
+                          <td><div class="rmu-cell-main">重庆睿之旭文化传媒有限…</div></td>
+                          <td><div class="rmu-cell-main">霜炎决</div></td>
+                          <td>7513043645084207167</td>
+                          <td>鸣蝉</td>
+                          <td>--</td>
+                          <td>是</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="pagination">
+                    <span class="pagination-info">共 462386 条</span>
+                    <div class="pagination-pages">
+                      <button class="page-btn" onclick="changePage('prev')">&lt;</button>
+                      <button class="page-btn active" onclick="changePage(1)">1</button>
+                      <button class="page-btn" onclick="changePage(2)">2</button>
+                      <button class="page-btn" onclick="changePage(3)">3</button>
+                      <button class="page-btn" onclick="changePage(4)">4</button>
+                      <button class="page-btn" onclick="changePage(5)">5</button>
+                      <span class="rmu-page-ellipsis">···</span>
+                      <button class="page-btn" onclick="changePage(23120)">23120</button>
+                      <button class="page-btn" onclick="changePage('next')">&gt;</button>
+                    </div>
+                    <select class="page-size-select"><option value="20">20 条/页</option><option value="50">50 条/页</option><option value="100">100 条/页</option></select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== 页签 2：素材自动任务 ===== -->
+              <div id="rmu-task" class="tab-content" style="display: none;">
+                <div class="filter-bar rmu-filter-bar">
+                  <div class="filter-bar-row">
+                    <div class="filter-combo rmu-combo">
+                      <select class="filter-combo-select"><option>任务名称</option><option>任务ID</option></select>
+                      <input type="text" class="filter-combo-input" placeholder="请输入" />
+                    </div>
+                    <select class="filter-select"><option value="">请选择创建人</option><option>紫鸾</option><option>潇儿</option></select>
+                    <select class="filter-select"><option value="">请选择任务状态</option><option>生效</option><option>停用</option></select>
+                    <div class="filter-actions">
+                      <button class="btn btn-info btn-sm" onclick="rmuToast('已按当前条件查询素材自动任务')">查询</button>
+                      <button class="btn btn-outline btn-sm" onclick="resetRmuFilters('task')">重置</button>
+                      <button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="openRmuTask()">+ 创建任务</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="table-card">
+                  <div class="table-wrapper">
+                    <table class="data-table rmu-table">
+                      <thead>
+                        <tr>
+                          <th>任务ID</th>
+                          <th>任务名称</th>
+                          <th>任务状态</th>
+                          <th>执行间隔</th>
+                          <th>生效时间</th>
+                          <th>上次执行完成时间</th>
+                          <th>创建人</th>
+                          <th>更新人</th>
+                          <th>更新时间 <span class="sort-mark">⇅</span></th>
+                          <th>操作</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>36</td>
+                          <td><span class="link" onclick="openRmuTask('编辑任务','紫鸾测试')">紫鸾测试</span></td>
+                          <td><span class="rmu-state-muted">停用</span></td>
+                          <td>60min</td>
+                          <td>00:00:00 --- 23:59:59</td>
+                          <td>2026-11-12 16:18:01</td>
+                          <td>紫鸾</td>
+                          <td>紫鸾</td>
+                          <td>2026-11-12 16:18:09</td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="openRmuTask('编辑任务','紫鸾测试')">编辑</button><button class="row-action-btn" onclick="openRmuTask('复制任务','紫鸾测试')">复制</button><button class="row-action-btn" onclick="rmuToast('查看任务修改日志')">日志</button></div></td>
+                        </tr>
+                        <tr>
+                          <td>35</td>
+                          <td><span class="link" onclick="openRmuTask('编辑任务','ces1212121212')">ces1212121212</span></td>
+                          <td><span class="rmu-state-muted">停用</span></td>
+                          <td>60min</td>
+                          <td>00:00:00 --- 23:59:59</td>
+                          <td>---</td>
+                          <td>潇儿</td>
+                          <td>阿默</td>
+                          <td>2026-10-29 16:18:59</td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="openRmuTask('编辑任务','ces1212121212')">编辑</button><button class="row-action-btn" onclick="openRmuTask('复制任务','ces1212121212')">复制</button><button class="row-action-btn" onclick="rmuToast('查看任务修改日志')">日志</button></div></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="pagination">
+                    <span class="pagination-info">共 2 条</span>
+                    <div class="pagination-pages">
+                      <button class="page-btn" onclick="changePage('prev')">&lt;</button>
+                      <button class="page-btn active" onclick="changePage(1)">1</button>
+                      <button class="page-btn" onclick="changePage('next')">&gt;</button>
+                    </div>
+                    <select class="page-size-select"><option value="20">20 条/页</option><option value="50">50 条/页</option><option value="100">100 条/页</option></select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== 页签 3：素材更新明细 ===== -->
+              <div id="rmu-detail" class="tab-content" style="display: none;">
+                <div class="filter-bar rmu-filter-bar">
+                  <div class="filter-bar-row">
+                    <div class="filter-range">
+                      <span class="filter-range-label">创建时间</span>
+                      <input type="text" value="2026-08-23" />
+                      <span class="filter-range-tilde">→</span>
+                      <input type="text" value="2026-11-20" />
+                      <button type="button" class="filter-range-pick" title="选择日期" onclick="rmuToast('选择创建时间范围')">📅</button>
+                      <span class="filter-range-unit">月</span>
+                    </div>
+                    <div class="filter-combo rmu-combo">
+                      <select class="filter-combo-select"><option>项目ID</option><option>项目名称</option></select>
+                      <input type="text" class="filter-combo-input" placeholder="项目ID" />
+                    </div>
+                    <div class="filter-combo rmu-combo">
+                      <select class="filter-combo-select"><option>账户ID</option><option>账户名称</option></select>
+                      <input type="text" class="filter-combo-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-combo rmu-combo">
+                      <select class="filter-combo-select"><option>包含</option><option>不包含</option><option>等于</option></select>
+                      <input type="text" class="filter-combo-input" placeholder="选择短剧" />
+                    </div>
+                    <div class="filter-combo rmu-combo">
+                      <select class="filter-combo-select"><option>包含</option><option>不包含</option><option>等于</option></select>
+                      <input type="text" class="filter-combo-input" placeholder="抖音号" />
+                    </div>
+                  </div>
+                  <div class="filter-bar-row">
+                    <select class="filter-select"><option value="">更新方式</option><option>自动更新</option><option>手动更新</option></select>
+                    <div class="filter-combo rmu-combo">
+                      <select class="filter-combo-select"><option>任务名称</option><option>任务ID</option></select>
+                      <input type="text" class="filter-combo-input" placeholder="请输入" />
+                    </div>
+                    <select class="filter-select"><option value="">更新状态</option><option>成功</option><option>失败</option><option>待更新</option></select>
+                    <select class="filter-select"><option value="">选择用户/团队</option><option>紫鸾</option><option>乐霄</option></select>
+                    <div class="filter-actions">
+                      <button class="btn btn-info btn-sm" onclick="rmuToast('已按当前条件查询素材更新明细')">查询</button>
+                      <button class="btn btn-outline btn-sm" onclick="resetRmuFilters('detail')">重置</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="table-card">
+                  <div class="table-wrapper">
+                    <table class="data-table rmu-table rmu-table-detail">
+                      <thead>
+                        <tr>
+                          <th>执行ID</th>
+                          <th>更新方式</th>
+                          <th>更新人/任务</th>
+                          <th>项目名称</th>
+                          <th>账户名称</th>
+                          <th>短剧名称</th>
+                          <th>素材量</th>
+                          <th>更新状态</th>
+                          <th>操作</th>
+                          <th>更新完成时间</th>
+                          <th>创建时间</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>4085</td><td>自动更新</td>
+                          <td><div class="rmu-cell-main">紫鸾测试</div><div class="rmu-cell-sub">ID: 36</div></td>
+                          <td><div class="rmu-cell-main">紫鸾#59142#A-438_再…</div><div class="rmu-cell-sub">ID: 7707189550808514611</div></td>
+                          <td><div class="rmu-cell-main">SNK-漫剧-IAA-番茄-…</div><div class="rmu-cell-sub">ID: 1870961603248266</div></td>
+                          <td><div class="rmu-cell-main">再婚女王[番茄]</div><div class="rmu-cell-sub">ID: 59142</div></td>
+                          <td><div class="rmu-mat-num">实际提交 1</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功1</span><span class="c-red">失败0</span></div></td>
+                          <td><span class="rmu-dot-ok" title="成功">✓</span></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(4085)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(4085)">重试</button></div></td>
+                          <td>2026-11-12 16:14:08</td><td>2026-11-12 16:13:01</td>
+                        </tr>
+                        <tr>
+                          <td>4085</td><td>自动更新</td>
+                          <td><div class="rmu-cell-main">紫鸾测试</div><div class="rmu-cell-sub">ID: 36</div></td>
+                          <td><div class="rmu-cell-main">紫鸾#59650#A-438_再…</div><div class="rmu-cell-sub">ID: 7707189057801551926</div></td>
+                          <td><div class="rmu-cell-main">SNK-漫剧-IAA-番茄-…</div><div class="rmu-cell-sub">ID: 1870961603248266</div></td>
+                          <td><div class="rmu-cell-main">再婚女王[端原生]</div><div class="rmu-cell-sub">ID: 59650</div></td>
+                          <td><div class="rmu-mat-num">实际提交 1</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功1</span><span class="c-red">失败0</span></div></td>
+                          <td><span class="rmu-dot-ok" title="成功">✓</span></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(4085)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(4085)">重试</button></div></td>
+                          <td>2026-11-12 16:14:07</td><td>2026-11-12 16:13:01</td>
+                        </tr>
+                        <tr>
+                          <td>4013</td><td>自动更新</td>
+                          <td><div class="rmu-cell-main">紫鸾测试</div><div class="rmu-cell-sub">ID: 36</div></td>
+                          <td><div class="rmu-cell-main">紫鸾#59142#A-438_再…</div><div class="rmu-cell-sub">ID: 7706808428149194790</div></td>
+                          <td><div class="rmu-cell-main">SNK-漫剧-IAA-番茄-…</div><div class="rmu-cell-sub">ID: 1870961714526491</div></td>
+                          <td><div class="rmu-cell-main">再婚女王[番茄]</div><div class="rmu-cell-sub">ID: 59142</div></td>
+                          <td><div class="rmu-mat-num">实际提交 13</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功13</span><span class="c-red">失败2</span></div></td>
+                          <td><span class="rmu-dot-ok" title="成功">✓</span></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(4013)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(4013)">重试</button></div></td>
+                          <td>2026-11-11 15:33:49</td><td>2026-11-11 15:32:01</td>
+                        </tr>
+                        <tr>
+                          <td>4006</td><td>手动更新</td>
+                          <td><div class="rmu-cell-main">乐霄</div></td>
+                          <td><div class="rmu-cell-main">乐霄#183186#A-269_…</div><div class="rmu-cell-sub">ID: 7701922709122695222</div></td>
+                          <td><div class="rmu-cell-main">snk-端漫剧-IAA-番茄-…</div><div class="rmu-cell-sub">ID: 1863064438448137</div></td>
+                          <td><div class="rmu-cell-main">假少爷别装了，全家…</div><div class="rmu-cell-sub">ID: 393007</div></td>
+                          <td><div class="rmu-mat-num">实际提交 --</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功0</span><span class="c-red">失败0</span></div></td>
+                          <td><span class="rmu-dot-warn" title="待更新">!</span></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(4006)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(4006)">重试</button></div></td>
+                          <td>2026-10-29 12:15:26</td><td>2026-10-29 12:14:25</td>
+                        </tr>
+                        <tr>
+                          <td>4005</td><td>手动更新</td>
+                          <td><div class="rmu-cell-main">乐霄</div></td>
+                          <td><div class="rmu-cell-main">乐霄#183186#A-269_…</div><div class="rmu-cell-sub">ID: 7701922709122695222</div></td>
+                          <td><div class="rmu-cell-main">snk-端漫剧-IAA-番茄-…</div><div class="rmu-cell-sub">ID: 1863064438448137</div></td>
+                          <td><div class="rmu-cell-main">没落侯府老太君，靠…</div><div class="rmu-cell-sub">ID: 183186</div></td>
+                          <td><div class="rmu-mat-num">实际提交 --</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功0</span><span class="c-red">失败0</span></div></td>
+                          <td><span class="rmu-dot-warn" title="待更新">!</span></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(4005)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(4005)">重试</button></div></td>
+                          <td>2026-10-29 11:30:00</td><td>2026-10-29 11:27:20</td>
+                        </tr>
+                        <tr>
+                          <td>4004</td><td>手动更新</td>
+                          <td><div class="rmu-cell-main">乐霄</div></td>
+                          <td><div class="rmu-cell-main">乐霄#93199#A-256_帝…</div><div class="rmu-cell-sub">ID: 770082180255360171</div></td>
+                          <td><div class="rmu-cell-main">SNK-独家-IAA-番茄-…</div><div class="rmu-cell-sub">ID: 1872828670349316</div></td>
+                          <td><div class="rmu-cell-main">帝族没落，但我能回…</div><div class="rmu-cell-sub">ID: 93199</div></td>
+                          <td><div class="rmu-mat-num">实际提交 --</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功0</span><span class="c-red">失败0</span></div></td>
+                          <td><span class="rmu-dot-warn" title="待更新">!</span></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(4004)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(4004)">重试</button></div></td>
+                          <td>2026-10-27 17:20:00</td><td>2026-10-27 17:09:11</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="pagination">
+                    <span class="pagination-info">共 6 条</span>
+                    <div class="pagination-pages">
+                      <button class="page-btn" onclick="changePage('prev')">&lt;</button>
+                      <button class="page-btn active" onclick="changePage(1)">1</button>
+                      <button class="page-btn" onclick="changePage('next')">&gt;</button>
+                    </div>
+                    <select class="page-size-select"><option value="20">20 条/页</option><option value="50">50 条/页</option><option value="100">100 条/页</option></select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div id="page-roi3-semi-delivery" class="page">
             <div class="breadcrumb">
               <a href="#" onclick="showPage('dashboard')">首页</a>
@@ -7713,6 +8210,12 @@
                     <option value="">请选择任务状态</option>
                     <option value="has-error">存在报错</option>
                     <option value="no-error">无报错</option>
+                  </select>
+                  <select class="filter-select" id="semiTaskBidFilter" style="min-width: 130px;">
+                    <option value="">请选择竞价策略</option>
+                    <option value="stable-cost">稳定成本</option>
+                    <option value="max-convert">最大转化</option>
+                    <option value="best-cost">最优成本</option>
                   </select>
                   <div class="filter-combo" data-filter-type="task-name">
                     <select class="filter-combo-select">
@@ -12410,6 +12913,176 @@
             </div>
           </div>
 
+
+          <!-- 推广管理 · 小程序 -->
+          <div id="page-ocean-micro-app" class="page">
+            <style>
+              /* 小程序名称字数统计 */
+              .mp-count-wrap { position: relative; }
+              .mp-count-wrap .form-input { padding-right: 58px; }
+              .mp-count-tip { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--color-text-tertiary, #9ca3af); font-size: 12px; pointer-events: none; }
+              /* 弹窗单选 */
+              .mp-radio-group { display: inline-flex; align-items: center; gap: 18px; height: 32px; }
+              .mp-radio { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-text-primary, #111827); cursor: pointer; }
+              .mp-radio input[type="radio"] { accent-color: var(--color-info, #1677ff); cursor: pointer; }
+            </style>
+
+            <div class="breadcrumb">
+              <a href="#" onclick="showPage('dashboard')">首页</a>
+              <span class="breadcrumb-sep">/</span>
+              <span>配置</span>
+              <span class="breadcrumb-sep">/</span>
+              <span>批量</span>
+              <span class="breadcrumb-sep">/</span>
+              <span>推广管理</span>
+              <span class="breadcrumb-sep">/</span>
+              <span>小程序</span>
+            </div>
+
+            <div class="content-card">
+              <div class="filter-bar">
+                <div class="filter-bar-row">
+                  <div class="filter-combo">
+                    <select class="filter-combo-select"><option>小程序名称</option><option>小程序ID</option><option>原账号ID</option></select>
+                    <input type="text" class="filter-combo-input" placeholder="请输入小程序名称" />
+                  </div>
+                  <select class="filter-select">
+                    <option value="">请选择小程序类型</option>
+                    <option>微小</option><option>抖小</option>
+                  </select>
+                  <select class="filter-select">
+                    <option value="">请选择平台</option>
+                    <option>番茄</option><option>七猫</option><option>点众</option><option>魅影</option>
+                  </select>
+                  <input type="text" class="filter-input" style="width: 160px;" placeholder="请输入平台账号" />
+                  <div class="filter-actions">
+                    <button class="btn btn-info btn-sm" onclick="mpToast('查询完成（原型演示）')">查询</button>
+                    <button class="btn btn-outline btn-sm" onclick="mpReset()">重置</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-card">
+                <div class="table-head-bar" style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px 0;">
+                  <div></div>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <button class="btn btn-primary btn-sm" onclick="mpOpenAdd()">新增小程序</button>
+                    <div class="dy-table-tools">
+                      <span class="dy-tool-icon" title="设置" onclick="mpToast('表格设置（原型演示）')">⚙</span>
+                      <span class="dy-tool-icon" title="刷新" onclick="mpToast('已刷新（原型演示）')">⟳</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="table-wrapper">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>小程序名称</th>
+                        <th>小程序原账号ID</th>
+                        <th>小程序ID</th>
+                        <th>小程序类型</th>
+                        <th>平台</th>
+                        <th>平台账号</th>
+                        <th>更新人</th>
+                        <th>更新时间</th>
+                        <th>操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>蜜桃剧场</td><td>gh_e954fe46e3e</td><td>wx6e432e9fe236603</td><td>微小</td><td>番茄</td><td>gnz066@mayawx.com</td><td>立方</td><td>2026-11-12 14:48:14</td><td><a href="#" class="link" onclick="mpOpenEdit('蜜桃剧场');return false;">编辑</a></td></tr>
+                      <tr><td>甜甜好剧</td><td>—</td><td>wx71289691341860d9</td><td>微小</td><td>番茄</td><td>01830@mayawx.com</td><td>admin</td><td>2025-12-15 14:50:49</td><td><a href="#" class="link" onclick="mpOpenEdit('甜甜好剧');return false;">编辑</a></td></tr>
+                      <tr><td>星橙好剧</td><td>gh_a3644b23b442</td><td>wx7f289691341860d9</td><td>微小</td><td>番茄</td><td>01830@mayawx.com <span style="color:var(--color-text-tertiary,#9ca3af);">+2</span></td><td>admin</td><td>2025-11-12 16:07:28</td><td><a href="#" class="link" onclick="mpOpenEdit('星橙好剧');return false;">编辑</a></td></tr>
+                      <tr><td>甜剧优选</td><td>gh_7f4a8fa8f36</td><td>wx42e0d4cd35c8d5d</td><td>微小</td><td>七猫</td><td>maya202556</td><td>阿耀</td><td>2025-11-07 18:44:06</td><td><a href="#" class="link" onclick="mpOpenEdit('甜剧优选');return false;">编辑</a>　<a href="#" class="link" onclick="mpToast('已删除（原型演示）');return false;">删除</a></td></tr>
+                      <tr><td>猫眼优选</td><td>gh_2d183a6ec</td><td>wx9fe4a421aac4d35</td><td>微小</td><td>番茄</td><td>01830@mayawx.com</td><td>阿耀</td><td>2025-11-24 12:21:42</td><td><a href="#" class="link" onclick="mpOpenEdit('猫眼优选');return false;">编辑</a></td></tr>
+                      <tr><td>彩虹剧场</td><td>tl_123</td><td>tb00b3675d3f3d601</td><td>抖小</td><td>点众</td><td>CPS打分-点众</td><td>阿耀</td><td>2025-08-05 15:55:58</td><td><a href="#" class="link" onclick="mpOpenEdit('彩虹剧场');return false;">编辑</a>　<a href="#" class="link" onclick="mpToast('已删除（原型演示）');return false;">删除</a></td></tr>
+                      <tr><td>修茗剧场</td><td>gh_2b168e1632</td><td>wx6f4d43dd093a093b0</td><td>微小</td><td>点众</td><td>CPS打分-点众</td><td>阿耀</td><td>2025-08-05 15:54:53</td><td><a href="#" class="link" onclick="mpOpenEdit('修茗剧场');return false;">编辑</a>　<a href="#" class="link" onclick="mpToast('已删除（原型演示）');return false;">删除</a></td></tr>
+                      <tr><td>微短剧</td><td>gh_1236</td><td>wx08a7cd7b0579521</td><td>微小</td><td>魅影</td><td>蜜糖腾讯小蜜IAA</td><td>阿耀</td><td>2025-08-01 17:08:54</td><td><a href="#" class="link" onclick="mpOpenEdit('微短剧');return false;">编辑</a>　<a href="#" class="link" onclick="mpToast('已删除（原型演示）');return false;">删除</a></td></tr>
+                      <tr><td>谁的青春剧</td><td>tl_123</td><td>tb00fb616fa6ed01</td><td>抖小</td><td>魅影</td><td>蜜糖巨量IAA</td><td>阿耀</td><td>2025-08-01 17:06:17</td><td><a href="#" class="link" onclick="mpOpenEdit('谁的青春剧');return false;">编辑</a>　<a href="#" class="link" onclick="mpToast('已删除（原型演示）');return false;">删除</a></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="pagination">
+                  <span class="pagination-info">共 <strong>21</strong> 条</span>
+                  <div class="pagination-pages">
+                    <button class="page-btn" disabled>&lt;</button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">&gt;</button>
+                  </div>
+                  <select class="page-size-select"><option>10 条/页</option><option>30 条/页</option><option>50 条/页</option></select>
+                  <span>跳至</span>
+                  <input type="text" class="jump-input" value="1" />
+                  <span>页</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 新增/编辑小程序 弹窗 -->
+            <div id="mp-add-overlay" class="modal-overlay" onclick="amClose('mp-add')"></div>
+            <div id="mp-add" class="modal">
+              <div class="modal-card" style="width: min(560px, calc(100vw - 40px));">
+                <div class="modal-header">
+                  <span id="mp-add-title">新增小程序</span>
+                  <button class="modal-close" onclick="amClose('mp-add')">×</button>
+                </div>
+                <div class="modal-body">
+                  <div class="form-row">
+                    <label class="form-label">小程序类型：</label>
+                    <div class="mp-radio-group">
+                      <label class="mp-radio"><input type="radio" name="mpType" value="微小" checked /> 微小</label>
+                      <label class="mp-radio"><input type="radio" name="mpType" value="抖小" /> 抖小</label>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <label class="form-label required">平台：</label>
+                    <div class="form-field">
+                      <select class="form-input" id="mpPlatform" style="width:100%;">
+                        <option value="">请选择平台</option>
+                        <option>番茄</option><option>七猫</option><option>点众</option><option>魅影</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <label class="form-label required">平台账号：</label>
+                    <div class="form-field">
+                      <select class="form-input" id="mpPlatAccount" style="width:100%;">
+                        <option value="">请选择平台账号</option>
+                        <option>gnz066@mayawx.com</option>
+                        <option>01830@mayawx.com</option>
+                        <option>maya202556</option>
+                        <option>CPS打分-点众</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <label class="form-label required">小程序名称：</label>
+                    <div class="form-field mp-count-wrap">
+                      <input type="text" class="form-input" id="mpName" maxlength="50" placeholder="请输入小程序名称" style="width:100%;" oninput="mpCount()" />
+                      <span class="mp-count-tip" id="mpCountTip">0 / 50</span>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <label class="form-label required">小程序原账号ID：</label>
+                    <div class="form-field">
+                      <input type="text" class="form-input" id="mpOriginId" placeholder="请输入小程序原账号ID" style="width:100%;" />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <label class="form-label">小程序ID：</label>
+                    <div class="form-field">
+                      <input type="text" class="form-input" id="mpAppId" placeholder="请输入小程序ID" style="width:100%;" />
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn btn-outline" onclick="amClose('mp-add')">取消</button>
+                  <button class="btn btn-primary" onclick="mpSave()">确定</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- 账号管理 · 主体 -->
           <div id="page-ocean-subject" class="page">
             <div class="breadcrumb">
@@ -13722,6 +14395,218 @@
       </div>
     </div>
 
+    <!-- 全域推广 · 素材更新 创建素材自动任务 -->
+    <div id="modal-rmu-task-overlay" class="drawer-overlay"></div>
+    <div id="modal-rmu-task" class="drawer drawer-wide">
+      <div class="task-modal-card">
+        <div class="drawer-header task-modal-header">
+          <button class="drawer-close" onclick="closeRmuTask()">&times;</button>
+          <h3 class="drawer-title" id="modal-rmu-task-title">创建素材自动任务</h3>
+        </div>
+
+        <div class="drawer-body task-modal-body">
+          <!-- ===== 基本信息 ===== -->
+          <section class="task-section">
+            <h4 class="task-section-title">基本信息</h4>
+
+            <div class="task-row" id="rmuRowName">
+              <label class="task-label"><i class="req">*</i>任务名称：</label>
+              <div class="task-ctrl">
+                <input type="text" class="form-input task-w-md" id="rmuTaskName" maxlength="40" placeholder="请输入" />
+              </div>
+            </div>
+
+            <div class="task-row">
+              <label class="task-label"><i class="req">*</i>状态：</label>
+              <div class="task-ctrl">
+                <div class="segmented-control" data-seg="rmuStatus">
+                  <button class="segmented-item active" type="button" data-v="on" onclick="rmuSetSeg(this)">生效</button>
+                  <button class="segmented-item" type="button" data-v="off" onclick="rmuSetSeg(this)">停用</button>
+                </div>
+                <span class="task-hint">状态停用时任务不执行</span>
+              </div>
+            </div>
+
+            <div class="task-row">
+              <label class="task-label"><i class="req">*</i>生效时间：</label>
+              <div class="task-ctrl stack">
+                <div class="task-time-list" id="rmuTimeRanges">
+                  <div class="task-time-range">
+                    <input type="time" class="form-input task-w-time" value="00:00:00" step="1" />
+                    <span class="task-sep">→</span>
+                    <input type="time" class="form-input task-w-time" value="23:59:59" step="1" />
+                  </div>
+                </div>
+                <a class="form-link" onclick="addRmuTimeRange()">添加时间范围</a>
+              </div>
+            </div>
+
+            <div class="task-row" id="rmuRowInterval">
+              <label class="task-label"><i class="req">*</i>执行频率：</label>
+              <div class="task-ctrl">
+                <span class="task-text">间隔</span>
+                <input type="text" class="form-input task-w-sm" id="rmuInterval" value="60" oninput="limitPositiveInt(this)" />
+                <span class="task-text">分钟执行一次</span>
+              </div>
+            </div>
+
+            <div class="task-row">
+              <label class="task-label"><i class="req">*</i>执行次数/单项目/天：</label>
+              <div class="task-ctrl">
+                <div class="segmented-control" data-seg="rmuExecTimes">
+                  <button class="segmented-item active" type="button" data-v="none" onclick="rmuSetSeg(this)">不限</button>
+                  <button class="segmented-item" type="button" data-v="custom" onclick="rmuSetSeg(this)">自定义</button>
+                </div>
+                <input type="text" class="form-input task-w-sm" id="rmuExecTotal" placeholder="请输入" style="display: none;" oninput="limitPositiveInt(this)" />
+                <span class="task-hint">达到次数后，该项目当天在本任务中不再继续执行</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== 项目范围配置 ===== -->
+          <section class="task-section">
+            <h4 class="task-section-title"><i class="tip-icon" data-tip="按短剧标签等维度圈定需要自动更新素材的项目范围，可添加多条条件">?</i>项目范围配置</h4>
+            <div id="rmuScopeList">
+              <div class="task-row">
+                <label class="task-label"><i class="req">*</i>项目范围配置项：</label>
+                <div class="task-ctrl">
+                  <select class="form-select task-w-sm">
+                    <option>短剧标签</option>
+                    <option>短剧名称</option>
+                    <option>短剧ID</option>
+                    <option>抖音号</option>
+                    <option>账户ID</option>
+                  </select>
+                  <select class="form-select task-w-xs">
+                    <option>包含</option>
+                    <option>不包含</option>
+                    <option>等于</option>
+                  </select>
+                  <input type="text" class="form-input task-w-lg" placeholder="多选" />
+                </div>
+              </div>
+            </div>
+            <div class="task-row indent">
+              <div class="task-ctrl">
+                <a class="form-link" onclick="addRmuScope()">添加项目范围条件</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== 素材配置 / 单项目 ===== -->
+          <section class="task-section">
+            <h4 class="task-section-title">素材配置/单项目</h4>
+
+            <div class="task-row">
+              <label class="task-label"><i class="req">*</i>素材选择方式：</label>
+              <div class="task-ctrl">
+                <div class="segmented-control" data-seg="rmuMatMode">
+                  <button class="segmented-item active" type="button" data-v="time" onclick="rmuSetSeg(this)">按时间</button>
+                  <button class="segmented-item" type="button" data-v="rank" onclick="rmuSetSeg(this)">按排序</button>
+                  <button class="segmented-item" type="button" data-v="custom" onclick="rmuSetSeg(this)">自定义</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="task-row">
+              <label class="task-label">素材范围：</label>
+              <div class="task-ctrl">
+                <button class="btn btn-outline btn-sm" type="button" onclick="openTaskFolderPicker('rmu')">选择文件夹</button>
+                <span class="task-hint">已选择：<b id="rmuFolderCount">0</b></span>
+                <div class="task-chips" id="rmuFolderChips"></div>
+              </div>
+            </div>
+
+            <div class="task-row">
+              <label class="task-label">素材创建时间：</label>
+              <div class="task-ctrl stack">
+                <div class="segmented-control" data-seg="rmuMatCreateTime">
+                  <button class="segmented-item" type="button" data-v="1h" onclick="rmuSetSeg(this)">1小时</button>
+                  <button class="segmented-item" type="button" data-v="2h" onclick="rmuSetSeg(this)">2小时</button>
+                  <button class="segmented-item" type="button" data-v="1d" onclick="rmuSetSeg(this)">1天</button>
+                  <button class="segmented-item" type="button" data-v="3d" onclick="rmuSetSeg(this)">3天</button>
+                  <button class="segmented-item" type="button" data-v="7d" onclick="rmuSetSeg(this)">7天</button>
+                  <button class="segmented-item" type="button" data-v="15d" onclick="rmuSetSeg(this)">15天</button>
+                  <button class="segmented-item" type="button" data-v="30d" onclick="rmuSetSeg(this)">30天</button>
+                  <button class="segmented-item active" type="button" data-v="custom" onclick="rmuSetSeg(this)">自定义</button>
+                </div>
+                <div class="task-inline" id="rmuMatCreateCustom">
+                  <select class="form-select task-w-xs">
+                    <option>近</option>
+                    <option>累计</option>
+                  </select>
+                  <input type="text" class="form-input task-w-sm" placeholder="请输入" oninput="limitPositiveInt(this)" />
+                  <span class="rmu-unit-blue">天</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="task-row">
+              <label class="task-label">素材消耗：</label>
+              <div class="task-ctrl">
+                <div class="segmented-control" data-seg="rmuMatCost">
+                  <button class="segmented-item active" type="button" data-v="none" onclick="rmuSetSeg(this)">不限</button>
+                  <button class="segmented-item" type="button" data-v="custom" onclick="rmuSetSeg(this)">自定义</button>
+                </div>
+                <div class="task-inline" id="rmuMatCostCustom" style="display: none;">
+                  <select class="form-select task-w-xs">
+                    <option>累计</option><option>近1天</option><option>近3天</option><option>近7天</option><option>近15天</option><option>近30天</option>
+                  </select>
+                  <select class="form-select task-w-xxs"><option>&gt;=</option><option>&lt;=</option><option>=</option></select>
+                  <input type="text" class="form-input task-w-sm" placeholder="请输入" />
+                </div>
+              </div>
+            </div>
+
+            <div class="task-row">
+              <label class="task-label">素材时长：</label>
+              <div class="task-ctrl">
+                <div class="segmented-control" data-seg="rmuMatDuration">
+                  <button class="segmented-item active" type="button" data-v="none" onclick="rmuSetSeg(this)">不限</button>
+                  <button class="segmented-item" type="button" data-v="custom" onclick="rmuSetSeg(this)">自定义</button>
+                </div>
+                <div class="task-inline" id="rmuMatDurationCustom" style="display: none;">
+                  <select class="form-select task-w-xxs"><option>&gt;=</option><option>&lt;=</option></select>
+                  <input type="text" class="form-input task-w-sm" placeholder="请输入" oninput="limitPositiveInt(this)" />
+                  <span class="task-hint">秒</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="task-row">
+              <label class="task-label">素材数量：</label>
+              <div class="task-ctrl">
+                <div class="segmented-control" data-seg="rmuMatCount">
+                  <button class="segmented-item active" type="button" data-v="all" onclick="rmuSetSeg(this)">全部</button>
+                  <button class="segmented-item" type="button" data-v="custom" onclick="rmuSetSeg(this)">自定义</button>
+                </div>
+                <input type="text" class="form-input task-w-sm" id="rmuMatCountCustom" placeholder="请输入" style="display: none;" oninput="limitPositiveInt(this)" />
+              </div>
+            </div>
+
+            <div class="task-row">
+              <label class="task-label">素材组织过滤：</label>
+              <div class="task-ctrl stack">
+                <div class="task-inline">
+                  <label class="toggle-switch" title="按素材所属组织的可见权限进行过滤">
+                    <input type="checkbox" checked onchange="rmuToggleOrg(this)" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <span class="rmu-badge">有权限可见</span>
+                </div>
+                <span class="task-hint">开启：预分配仅匹配账户一级组织下的素材，规避「当前营销账户下不存在 video_id」报错；无可投素材时不提交项目并记投放日志。</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="drawer-footer task-modal-footer">
+          <button class="btn btn-outline" onclick="closeRmuTask()">取 消</button>
+          <button class="btn btn-primary" onclick="submitRmuTask()">确 定</button>
+        </div>
+      </div>
+    </div>
+
     <!-- 全域推广 · 半自动投放 新建任务弹框 -->
     <div id="modal-roi3-semi-task-overlay" class="drawer-overlay"></div>
     <div id="modal-roi3-semi-task" class="drawer drawer-wide">
@@ -14391,10 +15276,11 @@
       /* 素材范围：文件夹选择器（target：nt=自动化任务弹框 / roi3=全域推广新建任务弹框） */
       var folderPickTarget = 'nt';
       var roi3Folders = [];
+      var rmuFolders = [];
 
       function openTaskFolderPicker(target) {
         folderPickTarget = target || 'nt';
-        ntFolderTemp = (folderPickTarget === 'roi3' ? roi3Folders : ntFolders).map(function (f) { return f.id; });
+        ntFolderTemp = (folderPickTarget === 'roi3' ? roi3Folders : folderPickTarget === 'rmu' ? rmuFolders : ntFolders).map(function (f) { return f.id; });
         var search = document.getElementById('taskFolderSearch');
         if (search) search.value = '';
         renderTaskFolderList();
@@ -14435,6 +15321,9 @@
         if (folderPickTarget === 'roi3') {
           roi3Folders = picked;
           renderRoi3FolderChips();
+        } else if (folderPickTarget === 'rmu') {
+          rmuFolders = picked;
+          renderRmuFolderChips();
         } else {
           ntFolders = picked;
           renderNtFolderChips();
@@ -16728,6 +17617,232 @@
         }
       });
 
+      /* ===== 全域推广 · 素材更新（rmu） ===== */
+      var rmuSegValues = {};
+      var RMU_BODY_DEFAULT = null;
+
+      function rmuToast(msg) {
+        if (typeof showAiToast === 'function') showAiToast(msg);
+      }
+
+      /* 页签切换 */
+      function switchRmuTab(key) {
+        var keys = ['project', 'task', 'detail'];
+        keys.forEach(function (k) {
+          var el = document.getElementById('rmu-' + k);
+          if (el) el.style.display = k === key ? 'block' : 'none';
+        });
+        document.querySelectorAll('#rmu-tabs .tab').forEach(function (tab, i) {
+          tab.classList.toggle('active', keys[i] === key);
+        });
+      }
+
+      /* 分段控件：切换选中态 + 联动显示自定义输入 */
+      function rmuSetSeg(btn) {
+        var group = btn.closest('.segmented-control');
+        if (!group) return;
+        group.querySelectorAll('.segmented-item').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var key = group.getAttribute('data-seg') || '';
+        var v = btn.getAttribute('data-v');
+        rmuSegValues[key] = v;
+        if (key === 'rmuExecTimes') rmuShowPanel('rmuExecTotal', v === 'custom');
+        if (key === 'rmuMatCreateTime') rmuShowPanel('rmuMatCreateCustom', v === 'custom');
+        if (key === 'rmuMatCost') rmuShowPanel('rmuMatCostCustom', v === 'custom');
+        if (key === 'rmuMatDuration') rmuShowPanel('rmuMatDurationCustom', v === 'custom');
+        if (key === 'rmuMatCount') rmuShowPanel('rmuMatCountCustom', v === 'custom');
+      }
+
+      function rmuShowPanel(id, on) {
+        var el = document.getElementById(id);
+        if (el) el.style.display = on ? '' : 'none';
+      }
+
+      /* 筛选重置 */
+      function resetRmuFilters(key) {
+        var root = document.getElementById('rmu-' + key);
+        if (!root) return;
+        root.querySelectorAll('.filter-select').forEach(function (s) { s.selectedIndex = 0; });
+        root.querySelectorAll('.filter-input, .filter-combo-input').forEach(function (i) { i.value = ''; });
+        root.querySelectorAll('.filter-range input').forEach(function (i) { i.value = ''; });
+        root.querySelectorAll('.segmented-control').forEach(function (g) {
+          var items = g.querySelectorAll('.segmented-item');
+          items.forEach(function (b, i) { b.classList.toggle('active', i === 0); });
+          var k = g.getAttribute('data-seg');
+          if (k && items[0]) rmuSegValues[k] = items[0].getAttribute('data-v');
+        });
+        rmuToast('筛选条件已重置');
+      }
+
+      /* 页签 1：项目勾选与批量操作 */
+      function rmuUpdateProjectCount() {
+        var n = document.querySelectorAll('.rmu-project-checkbox:checked').length;
+        var el = document.getElementById('rmuProjectSelectedCount');
+        if (el) el.textContent = n;
+      }
+
+      function rmuToggleAllProjects(cb) {
+        document.querySelectorAll('.rmu-project-checkbox').forEach(function (c) { c.checked = cb.checked; });
+        rmuUpdateProjectCount();
+      }
+
+      function rmuBatchAction(name) {
+        var n = document.querySelectorAll('.rmu-project-checkbox:checked').length;
+        if (!n) { rmuToast('请先勾选需要操作的项目'); return; }
+        rmuToast('已对 ' + n + ' 个项目执行：' + name + '（模拟）');
+      }
+
+      /* 页签 3：明细行操作 */
+      function rmuRefreshRow(id) {
+        rmuToast('已刷新执行记录 ' + id + ' 的素材更新状态（模拟）');
+      }
+
+      function rmuRetryRow(id) {
+        rmuToast('已重新提交执行记录 ' + id + ' 的失败素材（模拟）');
+      }
+
+      /* 抽屉：创建 / 编辑 / 复制素材自动任务 */
+      function openRmuTask(mode, name) {
+        var el = document.getElementById('modal-rmu-task');
+        if (!el) return;
+        var body = el.querySelector('.task-modal-body');
+        if (RMU_BODY_DEFAULT === null) RMU_BODY_DEFAULT = body ? body.innerHTML : null;
+        if (body && RMU_BODY_DEFAULT !== null) body.innerHTML = RMU_BODY_DEFAULT;
+        rmuSegValues = {};
+        rmuFolders = [];
+        renderRmuFolderChips();
+        document.querySelectorAll('#modal-rmu-task .task-row.is-error').forEach(function (r) { r.classList.remove('is-error'); });
+        var titleEl = document.getElementById('modal-rmu-task-title');
+        if (titleEl) titleEl.textContent = mode === '编辑任务' ? '编辑素材自动任务' : (mode === '复制任务' ? '复制素材自动任务' : '创建素材自动任务');
+        var nameInput = document.getElementById('rmuTaskName');
+        if (nameInput) nameInput.value = name ? name + (mode === '复制任务' ? '-副本' : '') : '';
+        var ov = document.getElementById('modal-rmu-task-overlay');
+        if (ov) ov.classList.add('open');
+        el.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (body) body.scrollTop = 0;
+      }
+
+      function closeRmuTask() {
+        var el = document.getElementById('modal-rmu-task');
+        if (el) el.classList.remove('open');
+        var ov = document.getElementById('modal-rmu-task-overlay');
+        if (ov) ov.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function rmuMarkError(rowId) {
+        var row = document.getElementById(rowId);
+        if (row) row.classList.add('is-error');
+      }
+
+      function rmuNow() {
+        function p(n) { return (n < 10 ? '0' : '') + n; }
+        var d = new Date();
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+      }
+
+      function submitRmuTask() {
+        document.querySelectorAll('#modal-rmu-task .task-row.is-error').forEach(function (r) { r.classList.remove('is-error'); });
+        var miss = [];
+        var nameEl = document.getElementById('rmuTaskName');
+        if (!nameEl || !nameEl.value.trim()) { rmuMarkError('rmuRowName'); miss.push('任务名称'); }
+        var intervalEl = document.getElementById('rmuInterval');
+        if (!intervalEl || !intervalEl.value.trim()) { rmuMarkError('rmuRowInterval'); miss.push('执行频率'); }
+        if (miss.length) { rmuToast('请填写：' + miss.join('、')); return; }
+
+        /* 模拟：往「素材自动任务」列表追加一行 */
+        var tbody = document.querySelector('#rmu-task .rmu-table tbody');
+        if (tbody) {
+          var maxId = 0;
+          tbody.querySelectorAll('tr td:first-child').forEach(function (td) {
+            var v = parseInt(td.textContent, 10);
+            if (!isNaN(v) && v > maxId) maxId = v;
+          });
+          var status = (rmuSegValues.rmuStatus === 'off') ? '<span class="rmu-state-muted">停用</span>' : '<span class="rmu-state-ok">生效</span>';
+          var tr = document.createElement('tr');
+          tr.innerHTML = '<td>' + (maxId + 1) + '</td>'
+            + '<td><span class="link">' + nameEl.value.replace(/</g, '&lt;') + '</span></td>'
+            + '<td>' + status + '</td>'
+            + '<td>' + (intervalEl.value || '60') + 'min</td>'
+            + '<td>00:00:00 --- 23:59:59</td>'
+            + '<td>---</td>'
+            + '<td>紫鸾</td><td>紫鸾</td>'
+            + '<td>' + rmuNow() + '</td>'
+            + '<td><div class="row-actions"><button class="row-action-btn" onclick="rmuToast(\'编辑素材自动任务（模拟）\')">编辑</button><button class="row-action-btn" onclick="rmuToast(\'复制素材自动任务（模拟）\')">复制</button><button class="row-action-btn" onclick="rmuToast(\'查看任务修改日志\')">日志</button></div></td>';
+          tbody.insertBefore(tr, tbody.firstChild);
+          var info = document.querySelector('#rmu-task .pagination-info');
+          if (info) {
+            var m = info.textContent.match(/\d+/);
+            if (m) info.textContent = '共 ' + (parseInt(m[0], 10) + 1) + ' 条';
+          }
+        }
+        closeRmuTask();
+        rmuToast('素材自动任务已保存（模拟数据）');
+      }
+
+      /* 生效时间：追加 / 删除时间范围 */
+      function addRmuTimeRange() {
+        var list = document.getElementById('rmuTimeRanges');
+        if (!list) return;
+        var row = document.createElement('div');
+        row.className = 'task-time-range';
+        row.innerHTML = '<input type="time" class="form-input task-w-time" value="00:00:00" step="1" />'
+          + '<span class="task-sep">→</span>'
+          + '<input type="time" class="form-input task-w-time" value="23:59:59" step="1" />'
+          + '<button type="button" class="task-del" title="删除" onclick="removeRmuTimeRange(this)">&times;</button>';
+        list.appendChild(row);
+      }
+
+      function removeRmuTimeRange(btn) {
+        var row = btn.closest('.task-time-range');
+        if (row) row.remove();
+      }
+
+      /* 项目范围配置：追加 / 删除条件 */
+      function addRmuScope() {
+        var list = document.getElementById('rmuScopeList');
+        if (!list) return;
+        var row = document.createElement('div');
+        row.className = 'task-row indent';
+        row.innerHTML = '<div class="task-ctrl">'
+          + '<select class="form-select task-w-sm"><option>短剧标签</option><option>短剧名称</option><option>短剧ID</option><option>抖音号</option><option>账户ID</option></select>'
+          + '<select class="form-select task-w-xs"><option>包含</option><option>不包含</option><option>等于</option></select>'
+          + '<input type="text" class="form-input task-w-lg" placeholder="多选" />'
+          + '<button type="button" class="task-del" title="删除" onclick="removeRmuScope(this)">&times;</button>'
+          + '</div>';
+        list.appendChild(row);
+      }
+
+      function removeRmuScope(btn) {
+        var row = btn.closest('.task-row');
+        var list = document.getElementById('rmuScopeList');
+        if (row && list && list.children.length > 1) row.remove();
+        else rmuToast('至少保留一条项目范围条件');
+      }
+
+      /* 素材组织过滤 */
+      function rmuToggleOrg(input) {
+        rmuToast('素材组织过滤已' + (input.checked ? '开启' : '关闭'));
+      }
+
+      /* 素材范围：文件夹 chips（配合全局文件夹选择器，target=rmu） */
+      function renderRmuFolderChips() {
+        var box = document.getElementById('rmuFolderChips');
+        if (!box) return;
+        box.innerHTML = rmuFolders.map(function (f) {
+          return '<span class="task-chip"><span class="nm">' + f.name + '</span>'
+            + '<span class="x" onclick="removeRmuFolder(\'' + f.id + '\')">&times;</span></span>';
+        }).join('');
+        var cnt = document.getElementById('rmuFolderCount');
+        if (cnt) cnt.textContent = rmuFolders.length;
+      }
+
+      function removeRmuFolder(id) {
+        rmuFolders = rmuFolders.filter(function (f) { return f.id !== id; });
+        renderRmuFolderChips();
+      }
+
       /* ===== 名称下钻：切换 Tab 并自动带入对应列表的筛选项 ===== */
       function setAutoDeliveryFilter(tabKey, filterType, optionText, value) {
         var root = document.getElementById('auto-delivery-' + tabKey);
@@ -18923,22 +20038,26 @@
       /* ===== 四期：AI素材列按类型分组弹框（R9）。AI素材总数 = AI原片+素材复刻+素材追加之和；素材追加仅测出状态有（测出后追加投放，独立计数不计入素材复刻），测出未收到追加时显示 0，测试中/未测出无该组 ===== */
       var AI_MATERIAL_BREAKDOWN = {
         '短剧1': [
-          { type: 'AI原片', count: 90, items: [ { name: '原片-钩子01', id: 'M8001' }, { name: '原片-剧情02', id: 'M8002' }, { name: '原片-高潮03', id: 'M8003' } ] },
-          { type: '素材复刻', count: 35, items: [ { name: '二创-混剪A1', id: 'M8101' }, { name: '二创-混剪A2', id: 'M8102' }, { name: '二创-混剪A3', id: 'M8103' } ] },
+          { type: 'AI原片', status: 'hit', count: 90, items: [ { name: '原片-钩子01', id: 'M8001' }, { name: '原片-剧情02', id: 'M8002' }, { name: '原片-高潮03', id: 'M8003' } ] },
+          { type: '素材复刻', status: 'hit', count: 35, items: [ { name: '二创-混剪A1', id: 'M8101' }, { name: '二创-混剪A2', id: 'M8102' }, { name: '二创-混剪A3', id: 'M8103' } ] },
           { type: '素材追加', count: 20, items: [ { name: '二创-混剪A2', id: 'M8102' }, { name: '二创-混剪A3', id: 'M8103' } ] }
         ],
         '短剧3': [
-          { type: 'AI原片', count: 95, items: [ { name: '原片-钩子11', id: 'M8201' }, { name: '原片-剧情12', id: 'M8202' }, { name: '原片-高潮13', id: 'M8203' } ] },
-          { type: '素材复刻', count: 0, items: [] }
+          { type: 'AI原片', status: 'miss', count: 95, items: [ { name: '原片-钩子11', id: 'M8201' }, { name: '原片-剧情12', id: 'M8202' }, { name: '原片-高潮13', id: 'M8203' } ] },
+          { type: '素材复刻', status: 'testing', count: 12, items: [ { name: '二创-混剪D1', id: 'M8701' }, { name: '二创-混剪D2', id: 'M8702' } ] }
         ],
         '短剧4': [
-          { type: 'AI原片', count: 95, items: [ { name: '原片-钩子21', id: 'M8301' }, { name: '原片-剧情22', id: 'M8302' }, { name: '原片-高潮23', id: 'M8303' } ] },
-          { type: '素材复刻', count: 25, items: [ { name: '二创-混剪B1', id: 'M8401' }, { name: '二创-混剪B2', id: 'M8402' } ] }
+          { type: 'AI原片', status: 'hit', count: 95, items: [ { name: '原片-钩子21', id: 'M8301' }, { name: '原片-剧情22', id: 'M8302' }, { name: '原片-高潮23', id: 'M8303' } ] },
+          { type: '素材复刻', status: 'testing', count: 25, items: [ { name: '二创-混剪B1', id: 'M8401' }, { name: '二创-混剪B2', id: 'M8402' } ] }
         ],
         '短剧5': [
-          { type: 'AI原片', count: 55, items: [ { name: '原片-钩子31', id: 'M8501' }, { name: '原片-剧情32', id: 'M8502' } ] },
-          { type: '素材复刻', count: 12, items: [ { name: '二创-混剪C1', id: 'M8601' } ] },
+          { type: 'AI原片', status: 'hit', count: 55, items: [ { name: '原片-钩子31', id: 'M8501' }, { name: '原片-剧情32', id: 'M8502' } ] },
+          { type: '素材复刻', status: 'miss', count: 12, items: [ { name: '二创-混剪C1', id: 'M8601' } ] },
           { type: '素材追加', count: 0, items: [] }
+        ],
+        '短剧6': [
+          { type: 'AI原片', status: 'miss', count: 50, items: [ { name: '原片-钩子31', id: 'M8801' }, { name: '原片-剧情32', id: 'M8802' } ] },
+          { type: '素材复刻', status: 'miss', count: 12, items: [ { name: '二创-混剪E1', id: 'M8901' }, { name: '二创-混剪E2', id: 'M8902' } ] }
         ]
       };
 
@@ -18951,6 +20070,7 @@
         html += groups.map(function (g) {
           var head = '<div style="margin: 10px 0 4px; display: flex; align-items: center; gap: 8px;">'
             + '<span style="font-weight: 600;">' + g.type + '</span>'
+            + (g.status ? '<span class="tag tag-' + ({ testing: 'warning', hit: 'success', miss: 'error' }[g.status]) + '" style="font-size: 11px; flex-shrink: 0;">' + ({ testing: '测试中', hit: '测出', miss: '未测出' }[g.status]) + '</span>' : '')
             + '<span style="font-size: 12px; color: #6b7280;">' + g.count + ' 条</span>'
             + '</div>';
           if (!g.items.length) return head + '<div style="font-size: 12px; color: #9ca3af;">暂无素材</div>';
@@ -19833,6 +20953,58 @@
           if (match) g.checked = cb.checked;
         });
         dyRenderGroupOpts();
+      }
+    </script>
+    <script>
+      /* ===== 推广管理 · 小程序列表页 ===== */
+      function mpToast(msg) {
+        if (typeof amToast === 'function') { amToast(msg); return; }
+        var t = document.getElementById('am-toast');
+        if (!t) { t = document.createElement('div'); t.id = 'am-toast'; t.className = 'am-toast'; document.body.appendChild(t); }
+        t.textContent = msg; t.classList.add('show');
+        clearTimeout(t._timer); t._timer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+      }
+      function mpReset() {
+        var bar = document.querySelector('#page-ocean-micro-app .filter-bar');
+        if (bar) {
+          bar.querySelectorAll('input').forEach(function (el) { el.value = ''; });
+          bar.querySelectorAll('select').forEach(function (el) { el.selectedIndex = 0; });
+        }
+        mpToast('已重置');
+      }
+      function mpCount() {
+        var v = document.getElementById('mpName').value;
+        document.getElementById('mpCountTip').textContent = v.length + ' / 50';
+      }
+      function mpOpenAdd() {
+        document.getElementById('mp-add-title').textContent = '新增小程序';
+        document.querySelector('#mp-add input[name="mpType"][value="微小"]').checked = true;
+        document.getElementById('mpPlatform').value = '';
+        document.getElementById('mpPlatAccount').value = '';
+        document.getElementById('mpName').value = '';
+        document.getElementById('mpOriginId').value = '';
+        document.getElementById('mpAppId').value = '';
+        document.getElementById('mpCountTip').textContent = '0 / 50';
+        amOpen('mp-add');
+      }
+      function mpOpenEdit(name) {
+        mpOpenAdd();
+        document.getElementById('mp-add-title').textContent = '编辑小程序';
+        document.getElementById('mpName').value = name;
+        mpCount();
+      }
+      function mpSave() {
+        var plat = document.getElementById('mpPlatform').value;
+        var acct = document.getElementById('mpPlatAccount').value;
+        var name = document.getElementById('mpName').value.trim();
+        var origin = document.getElementById('mpOriginId').value.trim();
+        if (!plat || !acct || !name || !origin) {
+          mpToast('请填写完整必填项（平台 / 平台账号 / 小程序名称 / 小程序原账号ID）');
+          return;
+        }
+        var type = document.querySelector('#mp-add input[name="mpType"]:checked').value;
+        mpToast('保存成功（原型演示）');
+        amClose('mp-add');
       }
     </script>
     <script src="scripts/header-user.js?v=20260924"></script>
