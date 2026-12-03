@@ -11,6 +11,7 @@
  *     options: [ { id: '6', name: '英语 (English)', meta: '' }, ... ],
  *     selected: ['6'],                          // 初始已选 id
  *     maxWidth: '320px',                        // 可选，覆盖默认 420px
+ *     compact: true,                            // 可选，紧凑模式：选中项显示在触发器内，不渲染已选标签/清空按钮（用于筛选栏等单行场景）
  *     onChange: function (selected) { }         // selected: [{id,name,meta}]
  *   });
  *
@@ -61,6 +62,7 @@
     var self = this;
 
     this.el.classList.add('ms');
+    if (this.opts.compact) this.el.classList.add('ms-compact');
     if (this.opts.maxWidth) this.el.style.maxWidth = this.opts.maxWidth;
     this.el.innerHTML =
       '<div class="ms-field">' +
@@ -148,13 +150,24 @@
     var selected = this.getSelected();
     var n = selected.length;
 
-    var tpl = this.opts.countLabel || '已选：{n} 项';
-    this.labelEl.textContent = n ? tpl.replace('{n}', n) : (this.opts.placeholder || '请选择');
+    if (this.opts.compact) {
+      /* 紧凑模式：选中项名称直接显示在触发器内（超长由 CSS ellipsis 截断，title 保留全文），
+         不渲染下方已选标签，避免撑高筛选栏 */
+      var names = selected.map(function (o) {
+        return o.name + (o.meta ? '（' + o.meta + '）' : '');
+      });
+      this.labelEl.textContent = n ? names.join('、') : (this.opts.placeholder || '请选择');
+      this.labelEl.title = n ? names.join('、') : '';
+      this.tagsEl.innerHTML = '';
+    } else {
+      var tpl = this.opts.countLabel || '已选：{n} 项';
+      this.labelEl.textContent = n ? tpl.replace('{n}', n) : (this.opts.placeholder || '请选择');
 
-    this.tagsEl.innerHTML = selected.map(function (o) {
-      return '<span class="ms-tag">' + esc(o.name) + (o.meta ? '（' + esc(o.meta) + '）' : '') +
-        '<button type="button" data-id="' + esc(o.id) + '" title="移除">&times;</button></span>';
-    }).join('');
+      this.tagsEl.innerHTML = selected.map(function (o) {
+        return '<span class="ms-tag">' + esc(o.name) + (o.meta ? '（' + esc(o.meta) + '）' : '') +
+          '<button type="button" data-id="' + esc(o.id) + '" title="移除">&times;</button></span>';
+      }).join('');
+    }
 
     if (typeof this.opts.onChange === 'function') this.opts.onChange(selected);
   };

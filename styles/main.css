@@ -5724,3 +5724,17 @@ body {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+/* AI素材列素材类型状态标色（首测投放优化 R5）：橙=测试中、绿=测出、红=未测出 */
+.ai-mat-testing {
+  color: var(--color-warning);
+  font-weight: 500;
+}
+
+.ai-mat-hit {
+  color: var(--color-success);
+  font-weight: 500;
+}
+
+.ai-mat-miss {
+  color: var(--color-text-tertiary);

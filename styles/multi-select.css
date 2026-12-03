@@ -125,6 +125,14 @@
 
 .ms-tag button:hover { color: var(--color-error); }
 
+/* ---- 紧凑模式（筛选栏等单行场景）----
+   选中项名称直接显示在触发器内，不再于下方平铺已选标签；
+   隐藏独立清空按钮（由筛选栏「重置」统一处理），使组件与 .filter-select 观感一致。 */
+.ms-compact .ms-tags { display: none; }
+.ms-compact .ms-clear { display: none; }
+.ms-compact .ms-field { gap: 0; }
+.ms-compact .ms-trigger { width: 100%; }
+
 /* ---- 与表单行配合：标签和触发器保持同一水平线 ----
    多选下拉整体高度 = 触发器(32px) + 已选标签，若按默认 align-items:center
    会让左侧 label 落到两行中间；这里把整行改为顶部对齐，label 自然与触发器同排。 */

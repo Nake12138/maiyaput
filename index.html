@@ -1442,7 +1442,7 @@
               <!-- 短剧 Tab -->
               <div id="ai-auto-task-drama" class="tab-content" style="display: none;">
                 <div class="filter-bar">
-                  <!-- 创建时间置于筛选区首位（同标准投放 账户/项目/单元 口径，默认选中当天）；其余筛选项顺序与表格列顺序保持一致：ID → 开关 → 短剧 → 任务模板 → 测出状态 → 创建人 -->
+                  <!-- 创建时间置于筛选区首位（同标准投放 账户/项目/单元 口径，默认选中当天）；其余筛选项顺序与表格列顺序保持一致：ID → 开关 → 短剧 → 任务模板 → 测出状态 → 素材类型（多选） → 创建人 -->
                   <div class="filter-range">
                     <span class="filter-range-label">创建时间</span>
                     <input type="text" placeholder="开始时间" />
@@ -1482,6 +1482,7 @@
                     <option value="tested">测出</option>
                     <option value="untested">未测出</option>
                   </select>
+                  <div id="ai-drama-material-filter" style="width: 190px;"></div>
                   <select class="filter-select" id="ai-drama-creator-filter">
                     <option value="">请选择创建人</option>
                     <option value="nake">小C</option>
@@ -1724,6 +1725,15 @@
                       </tbody>
                     </table>
                   </div>
+
+                  <div class="pagination">
+                    <span class="pagination-info">共 5 条</span>
+                    <div class="pagination-pages">
+                      <button class="page-btn" onclick="changePage('prev')">&lt;</button>
+                      <button class="page-btn active" onclick="changePage(1)">1</button>
+                      <button class="page-btn" onclick="changePage('next')">&gt;</button>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -1900,7 +1910,7 @@
                   </div>
 
                   <div class="pagination">
-                    <span class="pagination-info">共 5 条</span>
+                    <span class="pagination-info">共 3 条</span>
                     <div class="pagination-pages">
                       <button class="page-btn" onclick="changePage('prev')">&lt;</button>
                       <button class="page-btn active" onclick="changePage(1)">1</button>
@@ -18192,8 +18202,47 @@
         if (status) status.value = '';
       }
 
+      /* 素材类型多选筛选：枚举同标准投放「请选择素材类型」（AI原片 / 素材复刻 / 素材追加）；筛选口径 = 对应素材类型的素材数量 > 0 即筛出，未选时展示全部 */
+      var aiDramaMaterialMs = null;
+      function aiDramaMaterialInit() {
+        var box = document.getElementById('ai-drama-material-filter');
+        if (!box || !window.MultiSelect || aiDramaMaterialMs) return;
+        aiDramaMaterialMs = MultiSelect.init(box, {
+          placeholder: '请选择素材类型',
+          options: [
+            { id: 'AI原片', name: 'AI原片' },
+            { id: '素材复刻', name: '素材复刻' },
+            { id: '素材追加', name: '素材追加' }
+          ],
+          maxWidth: '190px',
+          compact: true
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', aiDramaMaterialInit);
+      } else {
+        aiDramaMaterialInit();
+      }
+
       function searchAiDramaList() {
-        alert('查询短剧列表');
+        var root = document.getElementById('ai-auto-task-drama');
+        var sel = aiDramaMaterialMs ? aiDramaMaterialMs.getSelectedIds() : [];
+        var shown = 0;
+        root.querySelectorAll('table.data-table tbody tr').forEach(function (tr) {
+          var cell = tr.querySelector('.ai-created-est');
+          var hit = true;
+          if (sel.length && cell) {
+            var counts = {};
+            var re = /(AI原片|素材复刻|素材追加)\s*(\d+)/g, m;
+            while ((m = re.exec(cell.textContent))) counts[m[1]] = parseInt(m[2], 10) || 0;
+            hit = sel.some(function (t) { return (counts[t] || 0) > 0; });
+          }
+          tr.style.display = hit ? '' : 'none';
+          if (hit) shown++;
+        });
+        var info = root.querySelector('.pagination-info');
+        if (info) info.textContent = '共 ' + shown + ' 条';
+        amToast('查询完成（素材类型：' + (sel.length ? sel.join('、') : '全部') + '，共 ' + shown + ' 条）（原型演示）');
       }
 
       function resetAiDramaFilters() {
@@ -18205,6 +18254,10 @@
         if (sw) sw.value = '';
         var creator = document.getElementById('ai-drama-creator-filter');
         if (creator) creator.value = '';
+        if (aiDramaMaterialMs) aiDramaMaterialMs.setSelected([]);
+        root.querySelectorAll('table.data-table tbody tr').forEach(function (tr) { tr.style.display = ''; });
+        var pag = root.querySelector('.pagination-info');
+        if (pag) pag.textContent = '共 5 条';
         root.querySelectorAll('.filter-range input').forEach(function (i) { i.value = aiTodayStr(); });
         clearAiDramaSelection();
       }
