@@ -5738,3 +5738,448 @@ body {
 
 .ai-mat-miss {
   color: var(--color-text-tertiary);
+  font-weight: 500;
+}
+
+/* ============================================================
+   全域推广 · 素材更新（rmu）· 创建素材自动任务抽屉（克隆自 roi3）
+   ============================================================ */
+
+#modal-rmu-task-overlay.drawer-overlay {
+  z-index: 1000;
+}
+
+#modal-rmu-task.drawer {
+  z-index: 1001;
+}
+
+#modal-rmu-task .task-modal-card {
+  width: min(760px, calc(100vw - 64px));
+  height: 100vh;
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.16);
+  animation: drawer-slide-in 0.28s ease-out;
+}
+
+#modal-rmu-task .task-modal-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+#modal-rmu-task .task-modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+#modal-rmu-task .task-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 20px;
+  background: #f5f6f8;
+}
+
+#modal-rmu-task .task-modal-footer {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--color-border);
+  background: #fff;
+}
+
+#modal-rmu-task .task-modal-footer .btn {
+  min-width: 76px;
+  justify-content: center;
+}
+
+#modal-rmu-task .task-section {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 16px 20px 18px;
+  margin-bottom: 12px;
+}
+
+#modal-rmu-task .task-section:last-child {
+  margin-bottom: 0;
+}
+
+#modal-rmu-task .task-section-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 18px;
+  padding: 0 0 12px 12px;
+  position: relative;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+#modal-rmu-task .task-section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 3px;
+  height: 15px;
+  border-radius: 2px;
+  background: var(--color-info);
+}
+
+#modal-rmu-task .task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+#modal-rmu-task .task-row:last-child {
+  margin-bottom: 0;
+}
+
+#modal-rmu-task .task-row.indent {
+  padding-left: 128px;
+}
+
+#modal-rmu-task .task-row.is-error .form-input,
+#modal-rmu-task .task-row.is-error .form-select {
+  border-color: var(--color-error);
+}
+
+#modal-rmu-task .task-row.is-error .segmented-control {
+  box-shadow: 0 0 0 1px var(--color-error);
+}
+
+#modal-rmu-task .task-row.is-error .task-label {
+  color: var(--color-error);
+}
+
+#modal-rmu-task .task-label {
+  flex: 0 0 116px;
+  width: 116px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  line-height: 32px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+#modal-rmu-task .task-ctrl {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+
+#modal-rmu-task .task-ctrl.stack {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+#modal-rmu-task .task-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#modal-rmu-task .task-time-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#modal-rmu-task .task-time-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#modal-rmu-task .task-w-xxs { width: 76px; flex: none; }
+#modal-rmu-task .task-w-xs { width: 96px; flex: none; }
+#modal-rmu-task .task-w-sm { width: 124px; flex: none; }
+#modal-rmu-task .task-w-md { width: 240px; flex: none; }
+#modal-rmu-task .task-w-lg { width: 100%; max-width: 380px; }
+#modal-rmu-task .task-w-time { width: 122px; flex: none; }
+
+#modal-rmu-task .task-text { font-size: 13px; color: var(--color-text-primary); }
+#modal-rmu-task .task-hint { font-size: 12px; color: var(--color-text-tertiary); }
+#modal-rmu-task .task-sep { color: var(--color-text-tertiary); }
+#modal-rmu-task .req { color: var(--color-error); font-style: normal; margin-right: 2px; }
+#modal-rmu-task .segmented-control { flex: none; }
+#modal-rmu-task .form-link { font-size: 13px; line-height: 1.4; }
+
+#modal-rmu-task .task-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#modal-rmu-task .task-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--color-info-bg);
+  color: var(--color-info);
+  font-size: 12px;
+}
+
+#modal-rmu-task .task-chip .x { cursor: pointer; opacity: 0.7; font-size: 12px; }
+#modal-rmu-task .task-chip .x:hover { opacity: 1; }
+
+#modal-rmu-task .task-del {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  flex: none;
+}
+
+#modal-rmu-task .task-del:hover { color: var(--color-error); background: var(--color-bg-hover); }
+
+/* 卡片选择：执行类型 / 素材分配方式 */
+#modal-rmu-task .ai-card-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#modal-rmu-task .ai-card-group.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#modal-rmu-task .ai-card {
+  position: relative;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+#modal-rmu-task .ai-card:hover { border-color: #a8ccff; }
+
+#modal-rmu-task .ai-card.on {
+  border-color: var(--color-info);
+  background: #f2f8ff;
+}
+
+#modal-rmu-task .ai-card-t {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+}
+
+#modal-rmu-task .ai-card-ck {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #c9ccd4;
+  border-radius: 3px;
+  background: var(--color-white);
+  color: transparent;
+  font-size: 10px;
+  line-height: 12px;
+  text-align: center;
+}
+
+#modal-rmu-task .ai-card.on .ai-card-ck {
+  background: var(--color-info);
+  border-color: var(--color-info);
+  color: #fff;
+}
+
+#modal-rmu-task .ai-card-d {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-tertiary);
+}
+
+/* 已选资源标签（抖音号 / 主体包 / 应用包 / 账户包） */
+#modal-rmu-task .ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+#modal-rmu-task .ai-chips.flat {
+  margin-top: 0;
+  align-items: center;
+}
+
+#modal-rmu-task .ai-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 300px;
+  padding: 2px 8px;
+  border: 1px solid #d6e6ff;
+  border-radius: var(--radius-sm);
+  background: #f2f8ff;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-text-secondary);
+}
+
+#modal-rmu-task .ai-chip .nm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#modal-rmu-task .ai-chip .x { flex: none; cursor: pointer; color: var(--color-text-tertiary); }
+#modal-rmu-task .ai-chip .x:hover { color: var(--color-error); }
+
+/* ============================================================
+   全域推广 · 素材更新（rmu）：抽屉尺寸覆盖 + 列表页专属样式
+   ============================================================ */
+
+/* ---- 抽屉：宽版（约 1180px），标题栏关闭按钮在左 ---- */
+#modal-rmu-task .task-modal-card {
+  width: min(1180px, calc(100vw - 80px));
+}
+#modal-rmu-task .task-modal-header {
+  justify-content: flex-start;
+  gap: 14px;
+}
+#modal-rmu-task .task-modal-header .drawer-close { order: 0; }
+#modal-rmu-task .task-modal-header h3 { order: 1; }
+#modal-rmu-task .task-modal-body { padding: 16px 28px 20px; }
+#modal-rmu-task .task-section { padding: 16px 28px 18px; }
+#modal-rmu-task .task-label {
+  flex: 0 0 152px;
+  width: 152px;
+  justify-content: flex-end;
+  text-align: right;
+}
+#modal-rmu-task .task-row.indent { padding-left: 164px; }
+#modal-rmu-task .task-ctrl { gap: 10px; }
+#modal-rmu-task .task-w-lg { max-width: 380px; }
+#modal-rmu-task .task-section-title .tip-icon { margin-right: 6px; }
+#modal-rmu-task .rmu-unit-blue { font-size: 13px; color: var(--color-info); }
+#modal-rmu-task .rmu-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border: 1px solid #d6e6ff;
+  border-radius: 4px;
+  background: #f2f8ff;
+  color: var(--color-info);
+  font-size: 12px;
+}
+#modal-rmu-task .task-row.is-error .task-label { justify-content: flex-end; }
+
+/* ---- 筛选栏：组合框 + 搜索小按钮 ---- */
+.rmu-filter-bar .filter-bar-row { gap: var(--space-3); }
+.rmu-combo { min-width: 210px; }
+.rmu-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 100%;
+  flex: none;
+  border: none;
+  border-left: 1px solid var(--color-border);
+  background: var(--color-bg-soft);
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+}
+.rmu-icon-btn:hover { color: var(--color-info); background: var(--color-info-bg); }
+.rmu-more-filter { margin-left: 2px; white-space: nowrap; }
+
+/* ---- 批量操作条 ---- */
+.rmu-batch-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 2px 4px 12px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.rmu-batch-bar b { color: var(--color-info); font-weight: 600; }
+
+/* ---- 表格：双行单元格 / 状态 / 分页省略号 ---- */
+.rmu-table th, .rmu-table td { white-space: nowrap; }
+.rmu-cell-main {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--color-text-primary);
+}
+.rmu-cell-sub {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+.rmu-state-danger { color: var(--color-error); }
+.rmu-state-ok { color: var(--color-success); }
+.rmu-state-muted { color: var(--color-text-tertiary); }
+.rmu-icon-btn-in-table { border: none; background: transparent; cursor: pointer; }
+.rmu-page-ellipsis { padding: 0 4px; color: var(--color-text-tertiary); user-select: none; }
+
+/* ---- 素材量 / 更新状态 ---- */
+.rmu-mat-num { font-size: 13px; color: var(--color-text-primary); }
+.rmu-mat-stats { display: flex; gap: 10px; margin-top: 2px; font-size: 12px; white-space: nowrap; }
+.rmu-mat-stats .c-blue { color: var(--color-info); }
+.rmu-mat-stats .c-green { color: var(--color-success); }
+.rmu-mat-stats .c-red { color: var(--color-error); }
+.rmu-dot-ok, .rmu-dot-warn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+.rmu-dot-ok { background: var(--color-success); }
+.rmu-dot-warn { background: var(--color-warning); }
+
+/* ---- 窄屏：表格横向滚动由 .table-wrapper 承载 ---- */
+.rmu-table-project { min-width: 1480px; }
+.rmu-table-detail { min-width: 1420px; }

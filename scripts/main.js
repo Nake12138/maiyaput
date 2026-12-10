@@ -84,6 +84,13 @@ function showPage(pageName) {
     return;
   }
 
+  // 半自动投放已并入「全域推广 · 自动化投放」，作为其页签之一
+  if (pageName === 'roi3-semi-delivery') {
+    showPage('roi3-auto-delivery');
+    if (typeof switchRoi3Tab === 'function') switchRoi3Tab('semi');
+    return;
+  }
+
   // 本应用内已有页面：单页切换
   const targetPage = document.getElementById('page-' + pageName);
   if (targetPage) {
@@ -116,6 +123,10 @@ function showPage(pageName) {
 
 function handleHashRoute() {
   const hash = window.location.hash.replace('#', '');
+  if (hash === 'roi3-semi-delivery') {
+    showPage('roi3-semi-delivery');
+    return;
+  }
   if (hash) {
     const targetPage = document.getElementById('page-' + hash);
     if (targetPage) {
