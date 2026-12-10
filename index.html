@@ -15452,6 +15452,8 @@
       var rsPickKeyword = '';     /* 挑号面板搜索关键字 */
       var rsMatMode = 'unified';  /* unified 项目统一 | split 项目均分 */
       var RS_MAT_UNIFIED_MAX = 200;
+      /* 项目均分：素材总数上限 */
+      var RS_MAT_SPLIT_MAX = 500;
       /* 单任务可提交的账户数上限 */
       var RS_ACC_MAX_PER_TASK = 100;
       var rsLastConfig = null;    /* 上次配置（复制任务时带出） */
@@ -16751,7 +16753,7 @@
         /* 项目均分：可超过 200，但每个项目最多 200 个，多出的舍弃 */
         var per = projects ? Math.floor(matCount / projects) : 0;
         var perUsed = Math.min(per, RS_MAT_UNIFIED_MAX);
-        var usedTotal = projects ? Math.min(matCount, projects * RS_MAT_UNIFIED_MAX) : matCount;
+        var usedTotal = projects ? Math.min(matCount, RS_MAT_SPLIT_MAX, projects * RS_MAT_UNIFIED_MAX) : matCount;
         return {
           mode: 'split',
           matCount: matCount,
@@ -16768,7 +16770,7 @@
         if (!plan.matCount) {
           el.textContent = rsMatMode === 'unified'
             ? '默认为本次所选全部素材（上限 ' + RS_MAT_UNIFIED_MAX + ' 个）'
-            : '所选素材将均分给每个项目（素材不重复）';
+            : '所选素材将均分给每个项目（最多选 ' + RS_MAT_SPLIT_MAX + ' 个，每个项目最多分到 ' + RS_MAT_UNIFIED_MAX + ' 个）';
           return;
         }
         if (plan.mode === 'unified') {
@@ -17024,6 +17026,10 @@
           showAiToast('项目统一模式最多选择 ' + RS_MAT_UNIFIED_MAX + ' 个素材（当前 ' + rsMatDraft.length + ' 个），请先减少素材');
           return;
         }
+        if (rsMatMode === 'split' && rsMatDraft.length > RS_MAT_SPLIT_MAX) {
+          showAiToast('项目均分模式最多选择 ' + RS_MAT_SPLIT_MAX + ' 个素材（当前 ' + rsMatDraft.length + ' 个），请先减少素材');
+          return;
+        }
         rsMatConfirmed = rsMatDraft.slice();
         closeRsMatPicker();
         renderRsMatChips();
@@ -17166,6 +17172,10 @@
           var uniRow = document.getElementById('rsRowMatMode');
           if (uniRow) uniRow.classList.add('is-error');
           miss.push('项目统一最多选择 ' + RS_MAT_UNIFIED_MAX + ' 个素材（当前 ' + rsMatConfirmed.length + ' 个）');
+        } else if (rsMatMode === 'split' && rsMatConfirmed.length > RS_MAT_SPLIT_MAX) {
+          var splitRow = document.getElementById('rsRowMatMode');
+          if (splitRow) splitRow.classList.add('is-error');
+          miss.push('项目均分最多选择 ' + RS_MAT_SPLIT_MAX + ' 个素材（当前 ' + rsMatConfirmed.length + ' 个）');
         } else if (rsMatMode === 'split') {
           var splitPlan = rsMatPlan();
           if (splitPlan.projects && splitPlan.matCount < splitPlan.projects) {
