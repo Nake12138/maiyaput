@@ -4949,7 +4949,7 @@
                           <td>2026-11-06 10:12:33</td>
                           <td>
                             <div class="row-actions">
-                              <button class="row-action-btn" onclick="openRoi3SemiTask('copy')">复制</button>
+                              <button class="row-action-btn" onclick="openRoi3SemiTask('copy', '1102')">复制</button>
                               <button class="row-action-btn danger" onclick="askRoi3SemiDelete(this, '1102', '谁言寸草心')">删除</button>
                             </div>
                           </td>
@@ -4981,7 +4981,7 @@
                           <td>2026-11-05 16:40:07</td>
                           <td>
                             <div class="row-actions">
-                              <button class="row-action-btn" onclick="openRoi3SemiTask('copy')">复制</button>
+                              <button class="row-action-btn" onclick="openRoi3SemiTask('copy', '1101')">复制</button>
                               <button class="row-action-btn danger" onclick="askRoi3SemiDelete(this, '1101', '明月照归途')">删除</button>
                             </div>
                           </td>
@@ -5013,7 +5013,7 @@
                           <td>2026-11-04 09:32:18</td>
                           <td>
                             <div class="row-actions">
-                              <button class="row-action-btn" onclick="openRoi3SemiTask('copy')">复制</button>
+                              <button class="row-action-btn" onclick="openRoi3SemiTask('copy', '1100')">复制</button>
                               <button class="row-action-btn danger" onclick="askRoi3SemiDelete(this, '1100', '重生之都市医仙')">删除</button>
                             </div>
                           </td>
@@ -15262,7 +15262,7 @@
       }
 
       /* ---- 打开 / 关闭新建任务弹框 ---- */
-      function openRoi3SemiTask(mode) {
+      function openRoi3SemiTask(mode, taskId) {
         var el = document.getElementById('modal-roi3-semi-task');
         if (!el) return;
 
@@ -15300,8 +15300,17 @@
         var titleEl = document.getElementById('modal-roi3-semi-task-title');
         if (titleEl) titleEl.textContent = mode === 'copy' ? '复制全域半自动投放' : '新建全域半自动投放';
 
-        /* 复制任务：带出上次使用的账户ID与抖音号 */
+        /* 复制任务：按任务ID 查询详情并回显（原型用列表数据模拟接口返回） */
         if (mode === 'copy') {
+          var detail = rsFetchTaskDetail(taskId);
+          if (detail) {
+            rsApplyTaskDetail(detail);
+            showAiToast('已按任务 ' + taskId + ' 的详情回填，可直接修改后提交');
+          } else {
+            showAiToast('未查询到任务 ' + taskId + ' 的详情，请手动填写');
+          }
+        }
+        if (false) {
           var cfg = readRsConfig();
           if (cfg) {
             applyRsConfig(cfg);
@@ -16757,6 +16766,77 @@
 
         var totalEl = document.getElementById('rsTaskTotal');
         if (totalEl) totalEl.textContent = String(tbody.querySelectorAll('tr[data-task-row]').length);
+      }
+
+      /* 模拟「查询任务详情」接口：从当前任务列表行 + 内置数据还原该任务的全部配置 */
+      function rsFetchTaskDetail(taskId) {
+        var tr = document.querySelector('#rsTaskBody tr[data-task-row="' + taskId + '"]');
+        if (!tr) return null;
+        var tds = tr.children;
+        var dramaText = tds[3] ? tds[3].textContent.replace(/\s+/g, ' ').trim() : '';
+        var dramaName = tds[3] && tds[3].querySelector('span') ? tds[3].querySelector('span').textContent.trim() : dramaText;
+        var dramaId = (dramaText.match(/ID:[^0-9]*([0-9]+)/) || [])[1] || '';
+        var dyTipEl = tr.querySelector('.rs-dy-count');
+        var tip = dyTipEl ? (dyTipEl.getAttribute('data-tip') || '') : '';
+        var dyIds = [];
+        tip.split(/\r?\n|&#10;/).forEach(function (line) {
+          var m = line.match(/\|\s*([0-9]+)\s*$/);
+          if (m) dyIds.push(m[1]);
+        });
+        if (!dyIds.length) {
+          var sel = tr.querySelector('.rs-dy-count');
+          var n = sel ? parseInt(sel.textContent, 10) : 0;
+          dyIds = rsSelectedPool.slice(0, n);
+        }
+        var accCount = tds[4] ? parseInt(tds[4].textContent, 10) : 1;
+        if (!(accCount > 0)) accCount = 1;
+        var matCount = tds[7] ? (parseInt(tds[7].textContent, 10) || 0) : 0;
+        var modeText = tds[8] ? tds[8].textContent : '';
+        var roi = tds[9] ? tds[9].textContent.trim() : '';
+        var budget = tds[10] ? tds[10].textContent.trim() : '';
+        return { taskId: taskId, dramaName: dramaName, dramaId: dramaId, dyIds: dyIds,
+                 accCount: accCount, roi: roi, budget: budget, matCount: matCount,
+                 revMode: /用户付费/.test(modeText) ? 'iap' : 'mix' };
+      }
+
+      /* 回显任务详情：短剧 / 抖音号 / 账户与分配 / 投放配置，与调接口查询详情等价 */
+      function rsApplyTaskDetail(d) {
+        var drama = null;
+        for (var i = 0; i < RS_DRAMAS.length; i++) {
+          if (d.dramaId && RS_DRAMAS[i].id === d.dramaId) { drama = RS_DRAMAS[i]; break; }
+          if (RS_DRAMAS[i].nm === d.dramaName) { drama = RS_DRAMAS[i]; break; }
+        }
+        if (drama) {
+          rsDramaSel = drama;
+          var input = document.getElementById('rsDramaInput');
+          if (input) input.value = drama.nm;
+          var hint = document.getElementById('rsDramaHint');
+          if (hint) hint.textContent = drama.nm;
+          renderRsDramaInfo();
+        }
+        /* 只保留本号池中存在的抖音号，保持「剧 × 号」占用提示 */
+        rsSelectedPool = d.dyIds.filter(function (id) { return !!rsDyById(id); });
+        var usable = RS_ACCOUNTS.filter(function (a) { return !a.state; });
+        rsAccList = usable.slice(0, Math.max(1, d.accCount)).map(function (a) { return a.id; });
+        /* 按原任务账户数轮询分配 */
+        rsAssigned = rsAccList.map(function (accId) {
+          return { accId: accId, accNm: rsAccountName(accId), dyIds: [] };
+        });
+        rsSelectedPool.forEach(function (dyId, i) {
+          if (rsAssigned.length) rsAssigned[i % rsAssigned.length].dyIds.push(dyId);
+        });
+        rsMatMode = 'unified';
+        rsMatConfirmed = RS_MATERIALS.slice(0, d.matCount > 0 ? d.matCount : 3).concat();
+        var roiEl = document.getElementById('rsRoi');
+        if (roiEl) roiEl.value = d.roi || '1.2';
+        var budEl = document.getElementById('rsBudget');
+        if (budEl) budEl.value = d.budget || '300';
+        renderRsPkgOptions();
+        renderRsMatMode();
+        renderRsMatChips();
+        rsRenderAll();
+        renderRsDyList();
+        updateRsMatModeHint();
       }
 
       function submitRoi3SemiTask() {
