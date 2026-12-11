@@ -14236,7 +14236,6 @@
                   <button class="btn btn-outline btn-sm" type="button" onclick="openRsAccImport()">+ 批量导入账户ID</button>
                   <button class="btn btn-outline btn-sm" type="button" id="rsAccClearBtn" onclick="clearRsAccs()">清空</button>
                   <button class="btn btn-outline btn-sm" type="button" onclick="rsRebalanceByTally()">一键重排</button>
-                  <span class="task-hint" id="rsAccHint">尚未导入账户</span>
                 </div>
                 <div class="rs-move-bar" id="rsMoveBar" style="display: none;">
                   <span>已选 <b id="rsMoveCount">0</b> 个抖音号，移动到</span>
@@ -15334,7 +15333,7 @@
         { id: '1762334820591922', nm: '巨量-看剧不打烊-17', state: '该账户已被用户（娜可）认领，无法使用该账户！' },
         { id: '1762334820592067', nm: '巨量-短剧工厂-18' },
         { id: '1762334820592113', nm: '巨量-剧场日常-19', state: '该账户已开启自动化投放状态，无法使用该账户！' },
-        { id: '1762334820592254', nm: '巨量-剧星人-20' },
+        { id: '1762334820592254', nm: '巨量-剧星人-20', state: '账户所属主体当前限制中，无法使用该账户！' },
         { id: '1762334820592398', nm: '巨量-爆款剧场-21', state: '该账户无三级组织，无法使用该账户！' },
         { id: '1762334820592441', nm: '巨量-剧透社-22' },
         { id: '1762334820592586', nm: '巨量-追更中-23' },
@@ -16714,15 +16713,9 @@
 
       function updateRsPairSum() {
         var sum = document.getElementById('rsPairSum');
-        var accHint = document.getElementById('rsAccHint');
         var dyCount = rsProjectCount();
         var accClear = document.getElementById('rsAccClearBtn');
         if (accClear) accClear.style.display = rsAccList.length ? '' : 'none';
-        if (accHint) {
-          accHint.textContent = rsAccList.length
-            ? ('已导入 ' + rsAccList.length + ' 个账户' + (rsSelectedPool.length ? ' · 已选 ' + rsSelectedPool.length + ' 个抖音号' : ''))
-            : '尚未导入账户';
-        }
         if (sum) {
           sum.textContent = '共 ' + rsAssigned.length + ' 个账户 · ' + dyCount + ' 个抖音号 · 将创建 ' + dyCount + ' 个项目';
         }
