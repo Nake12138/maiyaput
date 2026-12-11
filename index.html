@@ -5041,14 +5041,15 @@
                 </div>
               </div>
 
-              <div id="roi3-semi-account" class="tab-content" style="display: none;">
+              <div id="roi3-auto-delivery-account" class="tab-content" style="display: none;">
                 <div class="filter-bar">
+                  <select class="filter-select">
+                    <option value="">请选择任务类型</option>
+                    <option value="auto">自动化</option>
+                    <option value="semi">半自动</option>
+                  </select>
+
                   <div class="filter-bar-row">
-                    <select class="filter-select">
-                      <option value="">请选择任务类型</option>
-                      <option value="auto">自动化</option>
-                      <option value="semi">半自动</option>
-                    </select>
                     <div class="filter-range">
                       <span class="filter-range-label">创建时间</span>
                       <input type="text" placeholder="开始时间" />
@@ -5059,273 +5060,204 @@
                     </div>
                     <select class="filter-select">
                       <option value="">请选择创建人</option>
-                      <option>小A</option>
-                      <option>小B</option>
+                      <option>小C</option>
+                      <option>小C</option>
                     </select>
-                    <div class="filter-combo" data-filter-type="rs-account">
+                    <div class="filter-combo" data-filter-type="roi3-acc-task-name">
                       <select class="filter-combo-select">
-                        <option>账户名称</option>
-                        <option>账户ID</option>
-                        <option>账户列表ID</option>
+                        <option>任务名称</option>
+                        <option>任务ID</option>
                       </select>
                       <input type="text" class="filter-combo-input" placeholder="请输入" />
                     </div>
-                    <div class="filter-combo" data-filter-type="rs-drama">
+                    <div class="filter-combo" data-filter-type="roi3-acc-account-name">
                       <select class="filter-combo-select">
-                        <option>短剧名称</option>
-                        <option>短剧ID</option>
-                      </select>
-                      <input type="text" class="filter-combo-input" placeholder="请输入短剧名称" />
-                    </div>
-                  </div>
-                  <div class="filter-bar-row">
-                    <div class="filter-combo" data-filter-type="rs-douyin">
-                      <select class="filter-combo-select">
-                        <option>抖音号名称</option>
-                        <option>抖音号ID</option>
+                        <option>账户名称</option>
+                        <option>账户ID</option>
                       </select>
                       <input type="text" class="filter-combo-input" placeholder="请输入" />
                     </div>
                     <select class="filter-select">
-                      <option value="">请选择执行状态</option>
-                      <option>上传中</option>
-                      <option>上传成功</option>
-                      <option>上传失败</option>
+                      <option value="">请选择短剧</option>
+                      <option>被拒婚后，全家偷听我心声逆天改命</option>
+                      <option>游子归家</option>
                     </select>
-                    <div class="filter-combo" data-filter-type="rs-task">
+                    <select class="filter-select">
+                      <option value="">请选择抖音号</option>
+                      <option>爆量转动</option>
+                      <option>每日一撞</option>
+                    </select>
+                  </div>
+                  <div class="filter-bar-row">
+                    <select class="filter-select">
+                      <option value="">请选择执行状态</option>
+                      <option>失效</option>
+                      <option>成功</option>
+                      <option>上传中</option>
+                    </select>
+                    <select class="filter-select">
+                      <option value="">请选择执行类型</option>
+                      <option>随机</option>
+                      <option>一户一剧</option>
+                      <option>一户一抖音号</option>
+                    </select>
+                    <div class="filter-combo" data-filter-type="roi3-acc-exec-id">
                       <select class="filter-combo-select">
-                        <option>任务ID</option>
+                        <option>执行ID</option>
                       </select>
-                      <input type="text" class="filter-combo-input" placeholder="请输入任务ID" />
+                      <input type="text" class="filter-combo-input" placeholder="请输入执行ID" />
                     </div>
                     <div class="filter-actions">
-                      <button class="btn btn-info btn-sm" onclick="showAiToast('查询半自动投放账户')">查询</button>
-                      <button class="btn btn-outline btn-sm" onclick="resetRoi3SemiFilters('account')">重置</button>
+                      <button class="btn btn-info btn-sm" onclick="showAiToast('查询账户列表')">查询</button>
+                      <button class="btn btn-outline btn-sm" onclick="resetRoi3Filters('account')">重置</button>
                     </div>
                   </div>
                 </div>
 
-                <div class="filter-status">已选择<span id="rsSemiAccCount">0</span>个 <span class="link" onclick="batchRetryAiRows('账户')">重试</span></div>
+                <div class="filter-status">已选择<span id="roi3AccountSelectedCount">0</span>个 <span class="link" onclick="roi3BatchRetry()">重试</span></div>
+
+                <div class="roi3-table-tools">
+                  <span title="列设置">⚙</span>
+                  <span title="全屏">⛶</span>
+                </div>
 
                 <div class="table-card">
                   <div class="table-wrapper">
                     <table class="data-table">
                       <thead>
                         <tr>
-                          <th class="checkbox-col"><input type="checkbox" id="rsSemiAccAll" onclick="toggleSelectAllAiRows('rsSemiAccAll','rs-semi-acc-checkbox','rsSemiAccCount')" /></th>
-                          <th>ID</th>
+                          <th class="checkbox-col"><input type="checkbox" id="selectAllRoi3Accounts" onclick="toggleSelectAllRoi3Accounts(this)" title="全选本页" /></th>
+                          <th>执行ID</th>
                           <th>账户信息</th>
+                          <th>任务信息</th>
+                          <th>任务类型</th>
                           <th>投放短剧</th>
                           <th>投放抖音号</th>
-                          <th>商品状态</th>
                           <th>提交项目数</th>
                           <th>操作</th>
-                          <th>任务ID</th>
-                          <th>任务类型</th>
+                          <th>执行类型</th>
                           <th>创建时间</th>
                           <th>执行状态</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-acc-checkbox" onclick="updateAiRowSelectedCount('rs-semi-acc','rsSemiAccCount')" /></td>
-                          <td><span class="link" onclick="drillRoi3SemiAccToProject('8812')">8812</span></td>
+                          <td><input type="checkbox" class="roi3-account-checkbox" onchange="updateRoi3AccountSelectedCount()" /></td>
+                          <td>36508</td>
                           <td>
-                            <span>巨量-星野-01</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590186</div>
+                            <span class="link">snk-情感剧-IAA喜剧-图文混剪巴扎黑-0分-116</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1858422859408387</div>
                           </td>
                           <td>
-                            <span class="link">谁言寸草心</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 163</div>
+                            <span class="link">复制_复制-素材上限验证-3939077-</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 278</div>
                           </td>
-                          <td>
-                            <span class="link">野可剧场</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169477</div>
-                            <span class="link" title="查看更多抖音号：星河追剧社 80941169512、爆款短剧社 80941170044">+2</span></td>
-                          <td><span class="product-lib-status success" title="商品库名称：短剧商品库-国内&#10;商品库ID：8184139660478227&#10;商品名称：谁言寸草心[端原生]&#10;商品ID：1793239808737306554">成功</span></td>
-                          <td>
-                            <span class="link" onclick="drillRoi3SemiAccToProject('8812')">3</span>
-                            <div class="stat-stack">
-                              <div class="stat-row">
-                                <span class="stat-success-text">成功3</span>
-                                <span class="stat-fail-text">失败0</span>
-                              </div>
-                            </div>
-                          </td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新账户记录 8812')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试账户记录 8812')">重试</button></div></td>
-                          <td>1102</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>2026-11-06 10:12:41</td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">上传成功</span></td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-acc-checkbox" onclick="updateAiRowSelectedCount('rs-semi-acc','rsSemiAccCount')" /></td>
-                          <td><span class="link" onclick="drillRoi3SemiAccToProject('8813')">8813</span></td>
-                          <td>
-                            <span>巨量-星河剧场-02</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590213</div>
-                          </td>
-                          <td>
-                            <span class="link">谁言寸草心</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 163</div>
-                          </td>
-                          <td>
-                            <span class="link">速看短剧</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169633</div>
-                            <span class="link" title="查看更多抖音号：午夜放映厅 80941169704">+1</span></td>
-                          <td><span class="product-lib-status success" title="商品库名称：短剧商品库-国内&#10;商品库ID：8184139660478227&#10;商品名称：谁言寸草心[端原生]&#10;商品ID：1793239808737306554">成功</span></td>
-                          <td>
-                            <span class="link" onclick="drillRoi3SemiAccToProject('8813')">2</span>
-                            <div class="stat-stack">
-                              <div class="stat-row">
-                                <span class="stat-success-text">成功1</span>
-                                <span class="stat-fail-text fail-clickable" onclick="openRoi3SemiFailDetail(8813, '巨量-星河剧场-02', 1)">失败1</span>
-                              </div>
-                            </div>
-                          </td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新账户记录 8813')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试账户记录 8813')">重试</button></div></td>
-                          <td>1102</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>2026-11-06 10:12:43</td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">上传成功</span></td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-acc-checkbox" onclick="updateAiRowSelectedCount('rs-semi-acc','rsSemiAccCount')" /></td>
-                          <td><span class="link" onclick="drillRoi3SemiAccToProject('8790')">8790</span></td>
-                          <td>
-                            <span>巨量-速看短剧-03</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590457</div>
-                          </td>
-                          <td>
-                            <span class="link">明月照归途</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 622</div>
-                          </td>
-                          <td>
-                            <span class="link">剧能说</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169548</div>
-                            <span class="link" title="查看更多抖音号：深夜剧场 80941169935">+1</span></td>
-                          <td>
-                            <div class="stat-stack">
-                              <div class="stat-row"><span class="product-lib-status failed" title="商品同步失败：商品 1793239808737311021 审核未通过，无法加入商品库（错误码 40193）">失败</span></div>
-                              <div class="stat-row"><span class="product-lib-error" title="商品同步失败：商品 1793239808737311021 审核未通过，无法加入商品库（错误码 40193）">商品同步失败：商品 1793239808737311021 审核未通过，无法加入商品库（错误码 40193）</span></div>
-                            </div>
-                          </td>
-                          <td>
-                            <span class="link" onclick="drillRoi3SemiAccToProject('8790')">2</span>
-                            <div class="stat-stack">
-                              <div class="stat-row">
-                                <span class="stat-success-text">成功1</span>
-                                <span class="stat-fail-text fail-clickable" onclick="openRoi3SemiFailDetail(8790, '巨量-速看短剧-03', 1)">失败1</span>
-                              </div>
-                            </div>
-                          </td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新账户记录 8790')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试账户记录 8790')">重试</button></div></td>
-                          <td>1101</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>2026-11-05 16:40:22</td>
-                          <td><span style="color: var(--color-error); font-weight: 600;">上传失败</span></td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-acc-checkbox" onclick="updateAiRowSelectedCount('rs-semi-acc','rsSemiAccCount')" /></td>
-                          <td><span class="link" onclick="drillRoi3SemiAccToProject('8805')">8805</span></td>
-                          <td>
-                            <span>巨量-追剧小分队-05</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590733</div>
-                          </td>
-                          <td>
-                            <span class="link">重生之都市医仙</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 715</div>
-                          </td>
-                          <td>
-                            <span class="link">一小时追剧</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169761</div>
-                            <span class="link" title="查看更多抖音号：追剧小分队 80941169827">+1</span></td>
-                          <td><span class="product-lib-status success" title="商品库名称：短剧商品库-国内&#10;商品库ID：8184139660478227&#10;商品名称：重生之都市医仙[端原生]&#10;商品ID：1793239808737312005">成功</span></td>
-                          <td>
-                            <span class="link" onclick="drillRoi3SemiAccToProject('8805')">2</span>
-                            <div class="stat-stack">
-                              <div class="stat-row">
-                                <span class="stat-success-text">成功2</span>
-                                <span class="stat-fail-text">失败0</span>
-                              </div>
-                            </div>
-                          </td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新账户记录 8805')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试账户记录 8805')">重试</button></div></td>
-                          <td>1100</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>2026-11-04 09:32:20</td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">上传成功</span></td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-acc-checkbox" onclick="updateAiRowSelectedCount('rs-semi-acc','rsSemiAccCount')" /></td>
-                          <td><span class="link" onclick="drillRoi3SemiAccToProject('8806')">8806</span></td>
-                          <td>
-                            <span>巨量-短剧研究所-06</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590871</div>
-                          </td>
-                          <td>
-                            <span class="link">重生之都市医仙</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 715</div>
-                          </td>
-                          <td>
-                            <span class="link">短剧研究所</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169880</div>
-                            <span class="link" title="查看更多抖音号：一口气看完 80941169991">+1</span></td>
-                          <td><span class="product-lib-status success" title="商品库名称：短剧商品库-国内&#10;商品库ID：8184139660478227&#10;商品名称：重生之都市医仙[端原生]&#10;商品ID：1793239808737312005">成功</span></td>
-                          <td>
-                            <span class="link" onclick="drillRoi3SemiAccToProject('8806')">2</span>
-                            <div class="stat-stack">
-                              <div class="stat-row">
-                                <span class="stat-success-text">成功2</span>
-                                <span class="stat-fail-text">失败0</span>
-                              </div>
-                            </div>
-                          </td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新账户记录 8806')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试账户记录 8806')">重试</button></div></td>
-                          <td>1100</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>2026-11-04 09:32:22</td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">上传成功</span></td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-acc-checkbox" onclick="updateAiRowSelectedCount('rs-semi-acc','rsSemiAccCount')" /></td>
-                          <td><span class="link" onclick="drillRoi3SemiAccToProject('8807')">8807</span></td>
-                          <td>
-                            <span>巨量-深夜剧场-07</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590908</div>
-                          </td>
-                          <td>
-                            <span class="link">重生之都市医仙</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 715</div>
-                          </td>
-                          <td>
-                            <span class="link">深夜剧场</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169935</div>
-                            <span class="link" title="查看更多抖音号：甜剧放映室 80941170008、爆款短剧社 80941170044">+2</span></td>
-                          <td><span class="product-lib-status success" title="商品库名称：短剧商品库-国内&#10;商品库ID：8184139660478227&#10;商品名称：重生之都市医仙[端原生]&#10;商品ID：1793239808737312005">成功</span></td>
-                          <td>
-                            <span class="link" onclick="drillRoi3SemiAccToProject('8807')">3</span>
-                            <div class="stat-stack">
-                              <div class="stat-row">
-                                <span class="stat-success-text">成功3</span>
-                                <span class="stat-fail-text">失败0</span>
-                              </div>
-                            </div>
-                          </td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新账户记录 8807')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试账户记录 8807')">重试</button></div></td>
-                          <td>278</td>
                           <td><span class="task-type-tag auto">自动化</span></td>
-                          <td>2026-11-04 09:32:25</td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">上传成功</span></td>
+                          <td>
+                            <span class="link">被拒婚后，全家偷听我心声逆天改命</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID:3939077</div>
+                          </td>
+                          <td>
+                            <span class="link">爆量转动</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 90746833110</div>
+                            <span class="link" title="查看更多抖音号">+1</span>
+                          </td>
+                          <td><span class="link">2</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text">成功: 2</span><span class="stat-row-empty">失充: 0</span></div></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('账户', 36508)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('账户', 36508)">重试</button></div></td>
+                          <td>随机</td>
+                          <td>2026-10-29 12:41:46</td>
+                          <td><span style="color: var(--color-error); font-weight: 600;">失效</span></td>
+                        </tr>
+                        <tr>
+                          <td><input type="checkbox" class="roi3-account-checkbox" onchange="updateRoi3AccountSelectedCount()" /></td>
+                          <td>36507</td>
+                          <td>
+                            <span class="link">snk-情感剧-IAA喜剧-图文混剪巴扎黑-0分-116</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1858422859408387</div>
+                          </td>
+                          <td>
+                            <span class="link">复制_复制-素材上限验证-3939077-</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 278</div>
+                          </td>
+                          <td><span class="task-type-tag auto">自动化</span></td>
+                          <td>
+                            <span class="link">被拒婚后，全家偷听我心声逆天改命</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID:3939077</div>
+                          </td>
+                          <td>
+                            <span class="link">爆量转动</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 5230643736</div>
+                          </td>
+                          <td><span class="link">1</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text">成功: 1</span><span class="stat-row-empty">失充: 0</span></div></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('账户', 36507)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('账户', 36507)">重试</button></div></td>
+                          <td>随机</td>
+                          <td>2026-10-29 12:31:42</td>
+                          <td><span style="color: var(--color-error); font-weight: 600;">失效</span></td>
+                        </tr>
+                        <tr>
+                          <td><input type="checkbox" class="roi3-account-checkbox" onchange="updateRoi3AccountSelectedCount()" /></td>
+                          <td>36503</td>
+                          <td>
+                            <span class="link">snk-情感剧-IAA喜剧-图文混剪巴扎黑-0分-116</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1858422859408387</div>
+                          </td>
+                          <td>
+                            <span class="link">复制_复制-素材上限验证-3939077-</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 276</div>
+                          </td>
+                          <td><span class="task-type-tag auto">自动化</span></td>
+                          <td>
+                            <span class="link">被拒婚后，全家偷听我心声逆天改命</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID:3939077</div>
+                          </td>
+                          <td>
+                            <span class="link">爆量转动</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 18737484606</div>
+                            <span class="link" title="查看更多抖音号">+2</span>
+                          </td>
+                          <td><span class="link">3</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text">成功: 1</span><span class="stat-fail-text">失充: 2</span></div></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('账户', 36503)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('账户', 36503)">重试</button></div></td>
+                          <td>随机</td>
+                          <td>2026-10-29 12:01:38</td>
+                          <td><span style="color: var(--color-error); font-weight: 600;">失效</span></td>
+                        </tr>
+                        <tr>
+                          <td><input type="checkbox" class="roi3-account-checkbox" onchange="updateRoi3AccountSelectedCount()" /></td>
+                          <td>36502</td>
+                          <td>
+                            <span class="link">snk-情感剧-IAA喜剧-图文混剪巴扎黑-0分-116</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1858422859408387</div>
+                          </td>
+                          <td>
+                            <span class="link">复制_复制-素材上限验证-3939077-</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 277</div>
+                          </td>
+                          <td><span class="task-type-tag semi">半自动</span></td>
+                          <td>
+                            <span class="link">被拒婚后，全家偷听我心声逆天改命</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID:3939077</div>
+                          </td>
+                          <td>
+                            <span class="link">每日一撞</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169477</div>
+                          </td>
+                          <td><span class="link">4</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text">成功: 0</span><span class="stat-fail-text">失充: 4</span></div></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('账户', 36502)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('账户', 36502)">重试</button></div></td>
+                          <td>随机</td>
+                          <td>2026-10-29 11:57:35</td>
+                          <td><span style="color: var(--color-error); font-weight: 600;">失效</span></td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
+
                   <div class="pagination">
-                    <span class="pagination-info">共 6 项</span>
+                    <span class="pagination-info">共 118 项</span>
                     <div class="pagination-pages">
                       <button class="page-btn" onclick="changePage('prev')">&lt;</button>
                       <button class="page-btn active" onclick="changePage(1)">1</button>
+                      <button class="page-btn" onclick="changePage(2)">2</button>
+                      <button class="page-btn" onclick="changePage(3)">3</button>
                       <button class="page-btn" onclick="changePage('next')">&gt;</button>
                     </div>
                     <select class="page-size-select">
@@ -5340,14 +5272,15 @@
                 </div>
               </div>
 
-              <div id="roi3-semi-project" class="tab-content" style="display: none;">
+              <div id="roi3-auto-delivery-project" class="tab-content" style="display: none;">
                 <div class="filter-bar">
+                  <select class="filter-select">
+                    <option value="">请选择任务类型</option>
+                    <option value="auto">自动化</option>
+                    <option value="semi">半自动</option>
+                  </select>
+
                   <div class="filter-bar-row">
-                    <select class="filter-select">
-                      <option value="">请选择任务类型</option>
-                      <option value="auto">自动化</option>
-                      <option value="semi">半自动</option>
-                    </select>
                     <div class="filter-range">
                       <span class="filter-range-label">创建时间</span>
                       <input type="text" placeholder="开始时间" />
@@ -5358,79 +5291,94 @@
                     </div>
                     <select class="filter-select">
                       <option value="">请选择创建人</option>
-                      <option>小A</option>
-                      <option>小B</option>
+                      <option>小C</option>
+                      <option>小C</option>
                     </select>
-                    <div class="filter-combo" data-filter-type="rs-account">
+                    <div class="filter-combo" data-filter-type="roi3-proj-task-name">
+                      <select class="filter-combo-select">
+                        <option>任务名称</option>
+                        <option>任务ID</option>
+                      </select>
+                      <input type="text" class="filter-combo-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-combo" data-filter-type="roi3-proj-account-name">
                       <select class="filter-combo-select">
                         <option>账户名称</option>
                         <option>账户ID</option>
-                        <option>账户列表ID</option>
                       </select>
                       <input type="text" class="filter-combo-input" placeholder="请输入" />
                     </div>
-                    <div class="filter-combo" data-filter-type="rs-project">
+                    <div class="filter-combo" data-filter-type="roi3-proj-name">
                       <select class="filter-combo-select">
                         <option>项目名称</option>
                         <option>项目ID</option>
-                        <option>项目列表ID</option>
                       </select>
-                      <input type="text" class="filter-combo-input" placeholder="请输入" />
-                    </div>
-                  </div>
-                  <div class="filter-bar-row">
-                    <div class="filter-combo" data-filter-type="rs-drama">
-                      <select class="filter-combo-select">
-                        <option>短剧名称</option>
-                        <option>短剧ID</option>
-                      </select>
-                      <input type="text" class="filter-combo-input" placeholder="请输入短剧名称" />
-                    </div>
-                    <div class="filter-combo" data-filter-type="rs-douyin">
-                      <select class="filter-combo-select">
-                        <option>抖音号名称</option>
-                        <option>抖音号ID</option>
-                      </select>
-                      <input type="text" class="filter-combo-input" placeholder="请输入" />
-                    </div>
-                    <div class="filter-combo" data-filter-type="rs-task">
-                      <select class="filter-combo-select">
-                        <option>任务ID</option>
-                      </select>
-                      <input type="text" class="filter-combo-input" placeholder="请输入任务ID" />
+                      <input type="text" class="filter-combo-input" placeholder="请输入项目ID" />
                     </div>
                     <select class="filter-select">
-                      <option value="">请选择项目提交状态</option>
-                      <option>进行中</option>
-                      <option>提交成功</option>
-                      <option>提交失败</option>
+                      <option value="">请选择短剧</option>
+                      <option>被拒婚后，全家偷听我心声逆天改命</option>
+                      <option>游子归家</option>
+                    </select>
+                  </div>
+                  <div class="filter-bar-row">
+                    <select class="filter-select">
+                      <option value="">请选择抖音号</option>
+                      <option>爆量转动</option>
+                      <option>每日一撞</option>
+                    </select>
+                    <select class="filter-select">
+                      <option value="">项目提交状态</option>
+                      <option>失效</option>
+                      <option>成功</option>
+                      <option>部分成功</option>
                     </select>
                     <select class="filter-select">
                       <option value="">请选择投放变现模式</option>
-                      <option>混合投放(IAP+IAA)</option>
-                      <option>用户付费(IAP)</option>
+                      <option>混合投放（IAP+IAA）</option>
+                      <option>用户付费（IAP）</option>
                     </select>
+                    <select class="filter-select">
+                      <option value="">请选择执行类型</option>
+                      <option>随机</option>
+                      <option>一户一剧</option>
+                      <option>一户一抖音号</option>
+                    </select>
+                    <div class="filter-combo" data-filter-type="roi3-proj-exec-id">
+                      <select class="filter-combo-select">
+                        <option>执行ID</option>
+                      </select>
+                      <input type="text" class="filter-combo-input" placeholder="请输入执行ID" />
+                    </div>
+                    <div class="filter-combo" data-filter-type="roi3-proj-id">
+                      <select class="filter-combo-select">
+                        <option>项目ID</option>
+                      </select>
+                      <input type="text" class="filter-combo-input" placeholder="请输入项目ID" />
+                    </div>
                     <div class="filter-actions">
-                      <button class="btn btn-info btn-sm" onclick="showAiToast('查询半自动投放项目')">查询</button>
-                      <button class="btn btn-outline btn-sm" onclick="resetRoi3SemiFilters('project')">重置</button>
+                      <button class="btn btn-info btn-sm" onclick="showAiToast('查询项目列表')">查询</button>
+                      <button class="btn btn-outline btn-sm" onclick="resetRoi3Filters('project')">重置</button>
                     </div>
                   </div>
                 </div>
 
-                <div class="filter-status">已选择<span id="rsSemiPrjCount">0</span>个 <span class="link" onclick="rsBatchRetryProjects()">重试</span></div>
+                <div class="roi3-table-tools">
+                  <span title="列设置">⚙</span>
+                  <span title="全屏">⛶</span>
+                </div>
 
                 <div class="table-card">
                   <div class="table-wrapper">
                     <table class="data-table">
                       <thead>
                         <tr>
-                          <th class="checkbox-col"><input type="checkbox" id="rsSemiPrjAll" onclick="toggleSelectAllAiRows('rsSemiPrjAll','rs-semi-prj-checkbox','rsSemiPrjCount')" /></th>
                           <th>ID</th>
                           <th>项目信息</th>
+                          <th>任务信息</th>
+                          <th>任务类型</th>
                           <th>账户信息</th>
                           <th>投放短剧</th>
-                          <th>任务ID</th>
-                          <th>任务类型</th>
                           <th>抖音号信息</th>
                           <th>素材量</th>
                           <th>项目提交状态</th>
@@ -5438,466 +5386,176 @@
                           <th>投放变现模式</th>
                           <th>全域ROI系数</th>
                           <th>日预算</th>
+                          <th>执行类型</th>
                           <th>创建时间</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-prj-checkbox" onclick="updateAiRowSelectedCount('rs-semi-prj','rsSemiPrjCount')" /></td>
-                          <td>6301</td>
+                          <td>6251</td>
                           <td>
-                            <span class="link">巨量-星野-01#野可剧场#谁言寸草心#20261106</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 6712993</div>
+                            <span class="link">乐量#393007#A-278_假少爷倒塌了，全家跪地爆娘#20261029</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID:--</div>
                           </td>
                           <td>
-                            <span class="link">巨量-星野-01</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590186</div>
+                            <span class="link">复制_复制-素材上限验证-3939077-</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 278</div>
                           </td>
                           <td>
-                            <span class="link">谁言寸草心</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 163</div>
+                            <span class="link">snk-情感剧-IAA喜剧-图文混剪巴扎黑-0分-116</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1858422859408387</div>
                           </td>
-                          <td>1102</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
+                          <td><span class="task-type-tag auto">自动化</span></td>
                           <td>
-                            <span class="link">野可剧场</span>
+                            <span class="link">被拒婚后，全家偷听我心声逆天改命</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID:3939077</div>
+                          </td>
+                          <td>
+                            <span class="link">每日一撞</span>
                             <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169477</div>
                           </td>
                           <td>
-                            <div class="ai-material-submit">实际提交 8</div>
-                            <div class="ai-material-stat"><span class="wait">待上传0</span> <span class="ok">成功8</span> <span class="fail">失败0</span></div>
+                            <div>实际提交 <span class="link">--</span></div>
+                            <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功2</span> <span class="stat-fail-text">失败3</span></div></div>
                           </td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">提交成功</span></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新项目 6301 的提交状态')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试项目 6301')">重试</button></div></td>
+                          <td>
+                            <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
+                            <div style="color: var(--color-error); font-size: 12px;">失效</div>
+                          </td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('项目', 6251)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('项目', 6251)">重试</button></div></td>
                           <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1.05</td>
+                          <td>1</td>
                           <td>300</td>
-                          <td>2026-11-06 10:12:41</td>
+                          <td>随机</td>
+                          <td>2026-10-29 12:41:46</td>
                         </tr>
                         <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-prj-checkbox" onclick="updateAiRowSelectedCount('rs-semi-prj','rsSemiPrjCount')" /></td>
-                          <td>6302</td>
+                          <td>6250</td>
                           <td>
-                            <span class="link">巨量-星野-01#星河追剧社#谁言寸草心#20261106</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 6712994</div>
+                            <span class="link">乐量#393007#A-278_假少爷倒塌了，全家跪地爆娘#20261029</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID:--</div>
                           </td>
                           <td>
-                            <span class="link">巨量-星野-01</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590186</div>
+                            <span class="link">复制_复制-素材上限验证-3939077-</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 278</div>
                           </td>
                           <td>
-                            <span class="link">谁言寸草心</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 163</div>
+                            <span class="link">snk-情感剧-IAA喜剧-图文混剪巴扎黑-0分-116</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1858422859408387</div>
                           </td>
-                          <td>1102</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>
-                            <span class="link">星河追剧社</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169512</div>
-                          </td>
-                          <td>
-                            <div class="ai-material-submit">实际提交 8</div>
-                            <div class="ai-material-stat"><span class="wait">待上传0</span> <span class="ok">成功8</span> <span class="fail">失败0</span></div>
-                          </td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">提交成功</span></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新项目 6302 的提交状态')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试项目 6302')">重试</button></div></td>
-                          <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1.05</td>
-                          <td>300</td>
-                          <td>2026-11-06 10:12:41</td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-prj-checkbox" onclick="updateAiRowSelectedCount('rs-semi-prj','rsSemiPrjCount')" /></td>
-                          <td>6303</td>
-                          <td>
-                            <span class="link">巨量-星野-01#爆款短剧社#谁言寸草心#20261106</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 6712995</div>
-                          </td>
-                          <td>
-                            <span class="link">巨量-星野-01</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590186</div>
-                          </td>
-                          <td>
-                            <span class="link">谁言寸草心</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 163</div>
-                          </td>
-                          <td>1102</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>
-                            <span class="link">爆款短剧社</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941170044</div>
-                          </td>
-                          <td>
-                            <div class="ai-material-submit">实际提交 8</div>
-                            <div class="ai-material-stat"><span class="wait">待上传0</span> <span class="ok">成功8</span> <span class="fail">失败0</span></div>
-                          </td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">提交成功</span></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新项目 6303 的提交状态')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试项目 6303')">重试</button></div></td>
-                          <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1.05</td>
-                          <td>300</td>
-                          <td>2026-11-06 10:12:41</td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-prj-checkbox" onclick="updateAiRowSelectedCount('rs-semi-prj','rsSemiPrjCount')" /></td>
-                          <td>6304</td>
-                          <td>
-                            <span class="link">巨量-星河剧场-02#速看短剧#谁言寸草心#20261106</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 6712996</div>
-                          </td>
-                          <td>
-                            <span class="link">巨量-星河剧场-02</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590213</div>
-                          </td>
-                          <td>
-                            <span class="link">谁言寸草心</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 163</div>
-                          </td>
-                          <td>1102</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>
-                            <span class="link">速看短剧</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169633</div>
-                          </td>
-                          <td>
-                            <div class="ai-material-submit">实际提交 8</div>
-                            <div class="ai-material-stat"><span class="wait">待上传0</span> <span class="ok">成功8</span> <span class="fail">失败0</span></div>
-                          </td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">提交成功</span></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新项目 6304 的提交状态')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试项目 6304')">重试</button></div></td>
-                          <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1.05</td>
-                          <td>300</td>
-                          <td>2026-11-06 10:12:43</td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-prj-checkbox" onclick="updateAiRowSelectedCount('rs-semi-prj','rsSemiPrjCount')" /></td>
-                          <td>6305</td>
-                          <td>
-                            <span class="link">巨量-星河剧场-02#午夜放映厅#谁言寸草心#20261106</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 6712997</div>
-                          </td>
-                          <td>
-                            <span class="link">巨量-星河剧场-02</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590213</div>
-                          </td>
-                          <td>
-                            <span class="link">谁言寸草心</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 163</div>
-                          </td>
-                          <td>1102</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>
-                            <span class="link">午夜放映厅</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169704</div>
-                          </td>
-                          <td>
-                            <div class="ai-material-submit">实际提交 8</div>
-                            <div class="ai-material-stat"><span class="wait">待上传0</span> <span class="ok">成功8</span> <span class="fail">失败0</span></div>
-                          </td>
-                          <td><span style="color: var(--color-error); font-weight: 600;">提交失败</span></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新项目 6305 的提交状态')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试项目 6305')">重试</button></div></td>
-                          <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1.05</td>
-                          <td>300</td>
-                          <td>2026-11-06 10:12:43</td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-prj-checkbox" onclick="updateAiRowSelectedCount('rs-semi-prj','rsSemiPrjCount')" /></td>
-                          <td>6306</td>
-                          <td>
-                            <span class="link">巨量-速看短剧-03#剧能说#明月照归途#20261105</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 6712998</div>
-                          </td>
-                          <td>
-                            <span class="link">巨量-速看短剧-03</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590457</div>
-                          </td>
-                          <td>
-                            <span class="link">明月照归途</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 622</div>
-                          </td>
-                          <td>1101</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>
-                            <span class="link">剧能说</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169548</div>
-                          </td>
-                          <td>
-                            <div class="ai-material-submit">实际提交 3</div>
-                            <div class="ai-material-stat"><span class="wait">待上传0</span> <span class="ok">成功3</span> <span class="fail">失败3</span></div>
-                          </td>
-                          <td><span style="color: var(--color-error); font-weight: 600;">提交失败</span></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新项目 6306 的提交状态')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试项目 6306')">重试</button></div></td>
-                          <td>用户付费<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP)</span></td>
-                          <td>1.2</td>
-                          <td>200</td>
-                          <td>2026-11-05 16:40:22</td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-prj-checkbox" onclick="updateAiRowSelectedCount('rs-semi-prj','rsSemiPrjCount')" /></td>
-                          <td>6307</td>
-                          <td>
-                            <span class="link">巨量-速看短剧-03#深夜剧场#明月照归途#20261105</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 6712999</div>
-                          </td>
-                          <td>
-                            <span class="link">巨量-速看短剧-03</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590457</div>
-                          </td>
-                          <td>
-                            <span class="link">明月照归途</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 622</div>
-                          </td>
-                          <td>1101</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>
-                            <span class="link">深夜剧场</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169935</div>
-                          </td>
-                          <td>
-                            <div class="ai-material-submit">实际提交 6</div>
-                            <div class="ai-material-stat"><span class="wait">待上传0</span> <span class="ok">成功6</span> <span class="fail">失败0</span></div>
-                          </td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">提交成功</span></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新项目 6307 的提交状态')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试项目 6307')">重试</button></div></td>
-                          <td>用户付费<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP)</span></td>
-                          <td>1.2</td>
-                          <td>200</td>
-                          <td>2026-11-05 16:40:22</td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-prj-checkbox" onclick="updateAiRowSelectedCount('rs-semi-prj','rsSemiPrjCount')" /></td>
-                          <td>6308</td>
-                          <td>
-                            <span class="link">巨量-追剧小分队-05#一小时追剧#重生之都市医仙#20261104</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 6713000</div>
-                          </td>
-                          <td>
-                            <span class="link">巨量-追剧小分队-05</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590733</div>
-                          </td>
-                          <td>
-                            <span class="link">重生之都市医仙</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 715</div>
-                          </td>
-                          <td>1100</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>
-                            <span class="link">一小时追剧</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169761</div>
-                          </td>
-                          <td>
-                            <div class="ai-material-submit">实际提交 10</div>
-                            <div class="ai-material-stat"><span class="wait">待上传0</span> <span class="ok">成功10</span> <span class="fail">失败0</span></div>
-                          </td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">提交成功</span></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新项目 6308 的提交状态')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试项目 6308')">重试</button></div></td>
-                          <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1.1</td>
-                          <td>500</td>
-                          <td>2026-11-04 09:32:20</td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-prj-checkbox" onclick="updateAiRowSelectedCount('rs-semi-prj','rsSemiPrjCount')" /></td>
-                          <td>6309</td>
-                          <td>
-                            <span class="link">巨量-追剧小分队-05#追剧小分队#重生之都市医仙#20261104</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 6713001</div>
-                          </td>
-                          <td>
-                            <span class="link">巨量-追剧小分队-05</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590733</div>
-                          </td>
-                          <td>
-                            <span class="link">重生之都市医仙</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 715</div>
-                          </td>
-                          <td>1100</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>
-                            <span class="link">追剧小分队</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169827</div>
-                          </td>
-                          <td>
-                            <div class="ai-material-submit">实际提交 10</div>
-                            <div class="ai-material-stat"><span class="wait">待上传0</span> <span class="ok">成功10</span> <span class="fail">失败0</span></div>
-                          </td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">提交成功</span></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新项目 6309 的提交状态')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试项目 6309')">重试</button></div></td>
-                          <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1.1</td>
-                          <td>500</td>
-                          <td>2026-11-04 09:32:20</td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-prj-checkbox" onclick="updateAiRowSelectedCount('rs-semi-prj','rsSemiPrjCount')" /></td>
-                          <td>6310</td>
-                          <td>
-                            <span class="link">巨量-短剧研究所-06#短剧研究所#重生之都市医仙#20261104</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 6713002</div>
-                          </td>
-                          <td>
-                            <span class="link">巨量-短剧研究所-06</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590871</div>
-                          </td>
-                          <td>
-                            <span class="link">重生之都市医仙</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 715</div>
-                          </td>
-                          <td>1100</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>
-                            <span class="link">短剧研究所</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169880</div>
-                          </td>
-                          <td>
-                            <div class="ai-material-submit">实际提交 10</div>
-                            <div class="ai-material-stat"><span class="wait">待上传0</span> <span class="ok">成功10</span> <span class="fail">失败0</span></div>
-                          </td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">提交成功</span></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新项目 6310 的提交状态')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试项目 6310')">重试</button></div></td>
-                          <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1.1</td>
-                          <td>500</td>
-                          <td>2026-11-04 09:32:22</td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-prj-checkbox" onclick="updateAiRowSelectedCount('rs-semi-prj','rsSemiPrjCount')" /></td>
-                          <td>6311</td>
-                          <td>
-                            <span class="link">巨量-短剧研究所-06#一口气看完#重生之都市医仙#20261104</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 6713003</div>
-                          </td>
-                          <td>
-                            <span class="link">巨量-短剧研究所-06</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590871</div>
-                          </td>
-                          <td>
-                            <span class="link">重生之都市医仙</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 715</div>
-                          </td>
-                          <td>1100</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>
-                            <span class="link">一口气看完</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169991</div>
-                          </td>
-                          <td>
-                            <div class="ai-material-submit">实际提交 10</div>
-                            <div class="ai-material-stat"><span class="wait">待上传0</span> <span class="ok">成功10</span> <span class="fail">失败0</span></div>
-                          </td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">提交成功</span></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新项目 6311 的提交状态')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试项目 6311')">重试</button></div></td>
-                          <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1.1</td>
-                          <td>500</td>
-                          <td>2026-11-04 09:32:22</td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-prj-checkbox" onclick="updateAiRowSelectedCount('rs-semi-prj','rsSemiPrjCount')" /></td>
-                          <td>6312</td>
-                          <td>
-                            <span class="link">巨量-深夜剧场-07#深夜剧场#重生之都市医仙#20261104</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 6713004</div>
-                          </td>
-                          <td>
-                            <span class="link">巨量-深夜剧场-07</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590908</div>
-                          </td>
-                          <td>
-                            <span class="link">重生之都市医仙</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 715</div>
-                          </td>
-                          <td>1100</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>
-                            <span class="link">深夜剧场</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169935</div>
-                          </td>
-                          <td>
-                            <div class="ai-material-submit">实际提交 10</div>
-                            <div class="ai-material-stat"><span class="wait">待上传0</span> <span class="ok">成功10</span> <span class="fail">失败0</span></div>
-                          </td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">提交成功</span></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新项目 6312 的提交状态')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试项目 6312')">重试</button></div></td>
-                          <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1.1</td>
-                          <td>500</td>
-                          <td>2026-11-04 09:32:25</td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-prj-checkbox" onclick="updateAiRowSelectedCount('rs-semi-prj','rsSemiPrjCount')" /></td>
-                          <td>6313</td>
-                          <td>
-                            <span class="link">巨量-深夜剧场-07#甜剧放映室#重生之都市医仙#20261104</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 6713005</div>
-                          </td>
-                          <td>
-                            <span class="link">巨量-深夜剧场-07</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590908</div>
-                          </td>
-                          <td>
-                            <span class="link">重生之都市医仙</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 715</div>
-                          </td>
-                          <td>1100</td>
-                          <td><span class="task-type-tag semi">半自动</span></td>
-                          <td>
-                            <span class="link">甜剧放映室</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941170008</div>
-                          </td>
-                          <td>
-                            <div class="ai-material-submit">实际提交 10</div>
-                            <div class="ai-material-stat"><span class="wait">待上传0</span> <span class="ok">成功10</span> <span class="fail">失败0</span></div>
-                          </td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">提交成功</span></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新项目 6313 的提交状态')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试项目 6313')">重试</button></div></td>
-                          <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1.1</td>
-                          <td>500</td>
-                          <td>2026-11-04 09:32:25</td>
-                        </tr>
-                        <tr>
-                          <td class="checkbox-col"><input type="checkbox" class="rs-semi-prj-checkbox" onclick="updateAiRowSelectedCount('rs-semi-prj','rsSemiPrjCount')" /></td>
-                          <td>6314</td>
-                          <td>
-                            <span class="link">巨量-深夜剧场-07#爆款短剧社#重生之都市医仙#20261104</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 6713006</div>
-                          </td>
-                          <td>
-                            <span class="link">巨量-深夜剧场-07</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1762334820590908</div>
-                          </td>
-                          <td>
-                            <span class="link">重生之都市医仙</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 715</div>
-                          </td>
-                          <td>278</td>
                           <td><span class="task-type-tag auto">自动化</span></td>
                           <td>
-                            <span class="link">爆款短剧社</span>
-                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941170044</div>
+                            <span class="link">被拒婚后，全家偷听我心声逆天改命</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID:3939077</div>
                           </td>
                           <td>
-                            <div class="ai-material-submit">实际提交 10</div>
-                            <div class="ai-material-stat"><span class="wait">待上传0</span> <span class="ok">成功10</span> <span class="fail">失败0</span></div>
+                            <span class="link">爆量转动</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 90746833110</div>
                           </td>
-                          <td><span style="color: var(--color-success); font-weight: 600;">提交成功</span></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="showAiToast('刷新项目 6314 的提交状态')">刷新</button><button class="row-action-btn" onclick="showAiToast('已重试项目 6314')">重试</button></div></td>
+                          <td>
+                            <div>实际提交 <span class="link">--</span></div>
+                            <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功2</span> <span class="stat-fail-text">失败3</span></div></div>
+                          </td>
+                          <td>
+                            <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
+                            <div style="color: var(--color-error); font-size: 12px;">失效</div>
+                          </td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('项目', 6250)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('项目', 6250)">重试</button></div></td>
                           <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1.1</td>
-                          <td>500</td>
-                          <td>2026-11-04 09:32:25</td>
+                          <td>1</td>
+                          <td>300</td>
+                          <td>随机</td>
+                          <td>2026-10-29 12:41:46</td>
+                        </tr>
+                        <tr>
+                          <td>6249</td>
+                          <td>
+                            <span class="link">乐量#393007#A-278_假少爷倒塌了，全家跪地爆娘#20261029</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID:--</div>
+                          </td>
+                          <td>
+                            <span class="link">复制_复制-素材上限验证-3939077-</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 276</div>
+                          </td>
+                          <td>
+                            <span class="link">snk-情感剧-IAA喜剧-图文混剪巴扎黑-0分-116</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1858422859408387</div>
+                          </td>
+                          <td><span class="task-type-tag auto">自动化</span></td>
+                          <td>
+                            <span class="link">被拒婚后，全家偷听我心声逆天改命</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID:3939077</div>
+                          </td>
+                          <td>
+                            <span class="link">爆量转动</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 5230643736</div>
+                          </td>
+                          <td>
+                            <div>实际提交 <span class="link">--</span></div>
+                            <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功1</span> <span class="stat-fail-text">失败6</span></div></div>
+                          </td>
+                          <td>
+                            <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
+                            <div style="color: var(--color-error); font-size: 12px;">失效</div>
+                          </td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('项目', 6249)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('项目', 6249)">重试</button></div></td>
+                          <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
+                          <td>1</td>
+                          <td>300</td>
+                          <td>随机</td>
+                          <td>2026-10-29 12:31:42</td>
+                        </tr>
+                        <tr>
+                          <td>6248</td>
+                          <td>
+                            <span class="link">乐量#393007#A-278_假少爷倒塌了，全家跪地爆娘#20261029</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID:--</div>
+                          </td>
+                          <td>
+                            <span class="link">复制_复制-素材上限验证-3939077-</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 277</div>
+                          </td>
+                          <td>
+                            <span class="link">snk-情感剧-IAA喜剧-图文混剪巴扎黑-0分-116</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 1858422859408387</div>
+                          </td>
+                          <td><span class="task-type-tag semi">半自动</span></td>
+                          <td>
+                            <span class="link">被拒婚后，全家偷听我心声逆天改命</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID:3939077</div>
+                          </td>
+                          <td>
+                            <span class="link">每日一撞</span>
+                            <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169477</div>
+                          </td>
+                          <td>
+                            <div>实际提交 <span class="link">--</span></div>
+                            <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功0</span> <span class="stat-fail-text">失败0</span></div></div>
+                          </td>
+                          <td>
+                            <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
+                            <div style="color: var(--color-error); font-size: 12px;">失效</div>
+                          </td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('项目', 6248)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('项目', 6248)">重试</button></div></td>
+                          <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
+                          <td>1</td>
+                          <td>300</td>
+                          <td>随机</td>
+                          <td>2026-10-29 11:57:35</td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
+
                   <div class="pagination">
-                    <span class="pagination-info">共 14 项</span>
+                    <span class="pagination-info">共 234 项</span>
                     <div class="pagination-pages">
                       <button class="page-btn" onclick="changePage('prev')">&lt;</button>
                       <button class="page-btn active" onclick="changePage(1)">1</button>
+                      <button class="page-btn" onclick="changePage(2)">2</button>
+                      <button class="page-btn" onclick="changePage(3)">3</button>
+                      <button class="page-btn" onclick="changePage(4)">4</button>
+                      <button class="page-btn" onclick="changePage(5)">5</button>
                       <button class="page-btn" onclick="changePage('next')">&gt;</button>
                     </div>
                     <select class="page-size-select">
@@ -14950,8 +14608,8 @@
       var ROI3_MERGED_PANES = {
         task: 'roi3-auto-delivery-task',
         semi: 'roi3-semi-task',
-        account: 'roi3-semi-account',
-        project: 'roi3-semi-project'
+        account: 'roi3-auto-delivery-account',
+        project: 'roi3-auto-delivery-project'
       };
 
       function switchRoi3Tab(tabName) {
@@ -15209,7 +14867,7 @@
       }
 
       function resetRoi3SemiFilterValues(tabName) {
-        var root = document.getElementById('roi3-semi-' + tabName);
+        var root = document.getElementById(ROI3_MERGED_PANES[tabName] || ('roi3-semi-' + tabName));
         if (!root) return;
         root.querySelectorAll('.filter-select').forEach(function (s) { s.selectedIndex = 0; });
         root.querySelectorAll('.filter-input, .filter-combo-input').forEach(function (i) { i.value = ''; });
@@ -15237,8 +14895,10 @@
       function drillRoi3SemiWithFilter(tabName, filterType, optionText, value, label) {
         switchRoi3SemiTab(tabName);
         resetRoi3SemiFilterValues(tabName);
-        var root = document.getElementById('roi3-semi-' + tabName);
-        var combo = root ? root.querySelector('[data-filter-type="' + filterType + '"]') : null;
+        var root = document.getElementById(ROI3_MERGED_PANES[tabName] || ('roi3-semi-' + tabName));
+        var combo = root ? (root.querySelector('[data-filter-type="' + filterType + '"]')
+          || root.querySelector('[data-filter-type$="-task-name"]')
+          || root.querySelector('[data-filter-type$="-exec-id"]')) : null;
         if (combo) {
           var sel = combo.querySelector('.filter-combo-select');
           var input = combo.querySelector('.filter-combo-input');
