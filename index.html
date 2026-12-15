@@ -6975,10 +6975,23 @@
                 margin-bottom: 8px;
               }
 
+              #modal-roi3-semi-task .rs-raise-ops {
+                margin-left: 8px;
+                display: inline-flex;
+                gap: 12px;
+              }
+
               #modal-roi3-semi-task .rs-raise-ops a {
                 color: var(--color-info);
                 cursor: pointer;
                 font-size: 12px;
+                padding: 2px 4px;
+                border-radius: 3px;
+                user-select: none;
+              }
+
+              #modal-roi3-semi-task .rs-raise-ops a:hover {
+                background: #eef4ff;
               }
 
               #modal-roi3-semi-task .rs-raise-n {
@@ -17069,12 +17082,19 @@
 
       function rsRaiseDyAll(ck) {
         rsRaiseDyOff = {};
+        if (!ck) {
+          /* 清空时把全部项标记为「用户已取消」，避免 rsRaiseSync 重新勾回 */
+          rsSelectedPool.forEach(function (id) { rsRaiseDyOff[id] = true; });
+        }
         rsRaiseDySel = ck ? rsSelectedPool.slice() : [];
         rsRaiseSync();
       }
 
       function rsRaiseMatAll(ck) {
         rsRaiseMatOff = {};
+        if (!ck) {
+          rsMatConfirmed.forEach(function (m) { rsRaiseMatOff[m.id] = true; });
+        }
         rsRaiseMatSel = ck ? rsMatConfirmed.slice(0, RS_RAISE_MAT_MAX).map(function (m) { return m.id; }) : [];
         rsRaiseSync();
       }
