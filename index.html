@@ -6931,6 +6931,104 @@
                 color: var(--color-error);
               }
 
+              /* 素材起量 */
+              #modal-roi3-semi-task .rs-raise-bar { display: flex; align-items: center; gap: 10px; }
+
+              #modal-roi3-semi-task .rs-switch {
+                width: 34px;
+                height: 18px;
+                border-radius: 9px;
+                background: #d5d8e0;
+                position: relative;
+                cursor: pointer;
+                flex: none;
+                transition: background 0.15s;
+              }
+
+              #modal-roi3-semi-task .rs-switch i {
+                position: absolute;
+                top: 2px;
+                left: 2px;
+                width: 14px;
+                height: 14px;
+                border-radius: 50%;
+                background: #fff;
+                transition: left 0.15s;
+              }
+
+              #modal-roi3-semi-task .rs-switch.on { background: var(--color-info); }
+              #modal-roi3-semi-task .rs-switch.on i { left: 18px; }
+
+              #modal-roi3-semi-task .rs-raise-block {
+                margin-top: 12px;
+                border: 1px solid var(--color-border);
+                border-radius: 6px;
+                padding: 10px 12px;
+              }
+
+              #modal-roi3-semi-task .rs-raise-t {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 13px;
+                color: var(--color-text-primary);
+                margin-bottom: 8px;
+              }
+
+              #modal-roi3-semi-task .rs-raise-ops a {
+                color: var(--color-info);
+                cursor: pointer;
+                font-size: 12px;
+              }
+
+              #modal-roi3-semi-task .rs-raise-n {
+                margin-left: auto;
+                font-size: 12px;
+                color: var(--color-text-tertiary);
+              }
+
+              #modal-roi3-semi-task .rs-raise-list {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px 14px;
+                max-height: 140px;
+                overflow-y: auto;
+              }
+
+              #modal-roi3-semi-task .rs-raise-item {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 12px;
+                color: var(--color-text-secondary);
+                cursor: pointer;
+                min-width: 0;
+              }
+
+              #modal-roi3-semi-task .rs-raise-item span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+              }
+
+              #modal-roi3-semi-task .rs-raise-grid {
+                display: grid;
+                grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+                gap: 14px;
+                margin-top: 14px;
+              }
+
+              #modal-roi3-semi-task .rs-raise-lb {
+                font-size: 12px;
+                color: var(--color-text-tertiary);
+                margin-bottom: 6px;
+              }
+
+              #modal-roi3-semi-task .rs-raise-cost span {
+                font-size: 13px;
+                color: var(--color-text-primary);
+              }
+
               /* 任务类型标签（自动化 / 半自动） */
               #page-roi3-auto-delivery .task-type-tag {
                 display: inline-block;
@@ -13960,6 +14058,57 @@
             </div>
           </section>
 
+          <!-- ===== 素材起量（可选） ===== -->
+          <section class="task-section" id="rsRaiseSec">
+            <h4 class="task-section-title">素材起量（可选）</h4>
+            <div class="task-row" id="rsRowRaise">
+              <label class="task-label">素材起量：</label>
+              <div class="task-ctrl stack">
+                <div class="rs-raise-bar">
+                  <span class="rs-switch" id="rsRaiseSwitch" onclick="toggleRsRaise()"><i></i></span>
+                  <span class="task-hint">开启后，投放成功将按以下配置自动创建起量任务</span>
+                </div>
+                <div id="rsRaiseBody" style="display: none;">
+                  <div class="rs-raise-block">
+                    <div class="rs-raise-t"><span class="req">*</span>起量抖音号
+                      <span class="rs-raise-ops"><a onclick="rsRaiseDyAll(true)">全选</a><a onclick="rsRaiseDyAll(false)">清空</a></span>
+                      <span class="rs-raise-n" id="rsRaiseDyN">已选 0 个</span>
+                    </div>
+                    <div class="rs-raise-list" id="rsRaiseDyList"></div>
+                  </div>
+                  <div class="rs-raise-block">
+                    <div class="rs-raise-t"><span class="req">*</span>起量素材
+                      <span class="rs-raise-ops"><a onclick="rsRaiseMatAll(true)">全选</a><a onclick="rsRaiseMatAll(false)">清空</a></span>
+                      <span class="rs-raise-n" id="rsRaiseMatN">已选 0 个</span>
+                    </div>
+                    <div class="rs-raise-list" id="rsRaiseMatList"></div>
+                  </div>
+                  <div class="rs-raise-grid">
+                    <div class="rs-raise-f">
+                      <div class="rs-raise-lb">放量力度</div>
+                      <div class="segmented-control" data-seg="rsRaiseMode">
+                        <button class="segmented-item active" type="button" data-v="explore" onclick="setRsSeg(this)">放量探索</button>
+                        <button class="segmented-item" type="button" data-v="mild" onclick="setRsSeg(this)">温和</button>
+                      </div>
+                    </div>
+                    <div class="rs-raise-f">
+                      <div class="rs-raise-lb">日预算（元）</div>
+                      <input type="text" class="form-input task-w-sm" id="rsRaiseBudget" value="300" oninput="rsRaiseCalc()" placeholder="300～999999" />
+                    </div>
+                    <div class="rs-raise-f">
+                      <div class="rs-raise-lb">调控时长（小时）</div>
+                      <input type="text" class="form-input task-w-sm" id="rsRaiseHours" value="24" oninput="rsRaiseCalc()" placeholder="3～168" />
+                    </div>
+                    <div class="rs-raise-f rs-raise-cost">
+                      <div class="rs-raise-lb">预计总花费</div>
+                      <span id="rsRaiseCost">300 元（按日预算 × 天数估算）</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <!-- ===== 投放配置 ===== -->
           <section class="task-section">
             <h4 class="task-section-title">投放配置</h4>
@@ -15261,6 +15410,7 @@
       function openRoi3SemiTask(mode, taskId) {
         var el = document.getElementById('modal-roi3-semi-task');
         if (!el) return;
+        rsRaiseReset();
 
         rsDramaSel = null;
         rsAccList = [];
@@ -15978,6 +16128,7 @@
 
       /* ---- 核心：账户行 + 轮询分配 + 拖拽调整 ---- */
       function rsRenderAll() {
+        if (typeof rsRaiseSync === 'function' && rsRaiseOn) rsRaiseSync();
         var ids = parseRsAccIds();
 
         /* 保留已有行的抖音号归属 */
@@ -16519,6 +16670,7 @@
 
       /* ---- 素材：表单内已选展示 ---- */
       function renderRsMatChips() {
+        if (typeof rsRaiseSync === 'function' && rsRaiseOn) rsRaiseSync();
         var box = document.getElementById('rsMatChips');
         var cnt = document.getElementById('rsMatCount');
         var clearBtn = document.getElementById('rsMatClearBtn');
@@ -16835,6 +16987,140 @@
         updateRsMatModeHint();
       }
 
+      /* ===== 素材起量：任务内配置，投放成功后自动拉起 ===== */
+      var rsRaiseOn = false;
+      var rsRaiseDySel = [];
+      var rsRaiseMatSel = [];
+      var rsRaiseDyOff = {};
+      var rsRaiseMatOff = {};
+      var RS_RAISE_MAT_MAX = 100;
+
+      function toggleRsRaise() {
+        rsRaiseOn = !rsRaiseOn;
+        var sw = document.getElementById('rsRaiseSwitch');
+        if (sw) sw.classList.toggle('on', rsRaiseOn);
+        var body = document.getElementById('rsRaiseBody');
+        if (body) body.style.display = rsRaiseOn ? '' : 'none';
+        if (rsRaiseOn) rsRaiseSync();
+      }
+
+      function rsRaiseSync() {
+        var body = document.getElementById('rsRaiseBody');
+        if (!body) return;
+        rsSelectedPool.forEach(function (id) {
+          if (rsRaiseDySel.indexOf(id) === -1 && !rsRaiseDyOff[id]) rsRaiseDySel.push(id);
+        });
+        rsRaiseDySel = rsRaiseDySel.filter(function (id) { return rsSelectedPool.indexOf(id) > -1; });
+        rsMatConfirmed.forEach(function (m) {
+          if (rsRaiseMatSel.indexOf(m.id) === -1 && !rsRaiseMatOff[m.id]) rsRaiseMatSel.push(m.id);
+        });
+        rsRaiseMatSel = rsRaiseMatSel.filter(function (id) {
+          return rsMatConfirmed.some(function (m) { return m.id === id; });
+        });
+
+        var dyList = document.getElementById('rsRaiseDyList');
+        if (dyList) {
+          dyList.innerHTML = rsSelectedPool.map(function (id) {
+            var d = rsDyById(id);
+            if (!d) return '';
+            var ck = rsRaiseDySel.indexOf(id) > -1 ? ' checked' : '';
+            var occupied = rsIsOccupied(id) ? '<em class="rs-dy-tag" title="仅作提示，仍可投放">该剧已投</em>' : '';
+            return '<label class="rs-raise-item"><input type="checkbox"' + ck
+              + ' onchange="rsRaiseDyToggle(\'' + id + '\', this.checked)" />'
+              + '<span>' + d.nm + '（' + d.id + '）</span>' + occupied + '</label>';
+          }).join('') || '<span class="task-hint">请先在上方勾选投放抖音号</span>';
+        }
+        var dyN = document.getElementById('rsRaiseDyN');
+        if (dyN) dyN.textContent = '已选 ' + rsRaiseDySel.length + ' 个';
+
+        var matList = document.getElementById('rsRaiseMatList');
+        if (matList) {
+          matList.innerHTML = rsMatConfirmed.map(function (m) {
+            var ck = rsRaiseMatSel.indexOf(m.id) > -1 ? ' checked' : '';
+            return '<label class="rs-raise-item"><input type="checkbox"' + ck
+              + ' onchange="rsRaiseMatToggle(\'' + m.id + '\', this.checked)" />'
+              + '<span>' + m.nm + '（' + m.dur + 's）</span></label>';
+          }).join('') || '<span class="task-hint">请先在上方选择投放素材</span>';
+        }
+        var matN = document.getElementById('rsRaiseMatN');
+        if (matN) {
+          matN.textContent = '已选 ' + rsRaiseMatSel.length + ' 个'
+            + (rsMatConfirmed.length > RS_RAISE_MAT_MAX
+              ? '（最多 ' + RS_RAISE_MAT_MAX + ' 个，超出不参与起量）' : '');
+        }
+        rsRaiseCalc();
+      }
+
+      function rsRaiseDyToggle(id, ck) {
+        var at = rsRaiseDySel.indexOf(id);
+        if (ck) { delete rsRaiseDyOff[id]; if (at === -1) rsRaiseDySel.push(id); }
+        if (!ck) { rsRaiseDyOff[id] = true; if (at > -1) rsRaiseDySel.splice(at, 1); }
+        var el = document.getElementById('rsRaiseDyN');
+        if (el) el.textContent = '已选 ' + rsRaiseDySel.length + ' 个';
+      }
+
+      function rsRaiseMatToggle(id, ck) {
+        var at = rsRaiseMatSel.indexOf(id);
+        if (ck) { delete rsRaiseMatOff[id]; if (at === -1) rsRaiseMatSel.push(id); }
+        if (!ck) { rsRaiseMatOff[id] = true; if (at > -1) rsRaiseMatSel.splice(at, 1); }
+        var el = document.getElementById('rsRaiseMatN');
+        if (el) el.textContent = '已选 ' + rsRaiseMatSel.length + ' 个';
+      }
+
+      function rsRaiseDyAll(ck) {
+        rsRaiseDyOff = {};
+        rsRaiseDySel = ck ? rsSelectedPool.slice() : [];
+        rsRaiseSync();
+      }
+
+      function rsRaiseMatAll(ck) {
+        rsRaiseMatOff = {};
+        rsRaiseMatSel = ck ? rsMatConfirmed.slice(0, RS_RAISE_MAT_MAX).map(function (m) { return m.id; }) : [];
+        rsRaiseSync();
+      }
+
+      function rsRaiseCalc() {
+        var el = document.getElementById('rsRaiseCost');
+        if (!el) return;
+        var b = parseInt(document.getElementById('rsRaiseBudget').value, 10) || 0;
+        var h = parseInt(document.getElementById('rsRaiseHours').value, 10) || 0;
+        var days = Math.max(1, Math.ceil(h / 24));
+        var total = b * days;
+        el.textContent = total + ' 元（日预算 ' + b + ' × ' + days + ' 天'
+          + (days > 1 ? '，跨天实际可花为日预算的 ' + days + ' 倍' : '') + '）';
+      }
+
+      function rsRaiseValidate(miss) {
+        if (!rsRaiseOn) return;
+        var row = document.getElementById('rsRowRaise');
+        var bad = false;
+        if (!rsRaiseDySel.length) { bad = true; miss.push('起量抖音号至少选择 1 个'); }
+        if (!rsRaiseMatSel.length) { bad = true; miss.push('起量素材至少选择 1 个'); }
+        var b = parseInt(document.getElementById('rsRaiseBudget').value, 10);
+        if (!(b >= 300 && b <= 999999)) { bad = true; miss.push('起量日预算需为 300～999999 元'); }
+        var h = parseInt(document.getElementById('rsRaiseHours').value, 10);
+        if (!(h >= 3 && h <= 168)) { bad = true; miss.push('起量调控时长需为 3～168 小时'); }
+        if (bad && row) row.classList.add('is-error');
+      }
+
+      function rsRaiseReset() {
+        rsRaiseOn = false;
+        rsRaiseDySel = [];
+        rsRaiseMatSel = [];
+        rsRaiseDyOff = {};
+        rsRaiseMatOff = {};
+        var sw = document.getElementById('rsRaiseSwitch');
+        if (sw) sw.classList.remove('on');
+        var body = document.getElementById('rsRaiseBody');
+        if (body) body.style.display = 'none';
+        var b = document.getElementById('rsRaiseBudget');
+        if (b) b.value = '300';
+        var h = document.getElementById('rsRaiseHours');
+        if (h) h.value = '24';
+        var row = document.getElementById('rsRowRaise');
+        if (row) row.classList.remove('is-error');
+      }
+
       function submitRoi3SemiTask() {
         document.querySelectorAll('#modal-roi3-semi-task .task-row.is-error').forEach(function (r) { r.classList.remove('is-error'); });
         var miss = [];
@@ -16939,6 +17225,7 @@
           miss.push('日预算');
         }
 
+        rsRaiseValidate(miss);
         if (miss.length) {
           showAiToast('请完善必填项：' + miss.join('、'));
           var firstErr = document.querySelector('#modal-roi3-semi-task .task-row.is-error');
@@ -16983,8 +17270,14 @@
           dyNames: dyNmList
         });
         closeRoi3SemiTask();
+        var raiseTip = rsRaiseOn
+          ? ('；已按配置自动创建 ' + rsRaiseDySel.length + ' 个起量任务（放量探索，日预算 '
+              + document.getElementById('rsRaiseBudget').value + ' 元 / '
+              + document.getElementById('rsRaiseHours').value + ' 小时）')
+          : '';
         showAiToast('半自动投放已提交，任务「' + taskName + '」共 ' + rsAssigned.length + ' 个账户 / ' + projectCount + ' 个项目；' + matDesc
-          + '；本次 ' + submittedDy.length + ' 个抖音号已记为「' + dramaName + '」已投放，后续选择时仅作提示');
+          + '；本次 ' + submittedDy.length + ' 个抖音号已记为「' + dramaName + '」已投放，后续选择时仅作提示'
+          + raiseTip);
       }
 
       /* 点击空白收起短剧下拉 / 抖音号面板 */
