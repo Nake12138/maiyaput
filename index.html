@@ -7093,6 +7093,12 @@
                 margin-bottom: 6px;
               }
 
+              #modal-roi3-semi-task .rs-raise-err {
+                margin-top: 4px;
+                font-size: 11px;
+                color: var(--color-error);
+              }
+
               #modal-roi3-semi-task .rs-raise-cost span {
                 font-size: 13px;
                 color: var(--color-text-primary);
@@ -14165,12 +14171,13 @@
                       </div>
                     </div>
                     <div class="rs-raise-f">
-                      <div class="rs-raise-lb">日预算（元）</div>
+                      <div class="rs-raise-lb">日预算（元 / 日）</div>
                       <input type="text" class="form-input task-w-sm" id="rsRaiseBudget" value="300" oninput="rsRaiseCalc()" placeholder="300～999999" />
+                      <div class="rs-raise-err" id="rsRaiseBudgetErr" style="display:none;"></div>
                     </div>
                     <div class="rs-raise-f">
                       <div class="rs-raise-lb">调控时长（小时）</div>
-                      <input type="text" class="form-input task-w-sm" id="rsRaiseHours" value="24" oninput="rsRaiseCalc()" placeholder="3～168" />
+                      <input type="text" class="form-input task-w-sm" id="rsRaiseHours" value="3" oninput="rsRaiseCalc()" onblur="rsRaiseClampHours()" placeholder="3～168 整数小时" />
                     </div>
                     <div class="rs-raise-f rs-raise-cost">
                       <div class="rs-raise-lb">预计总花费</div>
@@ -17195,8 +17202,31 @@
         var h = parseInt(document.getElementById('rsRaiseHours').value, 10) || 0;
         var days = Math.max(1, Math.ceil(h / 24));
         var total = b * days;
-        el.textContent = total + ' 元（日预算 ' + b + ' × ' + days + ' 天'
-          + (days > 1 ? '，跨天实际可花为日预算的 ' + days + ' 倍' : '') + '）';
+        el.textContent = '按 ' + days + ' 天计 · ' + b + ' × ' + days
+          + ' ≈ 预计总花费 ¥' + total.toLocaleString('en-US');
+        /* 日预算越界即时提示（总花费仅展示，不做下限校验） */
+        var err = document.getElementById('rsRaiseBudgetErr');
+        if (err) {
+          var bad = b > 0 && (b < 300 || b > 999999);
+          err.style.display = bad ? '' : 'none';
+          err.textContent = bad ? '日预算需为 300～999999 元' : '';
+        }
+      }
+
+      /* 调控时长：只接受整数小时，失焦收敛到 3～168 并提示 */
+      function rsRaiseClampHours() {
+        var el = document.getElementById('rsRaiseHours');
+        if (!el) return;
+        var h = parseInt(el.value, 10);
+        if (isNaN(h)) h = 3;
+        var clamped = Math.min(168, Math.max(3, Math.round(h)));
+        if (clamped !== h) {
+          el.value = clamped;
+          showAiToast('调控时长需为 3～168 整数小时，已调整为 ' + clamped + ' 小时');
+        } else {
+          el.value = clamped;
+        }
+        rsRaiseCalc();
       }
 
       function rsRaiseValidate(miss) {
@@ -17225,7 +17255,7 @@
         var b = document.getElementById('rsRaiseBudget');
         if (b) b.value = '300';
         var h = document.getElementById('rsRaiseHours');
-        if (h) h.value = '24';
+        if (h) h.value = '3';
         var row = document.getElementById('rsRowRaise');
         if (row) row.classList.remove('is-error');
       }
