@@ -6997,6 +6997,136 @@
                 box-sizing: border-box;
               }
 
+              /* 起量参数区：预算 / 力度 / 时长（与参考一致） */
+              #modal-roi3-semi-task .rs-raise-prow {
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                margin-top: 14px;
+              }
+
+              #modal-roi3-semi-task .rs-raise-plabel {
+                flex: none;
+                width: 132px;
+                padding-top: 6px;
+                font-size: 13px;
+                color: var(--color-text-primary);
+              }
+
+              #modal-roi3-semi-task .rs-raise-num {
+                width: 130px;
+                height: 30px;
+                text-align: right;
+              }
+
+              #modal-roi3-semi-task .rs-raise-unit {
+                padding-top: 6px;
+                font-size: 12px;
+                color: var(--color-text-tertiary);
+              }
+
+              #modal-roi3-semi-task .rs-raise-quick {
+                display: inline-flex;
+                gap: 6px;
+                margin-left: 6px;
+              }
+
+              #modal-roi3-semi-task .rs-raise-quick button {
+                height: 30px;
+                padding: 0 12px;
+                border: 1px solid var(--color-border);
+                border-radius: 4px;
+                background: #fff;
+                color: var(--color-text-secondary);
+                font-size: 12px;
+                cursor: pointer;
+              }
+
+              #modal-roi3-semi-task .rs-raise-quick button.on {
+                background: var(--color-info);
+                border-color: var(--color-info);
+                color: #fff;
+              }
+
+              #modal-roi3-semi-task .rs-raise-calc {
+                margin: 8px 0 0 142px;
+                font-size: 12px;
+                color: var(--color-text-tertiary);
+              }
+
+              #modal-roi3-semi-task .rs-raise-modes {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+                flex: 1;
+              }
+
+              #modal-roi3-semi-task .rs-mode-card {
+                border: 1px solid var(--color-border);
+                border-radius: 6px;
+                padding: 12px 14px;
+                cursor: pointer;
+                background: #fff;
+              }
+
+              #modal-roi3-semi-task .rs-mode-card.on {
+                border-color: var(--color-info);
+                background: #f0f6ff;
+                box-shadow: 0 0 0 1px var(--color-info);
+              }
+
+              #modal-roi3-semi-task .rs-mode-t {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 14px;
+                color: var(--color-text-primary);
+                margin-bottom: 8px;
+              }
+
+              #modal-roi3-semi-task .rs-mode-tag {
+                font-size: 11px;
+                padding: 0 5px;
+                height: 16px;
+                line-height: 16px;
+                border-radius: 3px;
+                background: #e7ebf2;
+                color: var(--color-text-secondary);
+              }
+
+              #modal-roi3-semi-task .rs-mode-card.on .rs-mode-tag {
+                background: var(--color-info);
+                color: #fff;
+              }
+
+              #modal-roi3-semi-task .rs-mode-dot {
+                margin-left: auto;
+                width: 14px;
+                height: 14px;
+                border-radius: 50%;
+                border: 1px solid #c3c8d4;
+                background: #fff;
+                flex: none;
+              }
+
+              #modal-roi3-semi-task .rs-mode-card.on .rs-mode-dot {
+                background: var(--color-info);
+                border-color: var(--color-info);
+                box-shadow: inset 0 0 0 3px #fff;
+              }
+
+              #modal-roi3-semi-task .rs-mode-d {
+                font-size: 12px;
+                line-height: 1.6;
+                color: var(--color-text-secondary);
+              }
+
+              #modal-roi3-semi-task .rs-raise-range {
+                width: 320px;
+                margin: 8px 0 0 142px;
+                accent-color: var(--color-info);
+              }
+
               /* 素材起量 */
               #modal-roi3-semi-task .rs-raise-bar { display: flex; align-items: center; gap: 10px; }
 
@@ -14172,27 +14302,46 @@
                     </div>
                     <div class="rs-picked-grid" id="rsRaiseMatList"></div>
                   </div>
-                  <div class="rs-raise-grid">
-                    <div class="rs-raise-f">
-                      <div class="rs-raise-lb">放量力度</div>
-                      <div class="segmented-control" data-seg="rsRaiseMode">
-                        <button class="segmented-item active" type="button" data-v="explore" onclick="setRsSeg(this)">放量探索</button>
-                        <button class="segmented-item" type="button" data-v="mild" onclick="setRsSeg(this)">温和</button>
+                  <div class="rs-raise-params">
+                    <div class="rs-raise-prow">
+                      <span class="rs-raise-plabel">起量预算（日预算）：</span>
+                      <input type="text" class="form-input rs-raise-num" id="rsRaiseBudget" value="5000" oninput="rsRaiseCalc()" placeholder="300～999999" />
+                      <span class="rs-raise-unit">元/日</span>
+                      <span class="rs-raise-quick">
+                        <button type="button" data-v="2000" onclick="rsRaiseQuickBudget(this)">2,000</button>
+                        <button type="button" data-v="5000" class="on" onclick="rsRaiseQuickBudget(this)">5,000</button>
+                        <button type="button" data-v="20000" onclick="rsRaiseQuickBudget(this)">20,000</button>
+                      </span>
+                    </div>
+                    <div class="rs-raise-err" id="rsRaiseBudgetErr" style="display:none;"></div>
+                    <div class="rs-raise-calc" id="rsRaiseCost"></div>
+
+                    <div class="rs-raise-prow">
+                      <span class="rs-raise-plabel">放量探索：</span>
+                      <div class="rs-raise-modes">
+                        <div class="rs-mode-card on" data-v="mild" onclick="rsRaiseModePick(this)">
+                          <div class="rs-mode-t">温和版 <span class="rs-mode-tag">OFF</span><i class="rs-mode-dot"></i></div>
+                          <div class="rs-mode-d">不开启「放量探索」，在预算与时长内平稳探索素材，兼顾起量速度与成本波动。</div>
+                        </div>
+                        <div class="rs-mode-card" data-v="explore" onclick="rsRaiseModePick(this)">
+                          <div class="rs-mode-t">放量版 <span class="rs-mode-tag">ON</span><i class="rs-mode-dot"></i></div>
+                          <div class="rs-mode-d">开启「放量探索」，起量速度更快，但成本可能有更多上浮，预期效果对标「最大转化」出价，请谨慎设置预算及开启。</div>
+                        </div>
                       </div>
                     </div>
-                    <div class="rs-raise-f">
-                      <div class="rs-raise-lb">日预算（元 / 日）</div>
-                      <input type="text" class="form-input task-w-sm" id="rsRaiseBudget" value="300" oninput="rsRaiseCalc()" placeholder="300～999999" />
-                      <div class="rs-raise-err" id="rsRaiseBudgetErr" style="display:none;"></div>
+
+                    <div class="rs-raise-prow">
+                      <span class="rs-raise-plabel">调控时长：</span>
+                      <input type="text" class="form-input rs-raise-num" id="rsRaiseHours" value="3" oninput="rsRaiseCalc()" onblur="rsRaiseClampHours()" placeholder="3～168 整数小时" />
+                      <span class="rs-raise-unit">小时</span>
+                      <span class="rs-raise-quick">
+                        <button type="button" data-v="3" class="on" onclick="rsRaiseQuickHours(this)">3</button>
+                        <button type="button" data-v="6" onclick="rsRaiseQuickHours(this)">6</button>
+                        <button type="button" data-v="12" onclick="rsRaiseQuickHours(this)">12</button>
+                        <button type="button" data-v="24" onclick="rsRaiseQuickHours(this)">24</button>
+                      </span>
                     </div>
-                    <div class="rs-raise-f">
-                      <div class="rs-raise-lb">调控时长（小时）</div>
-                      <input type="text" class="form-input task-w-sm" id="rsRaiseHours" value="3" oninput="rsRaiseCalc()" onblur="rsRaiseClampHours()" placeholder="3～168 整数小时" />
-                    </div>
-                    <div class="rs-raise-f rs-raise-cost">
-                      <div class="rs-raise-lb">预计总花费</div>
-                      <span id="rsRaiseCost">300 元（按日预算 × 天数估算）</span>
-                    </div>
+                    <input type="range" class="rs-raise-range" id="rsRaiseHoursRange" min="3" max="168" step="1" value="3" oninput="rsRaiseRangeHours(this.value)" />
                   </div>
                 </div>
               </div>
@@ -17162,6 +17311,33 @@
         rsRaiseCalc();
       }
 
+      /* 起量参数：快捷金额 / 快捷时长 / 滑杆 / 力度卡片 */
+      function rsRaiseQuickBudget(btn) {
+        document.getElementById('rsRaiseBudget').value = btn.getAttribute('data-v');
+        rsRaiseCalc();
+      }
+
+      function rsRaiseQuickHours(btn) {
+        document.getElementById('rsRaiseHours').value = btn.getAttribute('data-v');
+        rsRaiseCalc();
+      }
+
+      function rsRaiseRangeHours(v) {
+        document.getElementById('rsRaiseHours').value = v;
+        rsRaiseCalc();
+      }
+
+      function rsRaiseModePick(card) {
+        document.querySelectorAll('#rsRaiseBody .rs-mode-card').forEach(function (c) {
+          c.classList.toggle('on', c === card);
+        });
+      }
+
+      function rsRaiseModeValue() {
+        var on = document.querySelector('#rsRaiseBody .rs-mode-card.on');
+        return on ? on.getAttribute('data-v') : 'mild';
+      }
+
       /* 起量素材 / 投放素材：按名称或素材ID 搜索 */
       function rsRaiseMatSearchInput(v) {
         rsRaiseSync();
@@ -17212,8 +17388,17 @@
         var h = parseInt(document.getElementById('rsRaiseHours').value, 10) || 0;
         var days = Math.max(1, Math.ceil(h / 24));
         var total = b * days;
-        el.textContent = '按 ' + days + ' 天计 · ' + b + ' × ' + days
-          + ' ≈ 预计总花费 ¥' + total.toLocaleString('en-US');
+        el.textContent = '调控 ' + h + ' 小时 · 按 ' + days + ' 天计 · 日预算 ¥'
+          + b.toLocaleString('en-US') + ' × ' + days + ' 天 ≈ 预计总花费 ¥' + total.toLocaleString('en-US');
+        /* 快捷按钮与滑杆联动 */
+        document.querySelectorAll('#rsRaiseBody .rs-raise-quick button').forEach(function (btn) {
+          var isHours = /^(3|6|12|24)$/.test(btn.getAttribute('data-v')) && btn.getAttribute('data-v').length < 3;
+          var v = parseInt(btn.getAttribute('data-v'), 10);
+          var hit = isHours ? (v === h) : (v === b);
+          btn.classList.toggle('on', hit);
+        });
+        var rg = document.getElementById('rsRaiseHoursRange');
+        if (rg) rg.value = h;
         /* 日预算越界即时提示（总花费仅展示，不做下限校验） */
         var err = document.getElementById('rsRaiseBudgetErr');
         if (err) {
@@ -17263,9 +17448,15 @@
         var body = document.getElementById('rsRaiseBody');
         if (body) body.style.display = 'none';
         var b = document.getElementById('rsRaiseBudget');
-        if (b) b.value = '300';
+        if (b) b.value = '5000';
         var h = document.getElementById('rsRaiseHours');
         if (h) h.value = '3';
+        var rg = document.getElementById('rsRaiseHoursRange');
+        if (rg) rg.value = '3';
+        document.querySelectorAll('#rsRaiseBody .rs-mode-card').forEach(function (c) {
+          c.classList.toggle('on', c.getAttribute('data-v') === 'mild');
+        });
+        rsRaiseCalc();
         var row = document.getElementById('rsRowRaise');
         if (row) row.classList.remove('is-error');
       }
@@ -17420,7 +17611,8 @@
         });
         closeRoi3SemiTask();
         var raiseTip = rsRaiseOn
-          ? ('；已按配置自动创建 ' + rsRaiseDySel.length + ' 个起量任务（放量探索，日预算 '
+          ? ('；已按配置自动创建 ' + rsRaiseDySel.length + ' 个起量任务（'
+              + (rsRaiseModeValue() === 'explore' ? '放量探索' : '温和版') + '，日预算 '
               + document.getElementById('rsRaiseBudget').value + ' 元 / '
               + document.getElementById('rsRaiseHours').value + ' 小时）')
           : '';
