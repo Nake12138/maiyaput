@@ -6931,6 +6931,62 @@
                 color: var(--color-error);
               }
 
+              /* 投放素材 / 起量素材搜索 */
+              #modal-roi3-semi-task .rs-mat-search {
+                width: 200px;
+                height: 28px;
+              }
+
+              #modal-roi3-semi-task .rs-raise-matbar {
+                margin-bottom: 8px;
+              }
+
+              #modal-roi3-semi-task .rs-raise-search {
+                width: 240px;
+                height: 28px;
+              }
+
+              /* 起量素材卡片：与投放素材同一套视觉，勾选态高亮 */
+              #modal-roi3-semi-task .rs-raise-card {
+                cursor: pointer;
+                position: relative;
+              }
+
+              #modal-roi3-semi-task .rs-raise-card.off {
+                opacity: 0.45;
+              }
+
+              #modal-roi3-semi-task .rs-raise-ck {
+                position: absolute;
+                top: 4px;
+                right: 4px;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                border: 1px solid #c3c8d4;
+                background: #fff;
+                z-index: 2;
+              }
+
+              #modal-roi3-semi-task .rs-raise-card.on {
+                border-color: var(--color-info);
+                box-shadow: 0 0 0 1px var(--color-info);
+              }
+
+              #modal-roi3-semi-task .rs-raise-card.on .rs-raise-ck {
+                background: var(--color-info);
+                border-color: var(--color-info);
+              }
+
+              #modal-roi3-semi-task .rs-raise-card.on .rs-raise-ck::after {
+                content: '✓';
+                position: absolute;
+                left: 3px;
+                top: -1px;
+                color: #fff;
+                font-size: 12px;
+              }
+
               /* 素材起量 */
               #modal-roi3-semi-task .rs-raise-bar { display: flex; align-items: center; gap: 10px; }
 
@@ -14056,6 +14112,7 @@
               <div class="task-ctrl stack">
                 <div class="task-inline">
                   <button class="btn btn-outline btn-sm" type="button" onclick="openRsMatPicker()">选择素材</button>
+                  <input type="text" class="form-input rs-mat-search" id="rsMatSearch" placeholder="搜索素材名称 / 素材ID" oninput="rsMatSearchInput(this.value)" />
                   <span class="task-hint">已选 <b id="rsMatCount" style="color: var(--color-info);">0</b> 个素材</span>
                   <button class="btn btn-outline btn-sm" type="button" id="rsMatClearBtn" style="display: none;" onclick="clearRsMatConfirmed()">清空</button>
                 </div>
@@ -14087,14 +14144,17 @@
                       <span class="rs-raise-ops"><a onclick="rsRaiseDyAll(true)">全选</a><a onclick="rsRaiseDyAll(false)">清空</a></span>
                       <span class="rs-raise-n" id="rsRaiseDyN">已选 0 个</span>
                     </div>
-                    <div class="rs-raise-list" id="rsRaiseDyList"></div>
+                    <div class="rs-dy-list" id="rsRaiseDyList"></div>
                   </div>
                   <div class="rs-raise-block">
                     <div class="rs-raise-t"><span class="req">*</span>起量素材
                       <span class="rs-raise-ops"><a onclick="rsRaiseMatAll(true)">全选</a><a onclick="rsRaiseMatAll(false)">清空</a></span>
                       <span class="rs-raise-n" id="rsRaiseMatN">已选 0 个</span>
                     </div>
-                    <div class="rs-raise-list" id="rsRaiseMatList"></div>
+                    <div class="rs-raise-matbar">
+                      <input type="text" class="form-input rs-raise-search" id="rsRaiseMatSearch" placeholder="搜索素材名称 / 素材ID" oninput="rsRaiseMatSearchInput(this.value)" />
+                    </div>
+                    <div class="rs-picked-grid" id="rsRaiseMatList"></div>
                   </div>
                   <div class="rs-raise-grid">
                     <div class="rs-raise-f">
@@ -16694,7 +16754,13 @@
           box.innerHTML = '<span class="rs-mat-empty">尚未选择素材，点击「选择素材」从素材库中挑选</span>';
           return;
         }
-        box.innerHTML = rsMatConfirmed.map(function (m) {
+        var mkwEl = document.getElementById('rsMatSearch');
+        var mkw = mkwEl ? mkwEl.value.trim().toLowerCase() : '';
+        var shown = rsMatConfirmed.filter(function (m) {
+          if (!mkw) return true;
+          return m.nm.toLowerCase().indexOf(mkw) > -1 || String(m.id).indexOf(mkw) > -1;
+        });
+        box.innerHTML = shown.map(function (m) {
           return '<div class="rs-picked-card" title="' + m.nm + ' · ' + m.dur + 's">'
             + '<div class="rs-picked-cover">'
             + '<span class="rs-picked-play"></span>'
@@ -17037,10 +17103,14 @@
             var d = rsDyById(id);
             if (!d) return '';
             var ck = rsRaiseDySel.indexOf(id) > -1 ? ' checked' : '';
-            var occupied = rsIsOccupied(id) ? '<em class="rs-dy-tag" title="仅作提示，仍可投放">该剧已投</em>' : '';
-            return '<label class="rs-raise-item"><input type="checkbox"' + ck
+            var occupied = rsIsOccupied(id) ? '<span class="rs-dy-tag occ" title="仅作提示，仍可投放">该剧已投</span>' : '';
+            return '<label class="rs-dy-item" data-dy="' + id + '">'
+              + '<input type="checkbox"' + ck
               + ' onchange="rsRaiseDyToggle(\'' + id + '\', this.checked)" />'
-              + '<span>' + d.nm + '（' + d.id + '）</span>' + occupied + '</label>';
+              + '<span>' + d.nm + '</span>'
+              + '<span class="id">' + d.id + '</span>'
+              + occupied
+              + '</label>';
           }).join('') || '<span class="task-hint">请先在上方勾选投放抖音号</span>';
         }
         var dyN = document.getElementById('rsRaiseDyN');
@@ -17048,11 +17118,22 @@
 
         var matList = document.getElementById('rsRaiseMatList');
         if (matList) {
-          matList.innerHTML = rsMatConfirmed.map(function (m) {
-            var ck = rsRaiseMatSel.indexOf(m.id) > -1 ? ' checked' : '';
-            return '<label class="rs-raise-item"><input type="checkbox"' + ck
-              + ' onchange="rsRaiseMatToggle(\'' + m.id + '\', this.checked)" />'
-              + '<span>' + m.nm + '（' + m.dur + 's）</span></label>';
+          var mkw = (document.getElementById('rsRaiseMatSearch').value || '').trim().toLowerCase();
+          var matShown = rsMatConfirmed.filter(function (m) {
+            if (!mkw) return true;
+            return m.nm.toLowerCase().indexOf(mkw) > -1 || String(m.id).indexOf(mkw) > -1;
+          });
+          matList.innerHTML = matShown.map(function (m) {
+            var on = rsRaiseMatSel.indexOf(m.id) > -1;
+            return '<div class="rs-picked-card rs-raise-card' + (on ? ' on' : ' off')
+              + '" title="' + m.nm + ' · ' + m.dur + 's" onclick="rsRaiseMatToggle(\'' + m.id + '\', ' + (on ? 'false' : 'true') + ')">'
+              + '<span class="rs-raise-ck"></span>'
+              + '<div class="rs-picked-cover">'
+              + '<span class="rs-picked-play"></span>'
+              + '<span class="rs-picked-dur">' + m.dur + 's</span>'
+              + '</div>'
+              + '<div class="rs-picked-nm">' + m.nm + '</div>'
+              + '</div>';
           }).join('') || '<span class="task-hint">请先在上方选择投放素材</span>';
         }
         var matN = document.getElementById('rsRaiseMatN');
@@ -17062,6 +17143,15 @@
               ? '（最多 ' + RS_RAISE_MAT_MAX + ' 个，超出不参与起量）' : '');
         }
         rsRaiseCalc();
+      }
+
+      /* 起量素材 / 投放素材：按名称或素材ID 搜索 */
+      function rsRaiseMatSearchInput(v) {
+        rsRaiseSync();
+      }
+
+      function rsMatSearchInput(v) {
+        renderRsMatChips();
       }
 
       function rsRaiseDyToggle(id, ck) {
@@ -17076,8 +17166,7 @@
         var at = rsRaiseMatSel.indexOf(id);
         if (ck) { delete rsRaiseMatOff[id]; if (at === -1) rsRaiseMatSel.push(id); }
         if (!ck) { rsRaiseMatOff[id] = true; if (at > -1) rsRaiseMatSel.splice(at, 1); }
-        var el = document.getElementById('rsRaiseMatN');
-        if (el) el.textContent = '已选 ' + rsRaiseMatSel.length + ' 个';
+        rsRaiseSync();
       }
 
       function rsRaiseDyAll(ck) {
