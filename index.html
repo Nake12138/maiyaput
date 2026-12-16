@@ -17304,9 +17304,11 @@
         }
         var matN = document.getElementById('rsRaiseMatN');
         if (matN) {
+          var batches = rsRaiseBatches();
           matN.textContent = '已选 ' + rsRaiseMatSel.length + ' 个'
-            + (rsMatConfirmed.length > RS_RAISE_MAT_MAX
-              ? '（最多 ' + RS_RAISE_MAT_MAX + ' 个，超出不参与起量）' : '');
+            + (batches.length > 1
+              ? '（将拆为 ' + batches.length + ' 个起量任务：' + batches.join(' + ') + '）'
+              : '');
         }
         rsRaiseCalc();
       }
@@ -17377,8 +17379,21 @@
         if (!ck) {
           rsMatConfirmed.forEach(function (m) { rsRaiseMatOff[m.id] = true; });
         }
-        rsRaiseMatSel = ck ? rsMatConfirmed.slice(0, RS_RAISE_MAT_MAX).map(function (m) { return m.id; }) : [];
+        rsRaiseMatSel = ck ? rsMatConfirmed.map(function (m) { return m.id; }) : [];
         rsRaiseSync();
+      }
+
+      /* 素材超过 100 个时按每 100 个一批拆分，返回各批素材数 */
+      function rsRaiseBatches() {
+        var n = rsRaiseMatSel.length;
+        var out = [];
+        var left = n;
+        while (left > 0) {
+          var take = Math.min(RS_RAISE_MAT_MAX, left);
+          out.push(take);
+          left -= take;
+        }
+        return out;
       }
 
       function rsRaiseCalc() {
@@ -17610,9 +17625,12 @@
           dyNames: dyNmList
         });
         closeRoi3SemiTask();
+        var raiseBatches = rsRaiseBatches();
         var raiseTip = rsRaiseOn
-          ? ('；已按配置自动创建 ' + rsRaiseDySel.length + ' 个起量任务（'
-              + (rsRaiseModeValue() === 'explore' ? '放量探索' : '温和版') + '，日预算 '
+          ? ('；已按配置自动创建 ' + (rsRaiseDySel.length * raiseBatches.length) + ' 个起量任务（'
+              + rsRaiseDySel.length + ' 个抖音号 × ' + raiseBatches.length + ' 批素材'
+              + (raiseBatches.length > 1 ? '：' + raiseBatches.join(' + ') : '')
+              + '，' + (rsRaiseModeValue() === 'explore' ? '放量探索' : '温和版') + '，日预算 '
               + document.getElementById('rsRaiseBudget').value + ' 元 / '
               + document.getElementById('rsRaiseHours').value + ' 小时）')
           : '';
