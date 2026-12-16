@@ -4913,7 +4913,7 @@
                           <th>提交抖音号数</th>
                           <th>提交项目数</th>
                           <th>素材数</th>
-                          <th>起量状态</th>
+                          <th>起量任务</th>
                           <th>投放变现模式</th>
                           <th>全域ROI系数</th>
                           <th>日预算</th>
@@ -4943,7 +4943,7 @@
                             </div>
                           </td>
                           <td>8</td>
-                          <td><span class="rs-raise-status on">放量探索 · 起量中</span></td>
+                          <td><span class="stat-success-text">成功 5</span> <span class="stat-fail-text fail-clickable" onclick="showAiToast('起量失败原因：日预算低于 300 元，素材ID 88712、88713 未通过校验')">失败 1</span></td>
                           <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
                           <td>1.05</td>
                           <td>300</td>
@@ -4976,7 +4976,7 @@
                             </div>
                           </td>
                           <td>6</td>
-                          <td><span class="rs-raise-status done">温和版 · 已结束</span></td>
+                          <td><span class="stat-success-text">成功 3</span></td>
                           <td>用户付费<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP)</span></td>
                           <td>1.2</td>
                           <td>200</td>
@@ -5385,7 +5385,7 @@
                           <th>投放短剧</th>
                           <th>抖音号信息</th>
                           <th>素材量</th>
-                          <th>起量状态</th>
+                          <th>起量任务</th>
                           <th>项目提交状态</th>
                           <th>操作</th>
                           <th>投放变现模式</th>
@@ -5422,7 +5422,7 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功2</span> <span class="stat-fail-text">失败3</span></div></div>
                           </td>
-                          <td><span class="rs-raise-status on">放量探索 · 起量中</span></td>
+                          <td><span class="stat-success-text">成功 5</span> <span class="stat-fail-text fail-clickable" onclick="showAiToast('起量失败原因：日预算低于 300 元，素材ID 88712、88713 未通过校验')">失败 1</span></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
@@ -5458,7 +5458,7 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功2</span> <span class="stat-fail-text">失败3</span></div></div>
                           </td>
-                          <td><span class="rs-raise-status done">温和版 · 已结束</span></td>
+                          <td><span class="stat-success-text">成功 3</span></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
@@ -5494,7 +5494,7 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功1</span> <span class="stat-fail-text">失败6</span></div></div>
                           </td>
-                          <td><span class="rs-raise-status on">放量探索 · 起量中</span></td>
+                          <td><span class="stat-success-text">成功 5</span> <span class="stat-fail-text fail-clickable" onclick="showAiToast('起量失败原因：日预算低于 300 元，素材ID 88712、88713 未通过校验')">失败 1</span></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
@@ -17327,7 +17327,7 @@
           '<div class="stat-stack"><div class="stat-row"><span class="stat-success-text">成功' + info.projCount + '</span><span class="stat-fail-text">失败0</span></div></div></td>' +
           '<td>' + info.matCount + '</td>' +
           '<td>' + (info.raiseOn
-            ? '<span class="rs-raise-status on">' + info.raiseMode + ' · 起量中</span>'
+            ? '<span class="stat-success-text">成功 ' + info.raiseCount + '</span>'
             : '<span class="rs-raise-status off">未开启</span>') + '</td>' +
           '<td>' + modeText + '<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">' + modeSub + '</span></td>' +
           '<td>' + info.roi + '</td>' +
@@ -17793,6 +17793,7 @@
         });
         rsPrependTaskRow({
           raiseOn: rsRaiseOn,
+          raiseCount: rsRaiseDySel.length * rsRaiseBatches().length,
           raiseMode: rsRaiseModeValue() === 'explore' ? '放量探索' : '温和版',
           name: taskName,
           drama: dramaName,
