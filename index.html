@@ -21789,5 +21789,29 @@
         <button type="button" class="heipi-send" onclick="sendHeipi()">发送</button>
       </div>
     </div>
+  
+    <style>
+      /* 起量力度卡片：等宽同高，说明文字不挤成竖条 */
+      #modal-rmu-addmat-confirm .rs-raise-modes,
+      #modal-roi3-semi-task .rs-raise-modes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+      }
+
+      #modal-rmu-addmat-confirm .rs-mode-card,
+      #modal-roi3-semi-task .rs-mode-card {
+        min-height: 96px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      #modal-rmu-addmat-confirm .rs-mode-d,
+      #modal-roi3-semi-task .rs-mode-d {
+        line-height: 1.7;
+        word-break: normal;
+        overflow-wrap: anywhere;
+      }
+    </style>
+
   </body>
 </html>
