@@ -7265,6 +7265,17 @@
 
               .rs-rd-matids b { color: var(--color-text-primary); }
 
+              /* 失败统一红色 */
+              #modal-rs-raise-detail .stat-fail-text,
+              .rs-rd-fail {
+                color: var(--color-error);
+              }
+
+              .rs-rd-fail {
+                margin-top: 4px;
+                font-size: 11px;
+              }
+
               /* 素材更新 · 补充素材确认 */
               .rmu-cf-head { font-size: 14px; color: var(--color-text-primary); }
 
@@ -18062,7 +18073,7 @@
             + '<td><div class="rs-rd-matids">' + b.matIds.join('、') + '</div></td>'
             + '<td>' + (b.ok
                 ? '<span class="stat-success-text">创建成功</span>'
-                : '<span class="stat-fail-text">创建失败</span><div style="font-size:11px;color:var(--color-text-tertiary);margin-top:4px;">' + b.reason + '</div>')
+                : '<span class="stat-fail-text">创建失败</span><div class="rs-rd-fail">' + b.reason + '</div>')
             + '</td></tr>';
         }).join('');
         document.getElementById('modal-rs-raise-detail-overlay').classList.add('open');
