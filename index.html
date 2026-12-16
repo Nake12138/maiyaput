@@ -5422,7 +5422,7 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功2</span> <span class="stat-fail-text">失败3</span></div></div>
                           </td>
-                          <td><div class="stat-stack"><div class="stat-row"><span class="link" onclick="openRsRaiseDetail('1102')">成功5</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败1</span></div></div></td>
+                          <td><div class="stat-stack"><div class="stat-row"><span class="link" onclick="openRsRaiseDetail('1102', 0)">成功5</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102', 0)">失败1</span></div></div></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
@@ -5458,7 +5458,7 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功2</span> <span class="stat-fail-text">失败3</span></div></div>
                           </td>
-                          <td><div class="stat-stack"><div class="stat-row"><span class="link" onclick="openRsRaiseDetail('1101')">成功3</span></div></div></td>
+                          <td><div class="stat-stack"><div class="stat-row"><span class="link" onclick="openRsRaiseDetail('1101', 0)">成功3</span></div></div></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
@@ -5494,7 +5494,7 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功1</span> <span class="stat-fail-text">失败6</span></div></div>
                           </td>
-                          <td><div class="stat-stack"><div class="stat-row"><span class="link" onclick="openRsRaiseDetail('1102')">成功5</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败1</span></div></div></td>
+                          <td><div class="stat-stack"><div class="stat-row"><span class="link" onclick="openRsRaiseDetail('1102', 0)">成功5</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102', 0)">失败1</span></div></div></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
@@ -18071,8 +18071,8 @@
       }
 
       /* ===== 起量任务详情：含起量素材ID 与起量设置 ===== */
-      function openRsRaiseDetail(taskId) {
-        var d = rsRaiseDetailData(taskId);
+      function openRsRaiseDetail(taskId, projIdx) {
+        var d = rsRaiseDetailData(taskId, projIdx);
         document.getElementById('rsRdTask').textContent = d.taskName + '（ID: ' + d.taskId + '）';
         document.getElementById('rsRdDrama').textContent = d.drama;
         document.getElementById('rsRdProjects').innerHTML = d.projects.join('<br/>');
@@ -18104,7 +18104,7 @@
       }
 
       /* 详情数据：与行内「成功 N / 失败 M」对应（原型演示数据） */
-      function rsRaiseDetailData(taskId) {
+      function rsRaiseDetailData(taskId, projIdx) {
         var base = {
           taskId: taskId,
           taskName: '小A-谁言寸草心-20261106_10:12:33:020',
@@ -18132,6 +18132,11 @@
             ]
           }
         ];
+        /* 项目列表：只展示当前项目；任务列表：展示该任务全部项目 */
+        if (projIdx !== undefined && projIdx !== null && base.groups[projIdx]) {
+          base.groups = [base.groups[projIdx]];
+          base.projects = [base.projects[projIdx]];
+        }
         return base;
       }
 
