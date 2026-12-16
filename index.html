@@ -6516,9 +6516,9 @@
               }
               #modal-roi3-semi-task .rs-chip.active b { color: var(--color-info); }
 
-              #modal-roi3-semi-task .rs-dy-tag.off { background: #f5f5f5; color: var(--color-text-tertiary); }
+              .rs-dy-tag.off { background: #f5f5f5; color: var(--color-text-tertiary); }
 
-              #modal-roi3-semi-task .rs-dy-item.hl,
+              .rs-dy-item.hl,
               #modal-roi3-semi-task .rs-dy-chip.hl {
                 background: #e8f2ff;
                 box-shadow: 0 0 0 1px var(--color-info);
@@ -6599,7 +6599,7 @@
 
               #modal-roi3-semi-task .rs-picker-item .id { font-size: 11px; color: var(--color-text-tertiary); }
 
-              #modal-roi3-semi-task .rs-dy-list {
+              .rs-dy-list {
                 display: grid;
                 grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
                 gap: 4px 16px;
@@ -6613,7 +6613,7 @@
                 background: #fff;
               }
 
-              #modal-roi3-semi-task .rs-dy-item {
+              .rs-dy-item {
                 display: flex;
                 align-items: center;
                 gap: 6px;
@@ -6624,18 +6624,18 @@
                 cursor: pointer;
               }
 
-              #modal-roi3-semi-task .rs-dy-item:hover { background: var(--color-bg-hover); }
-              #modal-roi3-semi-task .rs-dy-item .id { font-size: 11px; color: var(--color-text-tertiary); }
+              .rs-dy-item:hover { background: var(--color-bg-hover); }
+              .rs-dy-item .id { font-size: 11px; color: var(--color-text-tertiary); }
 
-              #modal-roi3-semi-task .rs-dy-item.off {
+              .rs-dy-item.off {
                 color: var(--color-text-tertiary);
                 cursor: not-allowed;
                 text-decoration: line-through;
               }
 
-              #modal-roi3-semi-task .rs-dy-item.off:hover { background: transparent; }
+              .rs-dy-item.off:hover { background: transparent; }
 
-              #modal-roi3-semi-task .rs-dy-tag {
+              .rs-dy-tag {
                 margin-left: auto;
                 font-size: 11px;
                 line-height: 16px;
@@ -6645,8 +6645,8 @@
                 white-space: nowrap;
               }
 
-              #modal-roi3-semi-task .rs-dy-tag.occ { background: var(--color-error-bg); color: var(--color-error); }
-              #modal-roi3-semi-task .rs-dy-tag.other { background: #f0f0f0; color: var(--color-text-tertiary); }
+              .rs-dy-tag.occ { background: var(--color-error-bg); color: var(--color-error); }
+              .rs-dy-tag.other { background: #f0f0f0; color: var(--color-text-tertiary); }
 
               #modal-roi3-semi-task .rs-batch-textarea {
                 width: 100%;
@@ -6940,31 +6940,31 @@
               }
 
               /* 投放素材 / 起量素材搜索 */
-              #modal-roi3-semi-task .rs-mat-search {
+              .rs-mat-search {
                 width: 200px;
                 height: 28px;
               }
 
-              #modal-roi3-semi-task .rs-raise-matbar {
+              .rs-raise-matbar {
                 margin-bottom: 8px;
               }
 
-              #modal-roi3-semi-task .rs-raise-search {
+              .rs-raise-search {
                 width: 240px;
                 height: 28px;
               }
 
               /* 起量素材卡片：与投放素材同一套视觉，勾选态高亮 */
-              #modal-roi3-semi-task .rs-raise-card {
+              .rs-raise-card {
                 cursor: pointer;
                 position: relative;
               }
 
-              #modal-roi3-semi-task .rs-raise-card.off {
+              .rs-raise-card.off {
                 opacity: 0.45;
               }
 
-              #modal-roi3-semi-task .rs-raise-ck {
+              .rs-raise-ck {
                 position: absolute;
                 top: 4px;
                 right: 4px;
@@ -6976,17 +6976,17 @@
                 z-index: 2;
               }
 
-              #modal-roi3-semi-task .rs-raise-card.on {
+              .rs-raise-card.on {
                 border-color: var(--color-info);
                 box-shadow: 0 0 0 1px var(--color-info);
               }
 
-              #modal-roi3-semi-task .rs-raise-card.on .rs-raise-ck {
+              .rs-raise-card.on .rs-raise-ck {
                 background: var(--color-info);
                 border-color: var(--color-info);
               }
 
-              #modal-roi3-semi-task .rs-raise-card.on .rs-raise-ck::after {
+              .rs-raise-card.on .rs-raise-ck::after {
                 content: '✓';
                 position: absolute;
                 left: 3px;
@@ -7006,14 +7006,14 @@
               }
 
               /* 起量参数区：预算 / 力度 / 时长（与参考一致） */
-              #modal-roi3-semi-task .rs-raise-prow {
+              .rs-raise-prow {
                 display: flex;
                 align-items: flex-start;
                 gap: 10px;
                 margin-top: 14px;
               }
 
-              #modal-roi3-semi-task .rs-raise-plabel {
+              .rs-raise-plabel {
                 flex: none;
                 width: 132px;
                 padding-top: 6px;
@@ -7021,25 +7021,25 @@
                 color: var(--color-text-primary);
               }
 
-              #modal-roi3-semi-task .rs-raise-num {
+              .rs-raise-num {
                 width: 130px;
                 height: 30px;
                 text-align: right;
               }
 
-              #modal-roi3-semi-task .rs-raise-unit {
+              .rs-raise-unit {
                 padding-top: 6px;
                 font-size: 12px;
                 color: var(--color-text-tertiary);
               }
 
-              #modal-roi3-semi-task .rs-raise-quick {
+              .rs-raise-quick {
                 display: inline-flex;
                 gap: 6px;
                 margin-left: 6px;
               }
 
-              #modal-roi3-semi-task .rs-raise-quick button {
+              .rs-raise-quick button {
                 height: 30px;
                 padding: 0 12px;
                 border: 1px solid var(--color-border);
@@ -7050,19 +7050,19 @@
                 cursor: pointer;
               }
 
-              #modal-roi3-semi-task .rs-raise-quick button.on {
+              .rs-raise-quick button.on {
                 background: var(--color-info);
                 border-color: var(--color-info);
                 color: #fff;
               }
 
-              #modal-roi3-semi-task .rs-raise-calc {
+              .rs-raise-calc {
                 margin: 8px 0 0 142px;
                 font-size: 12px;
                 color: var(--color-text-tertiary);
               }
 
-              #modal-roi3-semi-task .rs-raise-modes {
+              .rs-raise-modes {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
                 gap: 14px;
@@ -7129,7 +7129,7 @@
                 color: var(--color-text-secondary);
               }
 
-              #modal-roi3-semi-task .rs-raise-range {
+              .rs-raise-range {
                 width: 320px;
                 margin: 8px 0 0 142px;
                 accent-color: var(--color-info);
@@ -7159,10 +7159,26 @@
                 color: var(--color-text-tertiary);
               }
 
-              /* 素材起量 */
-              #modal-roi3-semi-task .rs-raise-bar { display: flex; align-items: center; gap: 10px; }
+              /* 素材更新 · 补充素材确认 */
+              .rmu-cf-head { font-size: 14px; color: var(--color-text-primary); }
 
-              #modal-roi3-semi-task .rs-switch {
+              .rmu-cf-sub {
+                margin: 6px 0 10px;
+                font-size: 12px;
+                color: var(--color-text-tertiary);
+              }
+
+              .rmu-cf-table th,
+              .rmu-cf-table td {
+                font-size: 12px;
+              }
+
+              #modal-rmu-addmat-confirm .rs-switch { flex: none; }
+
+              /* 素材起量 */
+              .rs-raise-bar { display: flex; align-items: center; gap: 10px; }
+
+              .rs-switch {
                 width: 34px;
                 height: 18px;
                 border-radius: 9px;
@@ -7173,7 +7189,7 @@
                 transition: background 0.15s;
               }
 
-              #modal-roi3-semi-task .rs-switch i {
+              .rs-switch i {
                 position: absolute;
                 top: 2px;
                 left: 2px;
@@ -7184,17 +7200,17 @@
                 transition: left 0.15s;
               }
 
-              #modal-roi3-semi-task .rs-switch.on { background: var(--color-info); }
-              #modal-roi3-semi-task .rs-switch.on i { left: 18px; }
+              .rs-switch.on { background: var(--color-info); }
+              .rs-switch.on i { left: 18px; }
 
-              #modal-roi3-semi-task .rs-raise-block {
+              .rs-raise-block {
                 margin-top: 12px;
                 border: 1px solid var(--color-border);
                 border-radius: 6px;
                 padding: 10px 12px;
               }
 
-              #modal-roi3-semi-task .rs-raise-t {
+              .rs-raise-t {
                 display: flex;
                 align-items: center;
                 gap: 8px;
@@ -7203,13 +7219,13 @@
                 margin-bottom: 8px;
               }
 
-              #modal-roi3-semi-task .rs-raise-ops {
+              .rs-raise-ops {
                 margin-left: 8px;
                 display: inline-flex;
                 gap: 12px;
               }
 
-              #modal-roi3-semi-task .rs-raise-ops a {
+              .rs-raise-ops a {
                 color: var(--color-info);
                 cursor: pointer;
                 font-size: 12px;
@@ -7218,17 +7234,17 @@
                 user-select: none;
               }
 
-              #modal-roi3-semi-task .rs-raise-ops a:hover {
+              .rs-raise-ops a:hover {
                 background: #eef4ff;
               }
 
-              #modal-roi3-semi-task .rs-raise-n {
+              .rs-raise-n {
                 margin-left: auto;
                 font-size: 12px;
                 color: var(--color-text-tertiary);
               }
 
-              #modal-roi3-semi-task .rs-raise-list {
+              .rs-raise-list {
                 display: grid;
                 grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 6px 14px;
@@ -7236,7 +7252,7 @@
                 overflow-y: auto;
               }
 
-              #modal-roi3-semi-task .rs-raise-item {
+              .rs-raise-item {
                 display: flex;
                 align-items: center;
                 gap: 6px;
@@ -7246,32 +7262,32 @@
                 min-width: 0;
               }
 
-              #modal-roi3-semi-task .rs-raise-item span {
+              .rs-raise-item span {
                 overflow: hidden;
                 text-overflow: ellipsis;
                 white-space: nowrap;
               }
 
-              #modal-roi3-semi-task .rs-raise-grid {
+              .rs-raise-grid {
                 display: grid;
                 grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
                 gap: 14px;
                 margin-top: 14px;
               }
 
-              #modal-roi3-semi-task .rs-raise-lb {
+              .rs-raise-lb {
                 font-size: 12px;
                 color: var(--color-text-tertiary);
                 margin-bottom: 6px;
               }
 
-              #modal-roi3-semi-task .rs-raise-err {
+              .rs-raise-err {
                 margin-top: 4px;
                 font-size: 11px;
                 color: var(--color-error);
               }
 
-              #modal-roi3-semi-task .rs-raise-cost span {
+              .rs-raise-cost span {
                 font-size: 13px;
                 color: var(--color-text-primary);
               }
@@ -7390,7 +7406,7 @@
               #modal-roi3-semi-task .rs-di-v.empty { color: var(--color-text-tertiary); }
 
               /* 已选素材：封面 + 名称 卡片网格（超出可上下滚动） */
-              #modal-roi3-semi-task .rs-picked-grid {
+              .rs-picked-grid {
                 display: grid;
                 grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
                 gap: 10px 8px;
@@ -7401,10 +7417,10 @@
                 align-content: start;
               }
 
-              #modal-roi3-semi-task .rs-picked-grid::-webkit-scrollbar { width: 6px; }
-              #modal-roi3-semi-task .rs-picked-grid::-webkit-scrollbar-thumb { background: #d9d9d9; border-radius: 3px; }
+              .rs-picked-grid::-webkit-scrollbar { width: 6px; }
+              .rs-picked-grid::-webkit-scrollbar-thumb { background: #d9d9d9; border-radius: 3px; }
 
-              #modal-roi3-semi-task .rs-picked-card {
+              .rs-picked-card {
                 position: relative;
                 border: 1px solid var(--color-border);
                 border-radius: 4px;
@@ -7413,12 +7429,12 @@
                 transition: border-color 0.15s, box-shadow 0.15s;
               }
 
-              #modal-roi3-semi-task .rs-picked-card:hover {
+              .rs-picked-card:hover {
                 border-color: #a8ccff;
                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
               }
 
-              #modal-roi3-semi-task .rs-picked-cover {
+              .rs-picked-cover {
                 position: relative;
                 height: 54px;
                 display: flex;
@@ -7427,7 +7443,7 @@
                 background: linear-gradient(150deg, #4b5063, #23252f 62%, #3b4053);
               }
 
-              #modal-roi3-semi-task .rs-picked-play {
+              .rs-picked-play {
                 width: 0;
                 height: 0;
                 border-style: solid;
@@ -7436,7 +7452,7 @@
                 margin-left: 2px;
               }
 
-              #modal-roi3-semi-task .rs-picked-dur {
+              .rs-picked-dur {
                 position: absolute;
                 right: 3px;
                 bottom: 2px;
@@ -7448,7 +7464,7 @@
                 color: #fff;
               }
 
-              #modal-roi3-semi-task .rs-picked-nm {
+              .rs-picked-nm {
                 padding: 4px 6px 5px;
                 font-size: 12px;
                 line-height: 16px;
@@ -7458,7 +7474,7 @@
                 text-overflow: ellipsis;
               }
 
-              #modal-roi3-semi-task .rs-picked-del {
+              .rs-picked-del {
                 position: absolute;
                 top: 3px;
                 right: 3px;
@@ -7475,7 +7491,7 @@
                 transition: opacity 0.15s, background 0.15s;
               }
 
-              #modal-roi3-semi-task .rs-picked-del:hover { opacity: 1; background: var(--color-error); }
+              .rs-picked-del:hover { opacity: 1; background: var(--color-error); }
 
               #modal-roi3-semi-task .rs-mat-empty {
                 grid-column: 1 / -1;
@@ -13936,6 +13952,138 @@
     </div>
 
     <!-- 全域推广 · 素材更新 创建素材自动任务 -->
+    <!-- 素材更新 · 添加素材（样式参考半自动选择素材弹框） -->
+    <div id="modal-rmu-addmat-overlay" class="modal-overlay" onclick="closeRmuAddMat()"></div>
+    <div id="modal-rmu-addmat" class="modal rs-mat-modal">
+      <div class="modal-card rs-mat-card">
+        <div class="modal-header">
+          <span>添加素材</span>
+          <button class="modal-close" onclick="closeRmuAddMat()">&times;</button>
+        </div>
+        <div class="modal-body rs-mat-body">
+          <div class="rs-mat-filters">
+            <div class="rs-mf-row">
+              <select class="rs-mf-select" style="width: 96px;"><option>视频</option><option>图片</option></select>
+              <select class="rs-mf-select" style="width: 130px;" id="rmuMatDrama"></select>
+              <input type="text" class="rs-mf-input" style="width: 140px;" id="rmuMatOrigName" placeholder="请输入原始剧名" />
+              <select class="rs-mf-select" style="width: 130px;"><option>请选择版权方</option><option>星野文化</option><option>麦芽传媒</option></select>
+              <select class="rs-mf-select" style="width: 110px;"><option>素材名称</option><option>素材ID</option></select>
+              <input type="text" class="rs-mf-input" style="width: 130px;" id="rmuMatKeyword" placeholder="请输入素材名称 / ID" oninput="renderRmuMatGrid()" />
+              <select class="rs-mf-select" style="width: 120px;"><option>全部尺寸</option><option>竖版 9:16</option><option>横版 16:9</option></select>
+            </div>
+            <div class="rs-mf-row">
+              <select class="rs-mf-select" style="width: 140px;"><option>请选择标签</option><option>爆款</option><option>测试中</option></select>
+              <input type="text" class="rs-mf-input" style="width: 110px;" placeholder="素材时长(s)" />
+              <select class="rs-mf-select" style="width: 110px;"><option>素材类型</option><option>混剪</option><option>口播</option></select>
+              <button class="btn btn-info btn-sm" type="button" onclick="renderRmuMatGrid()">查询</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="resetRmuMatFilters()">重置</button>
+              <button class="btn btn-outline btn-sm" type="button" id="rmuMatAllBtn" onclick="rmuMatAll()">全选</button>
+            </div>
+          </div>
+          <div class="rs-mat-main">
+            <div class="rs-mat-grid" id="rmuMatGrid"></div>
+          </div>
+          <div class="rs-mat-footer">
+            <span>已选 <b id="rmuMatCount">0</b> 个素材</span>
+            <div>
+              <button class="btn btn-outline btn-sm" onclick="closeRmuAddMat()">取消</button>
+              <button class="btn btn-primary btn-sm" onclick="openRmuAddMatConfirm()">确定</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 素材更新 · 补充素材确认（含素材起量） -->
+    <div id="modal-rmu-addmat-confirm-overlay" class="modal-overlay" onclick="closeRmuAddMatConfirm()"></div>
+    <div id="modal-rmu-addmat-confirm" class="modal">
+      <div class="modal-card" style="width: 860px; max-width: 94vw;">
+        <div class="modal-header">
+          <span>补充素材确认</span>
+          <button class="modal-close" onclick="closeRmuAddMatConfirm()">&times;</button>
+        </div>
+        <div class="modal-body" style="max-height: 76vh; overflow-y: auto;">
+          <div class="rmu-cf-head">补充素材数量：<b id="rmuCfCount">0</b></div>
+          <div class="rmu-cf-sub">项目范围如下</div>
+          <table class="data-table rmu-cf-table">
+            <thead><tr><th>序列</th><th>项目ID+名称</th><th>短剧名称</th><th>项目状态</th></tr></thead>
+            <tbody id="rmuCfBody"></tbody>
+          </table>
+
+          <div class="rs-raise-block" style="margin-top: 14px;">
+            <div class="rs-raise-bar">
+              <span class="rs-switch" id="rmuRaiseSwitch" onclick="toggleRmuRaise()"><i></i></span>
+              <b>素材起量（可选）</b>
+              <span class="task-hint">开启后，补充素材成功将按以下配置自动创建起量任务</span>
+            </div>
+            <div id="rmuRaiseBody" style="display: none;">
+              <div class="rs-raise-prow">
+                <span class="rs-raise-plabel">起量项目：</span>
+                <select class="form-select" id="rmuRaiseProject" style="width: 320px;"></select>
+              </div>
+              <div class="rs-raise-block" style="margin-top: 10px;">
+                <div class="rs-raise-t"><span class="req">*</span>起量素材
+                  <span class="rs-raise-ops"><a onclick="rmuRaiseMatAll(true)">全选</a><a onclick="rmuRaiseMatAll(false)">清空</a></span>
+                  <span class="rs-raise-n" id="rmuRaiseMatN">已选 0 个</span>
+                </div>
+                <div class="rs-raise-matbar">
+                  <input type="text" class="form-input rs-raise-search" id="rmuRaiseMatSearch" placeholder="搜索素材名称 / 素材ID" oninput="renderRmuRaiseMat()" />
+                </div>
+                <div class="rs-picked-grid" id="rmuRaiseMatList"></div>
+              </div>
+
+              <div class="rs-raise-params">
+                <div class="rs-raise-prow">
+                  <span class="rs-raise-plabel">起量预算（日预算）：</span>
+                  <input type="text" class="form-input rs-raise-num" id="rmuRaiseBudget" value="5000" oninput="rmuRaiseCalc()" placeholder="300～999999" />
+                  <span class="rs-raise-unit">元/日</span>
+                  <span class="rs-raise-quick">
+                    <button type="button" data-v="2000" onclick="rmuRaiseQuickBudget(this)">2,000</button>
+                    <button type="button" data-v="5000" class="on" onclick="rmuRaiseQuickBudget(this)">5,000</button>
+                    <button type="button" data-v="20000" onclick="rmuRaiseQuickBudget(this)">20,000</button>
+                  </span>
+                </div>
+                <div class="rs-raise-err" id="rmuRaiseBudgetErr" style="display:none;"></div>
+                <div class="rs-raise-calc" id="rmuRaiseCost"></div>
+
+                <div class="rs-raise-prow">
+                  <span class="rs-raise-plabel">放量探索：</span>
+                  <div class="rs-raise-modes">
+                    <div class="rs-mode-card on" data-v="mild" onclick="rmuRaiseModePick(this)">
+                      <div class="rs-mode-t">温和版 <span class="rs-mode-tag">OFF</span><i class="rs-mode-dot"></i></div>
+                      <div class="rs-mode-d">不开启「放量探索」，在预算与时长内平稳探索素材，兼顾起量速度与成本波动。</div>
+                    </div>
+                    <div class="rs-mode-card" data-v="explore" onclick="rmuRaiseModePick(this)">
+                      <div class="rs-mode-t">放量版 <span class="rs-mode-tag">ON</span><i class="rs-mode-dot"></i></div>
+                      <div class="rs-mode-d">开启「放量探索」，起量速度更快，但成本可能有更多上浮，预期效果对标「最大转化」出价，请谨慎设置预算及开启。</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rs-raise-prow">
+                  <span class="rs-raise-plabel">调控时长：</span>
+                  <input type="text" class="form-input rs-raise-num" id="rmuRaiseHours" value="3" oninput="rmuRaiseCalc()" onblur="rmuRaiseClampHours()" placeholder="3～168 整数小时" />
+                  <span class="rs-raise-unit">小时</span>
+                  <span class="rs-raise-quick">
+                    <button type="button" data-v="3" class="on" onclick="rmuRaiseQuickHours(this)">3</button>
+                    <button type="button" data-v="6" onclick="rmuRaiseQuickHours(this)">6</button>
+                    <button type="button" data-v="12" onclick="rmuRaiseQuickHours(this)">12</button>
+                    <button type="button" data-v="24" onclick="rmuRaiseQuickHours(this)">24</button>
+                  </span>
+                </div>
+                <input type="range" class="rs-raise-range" id="rmuRaiseHoursRange" min="3" max="168" step="1" value="3" oninput="rmuRaiseRangeHours(this.value)" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span class="task-hint">提示：请勿重复投放项目已有素材</span>
+          <button class="btn btn-outline btn-sm" onclick="closeRmuAddMatConfirm()">取消</button>
+          <button class="btn btn-primary btn-sm" onclick="submitRmuAddMat()">确认</button>
+        </div>
+      </div>
+    </div>
+
     <div id="modal-rmu-task-overlay" class="drawer-overlay"></div>
     <div id="modal-rmu-task" class="drawer drawer-wide">
       <div class="task-modal-card">
@@ -17754,9 +17902,250 @@
         rmuUpdateProjectCount();
       }
 
+      /* ===== 素材更新 · 添加素材（选择素材 → 确认补充 + 起量） ===== */
+      var rmuMatSel = [];
+      var rmuMatOff = {};
+      var rmuRaiseOn = false;
+      var rmuRaiseMatSel = [];
+      var rmuRaiseMatOff = {};
+      var RMU_RAISE_MAT_MAX = 100;
+
+      function openRmuAddMat() {
+        var n = document.querySelectorAll('.rmu-project-checkbox:checked').length;
+        if (!n) { rmuToast('请先勾选需要补充素材的项目'); return; }
+        rmuMatSel = [];
+        rmuMatOff = {};
+        var kw = document.getElementById('rmuMatKeyword');
+        if (kw) kw.value = '';
+        renderRmuMatGrid();
+        document.getElementById('modal-rmu-addmat-overlay').classList.add('open');
+        document.getElementById('modal-rmu-addmat').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeRmuAddMat() {
+        document.getElementById('modal-rmu-addmat-overlay').classList.remove('open');
+        document.getElementById('modal-rmu-addmat').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function closeRmuAddMatConfirm() {
+        document.getElementById('modal-rmu-addmat-confirm-overlay').classList.remove('open');
+        document.getElementById('modal-rmu-addmat-confirm').classList.remove('open');
+      }
+
+      function renderRmuMatGrid() {
+        var kw = (document.getElementById('rmuMatKeyword').value || '').trim().toLowerCase();
+        var grid = document.getElementById('rmuMatGrid');
+        var list = RS_MATERIALS.filter(function (m) {
+          if (!kw) return true;
+          return m.nm.toLowerCase().indexOf(kw) > -1 || String(m.id).indexOf(kw) > -1;
+        });
+        grid.innerHTML = list.map(function (m) {
+          var on = rmuMatSel.indexOf(m.id) > -1;
+          return '<div class="rs-picked-card rs-raise-card' + (on ? ' on' : ' off')
+            + '" title="' + m.nm + ' · ' + m.dur + 's" onclick="toggleRmuMat(\'' + m.id + '\')">'
+            + '<span class="rs-raise-ck"></span>'
+            + '<div class="rs-picked-cover"><span class="rs-picked-play"></span>'
+            + '<span class="rs-picked-dur">' + m.dur + 's</span></div>'
+            + '<div class="rs-picked-nm">' + m.nm + '</div>'
+            + '</div>';
+        }).join('');
+        var cnt = document.getElementById('rmuMatCount');
+        if (cnt) cnt.textContent = rmuMatSel.length;
+      }
+
+      function toggleRmuMat(id) {
+        var at = rmuMatSel.indexOf(id);
+        if (at > -1) { rmuMatSel.splice(at, 1); rmuMatOff[id] = true; }
+        else { rmuMatSel.push(id); delete rmuMatOff[id]; }
+        renderRmuMatGrid();
+      }
+
+      function rmuMatAll() {
+        var all = rmuMatSel.length === 0;
+        rmuMatOff = {};
+        if (!all) RS_MATERIALS.forEach(function (m) { rmuMatOff[m.id] = true; });
+        rmuMatSel = all ? RS_MATERIALS.map(function (m) { return m.id; }) : [];
+        renderRmuMatGrid();
+      }
+
+      function resetRmuMatFilters() {
+        document.getElementById('rmuMatKeyword').value = '';
+        document.getElementById('rmuMatOrigName').value = '';
+        renderRmuMatGrid();
+      }
+
+      /* 当前勾选的项目：序列 / 项目ID+名称 / 短剧名称 / 项目状态 */
+      function rmuCheckedProjects() {
+        var out = [];
+        document.querySelectorAll('.rmu-project-checkbox:checked').forEach(function (cb) {
+          var tr = cb.closest('tr');
+          if (!tr) return;
+          var tds = tr.children;
+          var drama = tds[1] ? tds[1].textContent.replace(/\s+/g, ' ').trim() : '';
+          var proj = tds[3] ? tds[3].textContent.replace(/\s+/g, ' ').trim() : '';
+          var state = tds[4] ? tds[4].textContent.trim() : '';
+          out.push({ drama: drama, proj: proj, state: state });
+        });
+        return out;
+      }
+
+      function openRmuAddMatConfirm() {
+        if (!rmuMatSel.length) { rmuToast('请先选择要补充的素材'); return; }
+        var projects = rmuCheckedProjects();
+        document.getElementById('rmuCfCount').textContent = rmuMatSel.length;
+        document.getElementById('rmuCfBody').innerHTML = projects.map(function (p, i) {
+          return '<tr><td>' + (i + 1) + '</td><td>' + p.proj + '</td><td>' + p.drama + '</td><td>' + p.state + '</td></tr>';
+        }).join('');
+        var sel = document.getElementById('rmuRaiseProject');
+        sel.innerHTML = projects.map(function (p, i) {
+          return '<option value="' + i + '">' + p.proj + '</option>';
+        }).join('');
+        /* 起量素材默认 = 本次所选素材 */
+        rmuRaiseMatSel = rmuMatSel.slice();
+        rmuRaiseMatOff = {};
+        rmuRaiseOn = false;
+        document.getElementById('rmuRaiseSwitch').classList.remove('on');
+        document.getElementById('rmuRaiseBody').style.display = 'none';
+        renderRmuRaiseMat();
+        document.getElementById('modal-rmu-addmat-confirm-overlay').classList.add('open');
+        document.getElementById('modal-rmu-addmat-confirm').classList.add('open');
+      }
+
+      function toggleRmuRaise() {
+        rmuRaiseOn = !rmuRaiseOn;
+        document.getElementById('rmuRaiseSwitch').classList.toggle('on', rmuRaiseOn);
+        document.getElementById('rmuRaiseBody').style.display = rmuRaiseOn ? '' : 'none';
+        if (rmuRaiseOn) { renderRmuRaiseMat(); rmuRaiseCalc(); }
+      }
+
+      function renderRmuRaiseMat() {
+        var kw = (document.getElementById('rmuRaiseMatSearch').value || '').trim().toLowerCase();
+        var list = rmuMatSel.map(function (id) {
+          for (var i = 0; i < RS_MATERIALS.length; i++) if (RS_MATERIALS[i].id === id) return RS_MATERIALS[i];
+          return null;
+        }).filter(function (m) { return !!m; }).filter(function (m) {
+          if (!kw) return true;
+          return m.nm.toLowerCase().indexOf(kw) > -1 || String(m.id).indexOf(kw) > -1;
+        });
+        document.getElementById('rmuRaiseMatList').innerHTML = list.map(function (m) {
+          var on = rmuRaiseMatSel.indexOf(m.id) > -1;
+          return '<div class="rs-picked-card rs-raise-card' + (on ? ' on' : ' off')
+            + '" title="' + m.nm + '" onclick="toggleRmuRaiseMat(\'' + m.id + '\')">'
+            + '<span class="rs-raise-ck"></span>'
+            + '<div class="rs-picked-cover"><span class="rs-picked-play"></span>'
+            + '<span class="rs-picked-dur">' + m.dur + 's</span></div>'
+            + '<div class="rs-picked-nm">' + m.nm + '</div>'
+            + '</div>';
+        }).join('');
+        var b = rmuRaiseBatches();
+        document.getElementById('rmuRaiseMatN').textContent = '已选 ' + rmuRaiseMatSel.length + ' 个'
+          + (b.length > 1 ? '（将拆为 ' + b.length + ' 个起量任务：' + b.join(' + ') + '）' : '');
+      }
+
+      function toggleRmuRaiseMat(id) {
+        var at = rmuRaiseMatSel.indexOf(id);
+        if (at > -1) { rmuRaiseMatSel.splice(at, 1); rmuRaiseMatOff[id] = true; }
+        else { rmuRaiseMatSel.push(id); delete rmuRaiseMatOff[id]; }
+        renderRmuRaiseMat();
+      }
+
+      function rmuRaiseMatAll(ck) {
+        rmuRaiseMatOff = {};
+        if (!ck) rmuMatSel.forEach(function (id) { rmuRaiseMatOff[id] = true; });
+        rmuRaiseMatSel = ck ? rmuMatSel.slice() : [];
+        renderRmuRaiseMat();
+      }
+
+      function rmuRaiseBatches() {
+        var n = rmuRaiseMatSel.length, out = [], left = n;
+        while (left > 0) { var t = Math.min(RMU_RAISE_MAT_MAX, left); out.push(t); left -= t; }
+        return out;
+      }
+
+      function rmuRaiseQuickBudget(btn) {
+        document.getElementById('rmuRaiseBudget').value = btn.getAttribute('data-v');
+        rmuRaiseCalc();
+      }
+
+      function rmuRaiseQuickHours(btn) {
+        document.getElementById('rmuRaiseHours').value = btn.getAttribute('data-v');
+        rmuRaiseCalc();
+      }
+
+      function rmuRaiseRangeHours(v) {
+        document.getElementById('rmuRaiseHours').value = v;
+        rmuRaiseCalc();
+      }
+
+      function rmuRaiseModePick(card) {
+        document.querySelectorAll('#rmuRaiseBody .rs-mode-card').forEach(function (c) {
+          c.classList.toggle('on', c === card);
+        });
+      }
+
+      function rmuRaiseModeValue() {
+        var on = document.querySelector('#rmuRaiseBody .rs-mode-card.on');
+        return on ? on.getAttribute('data-v') : 'mild';
+      }
+
+      function rmuRaiseCalc() {
+        var b = parseInt(document.getElementById('rmuRaiseBudget').value, 10) || 0;
+        var h = parseInt(document.getElementById('rmuRaiseHours').value, 10) || 0;
+        var days = Math.max(1, Math.ceil(h / 24));
+        document.getElementById('rmuRaiseCost').textContent = '调控 ' + h + ' 小时 · 按 ' + days
+          + ' 天计 · 日预算 ¥' + b.toLocaleString('en-US') + ' × ' + days
+          + ' 天 ≈ 预计总花费 ¥' + (b * days).toLocaleString('en-US');
+        var err = document.getElementById('rmuRaiseBudgetErr');
+        var bad = b > 0 && (b < 300 || b > 999999);
+        err.style.display = bad ? '' : 'none';
+        err.textContent = bad ? '日预算需为 300～999999 元' : '';
+        document.querySelectorAll('#rmuRaiseBody .rs-raise-quick button').forEach(function (btn) {
+          var isHours = /^(3|6|12|24)$/.test(btn.getAttribute('data-v')) && btn.getAttribute('data-v').length < 3;
+          var v = parseInt(btn.getAttribute('data-v'), 10);
+          btn.classList.toggle('on', isHours ? v === h : v === b);
+        });
+        var rg = document.getElementById('rmuRaiseHoursRange');
+        if (rg) rg.value = h;
+      }
+
+      function rmuRaiseClampHours() {
+        var el = document.getElementById('rmuRaiseHours');
+        var h = parseInt(el.value, 10);
+        if (isNaN(h)) h = 3;
+        var c = Math.min(168, Math.max(3, Math.round(h)));
+        if (c !== h) rmuToast('调控时长需为 3～168 整数小时，已调整为 ' + c + ' 小时');
+        el.value = c;
+        rmuRaiseCalc();
+      }
+
+      function submitRmuAddMat() {
+        var n = rmuMatSel.length;
+        var projects = rmuCheckedProjects().length;
+        if (rmuRaiseOn) {
+          if (!rmuRaiseMatSel.length) { rmuToast('起量素材至少选择 1 个'); return; }
+          var b = parseInt(document.getElementById('rmuRaiseBudget').value, 10);
+          if (!(b >= 300 && b <= 999999)) { rmuToast('起量日预算需为 300～999999 元'); return; }
+          var h = parseInt(document.getElementById('rmuRaiseHours').value, 10);
+          if (!(h >= 3 && h <= 168)) { rmuToast('起量调控时长需为 3～168 小时'); return; }
+        }
+        closeRmuAddMatConfirm();
+        closeRmuAddMat();
+        var tip = '已补充 ' + n + ' 个素材到 ' + projects + ' 个项目';
+        if (rmuRaiseOn) {
+          var batches = rmuRaiseBatches();
+          tip += '；已自动创建 ' + batches.length + ' 个起量任务（'
+            + (batches.length > 1 ? batches.join(' + ') + '，' : '')
+            + (rmuRaiseModeValue() === 'explore' ? '放量探索' : '温和版') + '）';
+        }
+        rmuToast(tip);
+      }
+
       function rmuBatchAction(name) {
         var n = document.querySelectorAll('.rmu-project-checkbox:checked').length;
         if (!n) { rmuToast('请先勾选需要操作的项目'); return; }
+        if (name === '添加素材') { openRmuAddMat(); return; }
         rmuToast('已对 ' + n + ' 个项目执行：' + name + '（模拟）');
       }
 
