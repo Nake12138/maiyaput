@@ -4943,7 +4943,7 @@
                             </div>
                           </td>
                           <td>8</td>
-                          <td><span class="stat-success-text">成功 5</span> <span class="stat-fail-text fail-clickable" onclick="showAiToast('起量失败原因：日预算低于 300 元，素材ID 88712、88713 未通过校验')">失败 1</span></td>
+                          <td><span class="stat-success-text link" onclick="openRsRaiseDetail('1102')">成功 5</span> <span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败 1</span></td>
                           <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
                           <td>1.05</td>
                           <td>300</td>
@@ -4976,7 +4976,7 @@
                             </div>
                           </td>
                           <td>6</td>
-                          <td><span class="stat-success-text">成功 3</span></td>
+                          <td><span class="stat-success-text link" onclick="openRsRaiseDetail('1101')">成功 3</span></td>
                           <td>用户付费<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP)</span></td>
                           <td>1.2</td>
                           <td>200</td>
@@ -5422,7 +5422,7 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功2</span> <span class="stat-fail-text">失败3</span></div></div>
                           </td>
-                          <td><span class="stat-success-text">成功 5</span> <span class="stat-fail-text fail-clickable" onclick="showAiToast('起量失败原因：日预算低于 300 元，素材ID 88712、88713 未通过校验')">失败 1</span></td>
+                          <td><span class="stat-success-text link" onclick="openRsRaiseDetail('1102')">成功 5</span> <span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败 1</span></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
@@ -5458,7 +5458,7 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功2</span> <span class="stat-fail-text">失败3</span></div></div>
                           </td>
-                          <td><span class="stat-success-text">成功 3</span></td>
+                          <td><span class="stat-success-text link" onclick="openRsRaiseDetail('1101')">成功 3</span></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
@@ -5494,7 +5494,7 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功1</span> <span class="stat-fail-text">失败6</span></div></div>
                           </td>
-                          <td><span class="stat-success-text">成功 5</span> <span class="stat-fail-text fail-clickable" onclick="showAiToast('起量失败原因：日预算低于 300 元，素材ID 88712、88713 未通过校验')">失败 1</span></td>
+                          <td><span class="stat-success-text link" onclick="openRsRaiseDetail('1102')">成功 5</span> <span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败 1</span></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
@@ -7217,6 +7217,53 @@
                 display: flex;
                 gap: 8px;
               }
+
+              /* 起量任务详情 */
+              .rs-rd-base {
+                border: 1px solid var(--color-border);
+                border-radius: 6px;
+                padding: 10px 12px;
+                background: #fafbfc;
+              }
+
+              .rs-rd-line { font-size: 13px; line-height: 1.9; }
+              .rs-rd-lb { color: var(--color-text-tertiary); margin-right: 6px; }
+
+              .rs-rd-sec-t {
+                margin: 16px 0 8px;
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--color-text-primary);
+              }
+
+              .rs-rd-config {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 10px;
+              }
+
+              .rs-rd-cfg {
+                border: 1px solid var(--color-border);
+                border-radius: 6px;
+                padding: 8px 10px;
+              }
+
+              .rs-rd-cfg .rs-rd-lb {
+                display: block;
+                font-size: 11px;
+                margin-bottom: 4px;
+              }
+
+              .rs-rd-table th,
+              .rs-rd-table td { font-size: 12px; }
+
+              .rs-rd-matids {
+                color: var(--color-text-secondary);
+                line-height: 1.7;
+                word-break: break-all;
+              }
+
+              .rs-rd-matids b { color: var(--color-text-primary); }
 
               /* 素材更新 · 补充素材确认 */
               .rmu-cf-head { font-size: 14px; color: var(--color-text-primary); }
@@ -14011,6 +14058,42 @@
     </div>
 
     <!-- 全域推广 · 素材更新 创建素材自动任务 -->
+    <!-- 起量任务详情 -->
+    <div id="modal-rs-raise-detail-overlay" class="modal-overlay" onclick="closeRsRaiseDetail()"></div>
+    <div id="modal-rs-raise-detail" class="modal">
+      <div class="modal-card" style="width: 880px; max-width: 94vw;">
+        <div class="modal-header">
+          <span>起量任务详情</span>
+          <button class="modal-close" onclick="closeRsRaiseDetail()">&times;</button>
+        </div>
+        <div class="modal-body" style="max-height: 78vh; overflow-y: auto;">
+          <div class="rs-rd-base">
+            <div class="rs-rd-line"><span class="rs-rd-lb">所属任务：</span><span id="rsRdTask"></span></div>
+            <div class="rs-rd-line"><span class="rs-rd-lb">投放短剧：</span><span id="rsRdDrama"></span></div>
+            <div class="rs-rd-line"><span class="rs-rd-lb">起量项目：</span><span id="rsRdProjects"></span></div>
+          </div>
+
+          <div class="rs-rd-sec-t">起量设置</div>
+          <div class="rs-rd-config">
+            <div class="rs-rd-cfg"><span class="rs-rd-lb">放量力度</span><b id="rsRdMode"></b></div>
+            <div class="rs-rd-cfg"><span class="rs-rd-lb">日预算</span><b id="rsRdBudget"></b></div>
+            <div class="rs-rd-cfg"><span class="rs-rd-lb">调控时长</span><b id="rsRdHours"></b></div>
+            <div class="rs-rd-cfg"><span class="rs-rd-lb">预计总花费</span><b id="rsRdCost"></b></div>
+          </div>
+
+          <div class="rs-rd-sec-t">起量任务明细（按素材批次）</div>
+          <table class="data-table rs-rd-table">
+            <thead><tr><th style="width:70px;">批次</th><th style="width:70px;">素材数</th><th>起量素材ID</th><th style="width:150px;">创建结果</th></tr></thead>
+            <tbody id="rsRdBatchBody"></tbody>
+          </table>
+        </div>
+        <div class="modal-footer">
+          <span class="task-hint">创建结果 = 起量接口调用是否成功，不表示起量执行状态</span>
+          <button class="btn btn-primary btn-sm" onclick="closeRsRaiseDetail()">知道了</button>
+        </div>
+      </div>
+    </div>
+
     <!-- 素材更新 · 添加素材（样式参考半自动选择素材弹框） -->
     <div id="modal-rmu-addmat-overlay" class="modal-overlay" onclick="closeRmuAddMat()"></div>
     <div id="modal-rmu-addmat" class="modal rs-mat-modal">
@@ -17386,7 +17469,7 @@
           '<div class="stat-stack"><div class="stat-row"><span class="stat-success-text">成功' + info.projCount + '</span><span class="stat-fail-text">失败0</span></div></div></td>' +
           '<td>' + info.matCount + '</td>' +
           '<td>' + (info.raiseOn
-            ? '<span class="stat-success-text">成功 ' + info.raiseCount + '</span>'
+            ? '<span class="stat-success-text link" onclick="openRsRaiseDetail(\'' + taskId + '\')">成功 ' + info.raiseCount + '</span>'
             : '<span class="rs-raise-status off">未开启</span>') + '</td>' +
           '<td>' + modeText + '<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">' + modeSub + '</span></td>' +
           '<td>' + info.roi + '</td>' +
@@ -17960,6 +18043,55 @@
       function rmuToggleAllProjects(cb) {
         document.querySelectorAll('.rmu-project-checkbox').forEach(function (c) { c.checked = cb.checked; });
         rmuUpdateProjectCount();
+      }
+
+      /* ===== 起量任务详情：含起量素材ID 与起量设置 ===== */
+      function openRsRaiseDetail(taskId) {
+        var d = rsRaiseDetailData(taskId);
+        document.getElementById('rsRdTask').textContent = d.taskName + '（ID: ' + d.taskId + '）';
+        document.getElementById('rsRdDrama').textContent = d.drama;
+        document.getElementById('rsRdProjects').innerHTML = d.projects.join('<br/>');
+        document.getElementById('rsRdMode').textContent = d.mode;
+        document.getElementById('rsRdBudget').textContent = '¥' + d.budget.toLocaleString('en-US') + ' / 日';
+        document.getElementById('rsRdHours').textContent = d.hours + ' 小时';
+        document.getElementById('rsRdCost').textContent = '调控 ' + d.hours + ' 小时 · 按 ' + d.days
+          + ' 天计 · 日预算 ¥' + d.budget.toLocaleString('en-US') + ' × ' + d.days
+          + ' 天 ≈ ¥' + (d.budget * d.days).toLocaleString('en-US');
+        document.getElementById('rsRdBatchBody').innerHTML = d.batches.map(function (b) {
+          return '<tr><td>第 ' + b.no + ' 批</td><td>' + b.matIds.length + '</td>'
+            + '<td><div class="rs-rd-matids">' + b.matIds.join('、') + '</div></td>'
+            + '<td>' + (b.ok
+                ? '<span class="stat-success-text">创建成功</span>'
+                : '<span class="stat-fail-text">创建失败</span><div style="font-size:11px;color:var(--color-text-tertiary);margin-top:4px;">' + b.reason + '</div>')
+            + '</td></tr>';
+        }).join('');
+        document.getElementById('modal-rs-raise-detail-overlay').classList.add('open');
+        document.getElementById('modal-rs-raise-detail').classList.add('open');
+      }
+
+      function closeRsRaiseDetail() {
+        document.getElementById('modal-rs-raise-detail-overlay').classList.remove('open');
+        document.getElementById('modal-rs-raise-detail').classList.remove('open');
+      }
+
+      /* 详情数据：与行内「成功 N / 失败 M」对应（原型演示数据） */
+      function rsRaiseDetailData(taskId) {
+        var base = {
+          taskId: taskId,
+          taskName: '小A-谁言寸草心-20261106_10:12:33:020',
+          drama: '谁言寸草心（ID: 163）',
+          projects: ['巨量-星野-01 × 野可剧场（80941169477）', '巨量-星河剧场-02 × 星河追剧社（80941169512）'],
+          mode: '放量探索（EXPLORE_VOLUME）',
+          budget: 5000,
+          hours: 72,
+          days: 3
+        };
+        base.batches = [
+          { no: 1, ok: true, matIds: ['88701', '88702', '88703', '88704'] },
+          { no: 2, ok: true, matIds: ['88705', '88706', '88707'] },
+          { no: 3, ok: false, reason: '日预算低于 300 元，素材ID 88712、88713 未通过校验', matIds: ['88712', '88713'] }
+        ];
+        return base;
       }
 
       /* ===== 素材更新 · 添加素材（选择素材 → 确认补充 + 起量） ===== */
