@@ -14170,9 +14170,12 @@
               <span class="task-hint">开启后，补充素材成功将按以下配置自动创建起量任务</span>
             </div>
             <div id="rmuRaiseBody" style="display: none;">
-              <div class="rs-raise-prow">
-                <span class="rs-raise-plabel">起量项目：</span>
-                <select class="form-select" id="rmuRaiseProject" style="width: 320px;"></select>
+              <div class="rs-raise-block" style="margin-top: 10px;">
+                <div class="rs-raise-t"><span class="req">*</span>起量项目
+                  <span class="rs-raise-ops"><a onclick="rmuRaiseProjAll(true)">全选</a><a onclick="rmuRaiseProjAll(false)">清空</a></span>
+                  <span class="rs-raise-n" id="rmuRaiseProjN">已选 0 个</span>
+                </div>
+                <div id="rmuRaiseProjList"></div>
               </div>
               <div class="rs-raise-block" style="margin-top: 10px;">
                 <div class="rs-raise-t"><span class="req">*</span>起量素材
@@ -18201,10 +18204,9 @@
         document.getElementById('rmuCfBody').innerHTML = projects.map(function (p, i) {
           return '<tr><td>' + (i + 1) + '</td><td>' + p.proj + '</td><td>' + p.drama + '</td><td>' + p.state + '</td></tr>';
         }).join('');
-        var sel = document.getElementById('rmuRaiseProject');
-        sel.innerHTML = projects.map(function (p, i) {
-          return '<option value="' + i + '">' + p.proj + '</option>';
-        }).join('');
+        rmuRaiseProjects = projects;
+        rmuRaiseProjSel = projects.map(function (p, i) { return i; });
+        renderRmuRaiseProjects();
         /* 起量素材默认 = 本次所选素材 */
         rmuRaiseMatSel = rmuMatSel.slice();
         rmuRaiseMatOff = {};
@@ -18214,6 +18216,34 @@
         renderRmuRaiseMat();
         document.getElementById('modal-rmu-addmat-confirm-overlay').classList.add('open');
         document.getElementById('modal-rmu-addmat-confirm').classList.add('open');
+      }
+
+      var rmuRaiseProjects = [];
+      var rmuRaiseProjSel = [];
+
+      function renderRmuRaiseProjects() {
+        var box = document.getElementById('rmuRaiseProjList');
+        if (!box) return;
+        box.innerHTML = rmuRaiseProjects.map(function (p, i) {
+          var ck = rmuRaiseProjSel.indexOf(i) > -1 ? ' checked' : '';
+          return '<label class="rs-dy-item"><input type="checkbox"' + ck
+            + ' onchange="toggleRmuRaiseProj(' + i + ', this.checked)" />'
+            + '<span>' + p.proj + '</span><span class="id">' + p.drama + '</span></label>';
+        }).join('');
+        var n = document.getElementById('rmuRaiseProjN');
+        if (n) n.textContent = '已选 ' + rmuRaiseProjSel.length + ' 个';
+      }
+
+      function toggleRmuRaiseProj(i, ck) {
+        var at = rmuRaiseProjSel.indexOf(i);
+        if (ck && at === -1) rmuRaiseProjSel.push(i);
+        if (!ck && at > -1) rmuRaiseProjSel.splice(at, 1);
+        document.getElementById('rmuRaiseProjN').textContent = '已选 ' + rmuRaiseProjSel.length + ' 个';
+      }
+
+      function rmuRaiseProjAll(ck) {
+        rmuRaiseProjSel = ck ? rmuRaiseProjects.map(function (p, i) { return i; }) : [];
+        renderRmuRaiseProjects();
       }
 
       function toggleRmuRaise() {
@@ -18327,6 +18357,7 @@
         var n = rmuMatSel.length;
         var projects = rmuCheckedProjects().length;
         if (rmuRaiseOn) {
+          if (!rmuRaiseProjSel.length) { rmuToast('起量项目至少选择 1 个'); return; }
           if (!rmuRaiseMatSel.length) { rmuToast('起量素材至少选择 1 个'); return; }
           var b = parseInt(document.getElementById('rmuRaiseBudget').value, 10);
           if (!(b >= 300 && b <= 999999)) { rmuToast('起量日预算需为 300～999999 元'); return; }
@@ -18338,7 +18369,8 @@
         var tip = '已补充 ' + n + ' 个素材到 ' + projects + ' 个项目';
         if (rmuRaiseOn) {
           var batches = rmuRaiseBatches();
-          tip += '；已自动创建 ' + batches.length + ' 个起量任务（'
+          tip += '；已自动创建 ' + (rmuRaiseProjSel.length * batches.length) + ' 个起量任务（'
+            + rmuRaiseProjSel.length + ' 个项目 × ' + batches.length + ' 批素材，'
             + (batches.length > 1 ? batches.join(' + ') + '，' : '')
             + (rmuRaiseModeValue() === 'explore' ? '放量探索' : '温和版') + '）';
         }
