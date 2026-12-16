@@ -4943,7 +4943,7 @@
                             </div>
                           </td>
                           <td>8</td>
-                          <td><span class="stat-success-text link" onclick="openRsRaiseDetail('1102')">成功 5</span> <span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败 1</span></td>
+                          <td><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link" onclick="openRsRaiseDetail('1102')">成功5</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败1</span></div></div></td>
                           <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
                           <td>1.05</td>
                           <td>300</td>
@@ -4976,7 +4976,7 @@
                             </div>
                           </td>
                           <td>6</td>
-                          <td><span class="stat-success-text link" onclick="openRsRaiseDetail('1101')">成功 3</span></td>
+                          <td><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link" onclick="openRsRaiseDetail('1101')">成功3</span></div></div></td>
                           <td>用户付费<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP)</span></td>
                           <td>1.2</td>
                           <td>200</td>
@@ -5422,7 +5422,7 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功2</span> <span class="stat-fail-text">失败3</span></div></div>
                           </td>
-                          <td><span class="stat-success-text link" onclick="openRsRaiseDetail('1102')">成功 5</span> <span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败 1</span></td>
+                          <td><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link" onclick="openRsRaiseDetail('1102')">成功5</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败1</span></div></div></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
@@ -5458,7 +5458,7 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功2</span> <span class="stat-fail-text">失败3</span></div></div>
                           </td>
-                          <td><span class="stat-success-text link" onclick="openRsRaiseDetail('1101')">成功 3</span></td>
+                          <td><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link" onclick="openRsRaiseDetail('1101')">成功3</span></div></div></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
@@ -5494,7 +5494,7 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功1</span> <span class="stat-fail-text">失败6</span></div></div>
                           </td>
-                          <td><span class="stat-success-text link" onclick="openRsRaiseDetail('1102')">成功 5</span> <span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败 1</span></td>
+                          <td><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link" onclick="openRsRaiseDetail('1102')">成功5</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败1</span></div></div></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
@@ -7264,6 +7264,11 @@
               }
 
               .rs-rd-matids b { color: var(--color-text-primary); }
+
+              .rs-rd-group td {
+                background: #f5f7fa;
+                color: var(--color-text-primary);
+              }
 
               /* 失败统一红色 */
               #modal-rs-raise-detail .stat-fail-text,
@@ -17483,7 +17488,7 @@
           '<div class="stat-stack"><div class="stat-row"><span class="stat-success-text">成功' + info.projCount + '</span><span class="stat-fail-text">失败0</span></div></div></td>' +
           '<td>' + info.matCount + '</td>' +
           '<td>' + (info.raiseOn
-            ? '<span class="stat-success-text link" onclick="openRsRaiseDetail(\'' + taskId + '\')">成功 ' + info.raiseCount + '</span>'
+            ? '<div class="stat-stack"><div class="stat-row"><span class="stat-success-text link" onclick="openRsRaiseDetail(\'' + taskId + '\')">成功' + info.raiseCount + '</span></div></div>'
             : '<span class="rs-raise-status off">未开启</span>') + '</td>' +
           '<td>' + modeText + '<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">' + modeSub + '</span></td>' +
           '<td>' + info.roi + '</td>' +
@@ -18071,13 +18076,17 @@
         document.getElementById('rsRdCost').textContent = '调控 ' + d.hours + ' 小时 · 按 ' + d.days
           + ' 天计 · 日预算 ¥' + d.budget.toLocaleString('en-US') + ' × ' + d.days
           + ' 天 ≈ ¥' + (d.budget * d.days).toLocaleString('en-US');
-        document.getElementById('rsRdBatchBody').innerHTML = d.batches.map(function (b) {
-          return '<tr><td>第 ' + b.no + ' 批</td><td>' + b.matIds.length + '</td>'
-            + '<td><div class="rs-rd-matids">' + b.matIds.join('、') + '</div></td>'
-            + '<td>' + (b.ok
-                ? '<span class="stat-success-text">创建成功</span>'
-                : '<span class="stat-fail-text">创建失败</span><div class="rs-rd-fail">' + b.reason + '</div>')
-            + '</td></tr>';
+        document.getElementById('rsRdBatchBody').innerHTML = d.groups.map(function (g) {
+          var head = '<tr class="rs-rd-group"><td colspan="4"><b>' + g.project + '</b></td></tr>';
+          var rows = g.batches.map(function (b) {
+            return '<tr><td>第 ' + b.no + ' 批</td><td>' + b.matIds.length + '</td>'
+              + '<td><div class="rs-rd-matids">' + b.matIds.join('、') + '</div></td>'
+              + '<td>' + (b.ok
+                  ? '<span class="stat-success-text">创建成功</span>'
+                  : '<span class="stat-fail-text">创建失败</span><div class="rs-rd-fail">' + b.reason + '</div>')
+              + '</td></tr>';
+          }).join('');
+          return head + rows;
         }).join('');
         document.getElementById('modal-rs-raise-detail-overlay').classList.add('open');
         document.getElementById('modal-rs-raise-detail').classList.add('open');
@@ -18100,10 +18109,22 @@
           hours: 72,
           days: 3
         };
-        base.batches = [
-          { no: 1, ok: true, matIds: ['88701', '88702', '88703', '88704'] },
-          { no: 2, ok: true, matIds: ['88705', '88706', '88707'] },
-          { no: 3, ok: false, reason: '日预算低于 300 元，素材ID 88712、88713 未通过校验', matIds: ['88712', '88713'] }
+        base.groups = [
+          {
+            project: '巨量-星野-01 × 野可剧场（80941169477）',
+            batches: [
+              { no: 1, ok: true, matIds: ['88701', '88702', '88703', '88704'] },
+              { no: 2, ok: true, matIds: ['88705', '88706', '88707'] },
+              { no: 3, ok: false, reason: '日预算低于 300 元，素材ID 88712、88713 未通过校验', matIds: ['88712', '88713'] }
+            ]
+          },
+          {
+            project: '巨量-星河剧场-02 × 星河追剧社（80941169512）',
+            batches: [
+              { no: 1, ok: true, matIds: ['99101', '99102', '99103'] },
+              { no: 2, ok: true, matIds: ['99104', '99105'] }
+            ]
+          }
         ];
         return base;
       }
