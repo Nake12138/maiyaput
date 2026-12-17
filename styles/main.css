@@ -1406,7 +1406,8 @@ body {
   color: var(--color-error);
 }
 
-.stat-stack .stat-row-empty {
+.stat-stack .stat-row-empty,
+.stat-stack .stat-zero-text {
   color: var(--color-text-tertiary);
 }
 

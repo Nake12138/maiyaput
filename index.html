@@ -4891,7 +4891,8 @@
                 </div>
 
 <div class="filter-status">已选择<span id="rsTaskSelCount">0</span>个
-                  <span class="link" onclick="rsBatchRetryTasks()">重试</span>
+                  <span class="link" onclick="rsBatchRetryTasks('proj')">重试</span>
+                  <span class="link" onclick="rsBatchRetryTasks('raise')">重试起量任务</span>
                   <span class="link danger" onclick="rsAskBatchDeleteTasks()">删除</span>
                 </div>
 
@@ -4911,9 +4912,10 @@
                           <th>投放短剧</th>
                           <th>提交账户数</th>
                           <th>提交抖音号数</th>
-                          <th>提交项目数</th>
                           <th>素材数</th>
+                          <th>提交项目数</th>
                           <th>起量任务</th>
+                          <th>操作</th>
                           <th>投放变现模式</th>
                           <th>全域ROI系数</th>
                           <th>日预算</th>
@@ -4923,17 +4925,10 @@
                         </tr>
                       </thead>
                       <tbody id="rsTaskBody">
-                        <tr data-task-row="1102">
-                          <td class="checkbox-col"><input type="checkbox" class="rs-task-checkbox" onclick="rsUpdateTaskSel()" /></td>
-                          <td>1102</td>
-                          <td><span class="rs-task-name link" title="小A-谁言寸草心-20261106_10:12:33:020" onclick="drillRoi3SemiTaskToAccount('1102')">小A-谁言寸草心-20261106_10:12:33:020</span></td>
-                          <td>
+                        <tr data-task-row="1102"><td class="checkbox-col"><input type="checkbox" class="rs-task-checkbox" onclick="rsUpdateTaskSel()" /></td><td>1102</td><td><span class="rs-task-name link" title="小A-谁言寸草心-20261106_10:12:33:020" onclick="drillRoi3SemiTaskToAccount('1102')">小A-谁言寸草心-20261106_10:12:33:020</span></td><td>
                             <span>谁言寸草心</span>
                             <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 163</div>
-                          </td>
-                          <td><span class="link" onclick="drillRoi3SemiTaskToAccount('1102')">2</span></td>
-                          <td><span class="rs-dy-count" data-tip="共 5 个抖音号&#10;野可剧场|80941169477&#10;星河追剧社|80941169512&#10;爆款短剧社|80941170044&#10;速看短剧|80941169633&#10;午夜放映厅|80941169704" onmouseenter="showRsDyCountTip(this)" onmouseleave="hideRsDyCountTip()">5</span></td>
-                          <td>
+                          </td><td><span class="link" onclick="drillRoi3SemiTaskToAccount('1102')">2</span></td><td><span class="rs-dy-count" data-tip="共 5 个抖音号&#10;野可剧场|80941169477&#10;星河追剧社|80941169512&#10;爆款短剧社|80941170044&#10;速看短剧|80941169633&#10;午夜放映厅|80941169704" onmouseenter="showRsDyCountTip(this)" onmouseleave="hideRsDyCountTip()">5</span></td><td>8</td><td>
                             <span class="link" onclick="drillRoi3SemiTaskToProject('1102')">5</span>
                             <div class="stat-stack">
                               <div class="stat-row">
@@ -4941,32 +4936,18 @@
                                 <span class="stat-fail-text fail-clickable" onclick="openRoi3SemiFailDetail(1102, '谁言寸草心', 1)">失败1</span>
                               </div>
                             </div>
-                          </td>
-                          <td>8</td>
-                          <td><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1102')">成功5</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败1</span></div></div></td>
-                          <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1.05</td>
-                          <td>300</td>
-                          <td>小A</td>
-                          <td>2026-11-06 10:12:33</td>
-                          <td>
+                          </td><td><span class="link rs-raise-total" onclick="openRsRaiseDetail('1102')">6</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1102')">成功5</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败1</span><span class="rs-raise-retry" data-raise-task="1102" data-raise-proj="" onclick="rsRetryRaiseOnlyBtn(this)">重试</span></div></div></td><td><div class="row-actions"><button class="row-action-btn" onclick="rsSemiRefreshRow(this)">刷新</button><button class="row-action-btn" onclick="rsSemiRetryRow(this)">重试</button></div></td><td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td><td>1.05</td><td>300</td><td>小A</td><td>2026-11-06 10:12:33</td><td>
                             <div class="row-actions">
+                              <button class="row-action-btn" onclick="rsSemiRefreshRow(this)">刷新</button>
+                              <button class="row-action-btn" onclick="rsSemiRetryRow(this)">重试</button>
                               <button class="row-action-btn" onclick="openRoi3SemiTask('copy', '1102')">复制</button>
                               <button class="row-action-btn danger" onclick="askRoi3SemiDelete(this, '1102', '谁言寸草心')">删除</button>
                             </div>
-                          </td>
-                        </tr>
-                        <tr data-task-row="1101">
-                          <td class="checkbox-col"><input type="checkbox" class="rs-task-checkbox" onclick="rsUpdateTaskSel()" /></td>
-                          <td>1101</td>
-                          <td><span class="rs-task-name link" title="小B-明月照归途-20261105_16:40:07:007" onclick="drillRoi3SemiTaskToAccount('1101')">小B-明月照归途-20261105_16:40:07:007</span></td>
-                          <td>
+                          </td></tr>
+                        <tr data-task-row="1101"><td class="checkbox-col"><input type="checkbox" class="rs-task-checkbox" onclick="rsUpdateTaskSel()" /></td><td>1101</td><td><span class="rs-task-name link" title="小B-明月照归途-20261105_16:40:07:007" onclick="drillRoi3SemiTaskToAccount('1101')">小B-明月照归途-20261105_16:40:07:007</span></td><td>
                             <span>明月照归途</span>
                             <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 622</div>
-                          </td>
-                          <td><span class="link" onclick="drillRoi3SemiTaskToAccount('1101')">1</span></td>
-                          <td><span class="rs-dy-count" data-tip="共 2 个抖音号&#10;剧能说|80941169548&#10;深夜剧场|80941169935" onmouseenter="showRsDyCountTip(this)" onmouseleave="hideRsDyCountTip()">2</span></td>
-                          <td>
+                          </td><td><span class="link" onclick="drillRoi3SemiTaskToAccount('1101')">1</span></td><td><span class="rs-dy-count" data-tip="共 2 个抖音号&#10;剧能说|80941169548&#10;深夜剧场|80941169935" onmouseenter="showRsDyCountTip(this)" onmouseleave="hideRsDyCountTip()">2</span></td><td>6</td><td>
                             <span class="link" onclick="drillRoi3SemiTaskToProject('1101')">2</span>
                             <div class="stat-stack">
                               <div class="stat-row">
@@ -4974,54 +4955,33 @@
                                 <span class="stat-fail-text fail-clickable" onclick="openRoi3SemiFailDetail(1101, '明月照归途', 1)">失败1</span>
                               </div>
                             </div>
-                          </td>
-                          <td>6</td>
-                          <td><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1101')">成功3</span></div></div></td>
-                          <td>用户付费<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP)</span></td>
-                          <td>1.2</td>
-                          <td>200</td>
-                          <td>小B</td>
-                          <td>2026-11-05 16:40:07</td>
-                          <td>
+                          </td><td><span class="link rs-raise-total" onclick="openRsRaiseDetail('1101')">3</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1101')">成功3</span><span class="stat-zero-text">失败0</span></div></div></td><td><div class="row-actions"><button class="row-action-btn" onclick="rsSemiRefreshRow(this)">刷新</button><button class="row-action-btn" onclick="rsSemiRetryRow(this)">重试</button></div></td><td>用户付费<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP)</span></td><td>1.2</td><td>200</td><td>小B</td><td>2026-11-05 16:40:07</td><td>
                             <div class="row-actions">
+                              <button class="row-action-btn" onclick="rsSemiRefreshRow(this)">刷新</button>
+                              <button class="row-action-btn" onclick="rsSemiRetryRow(this)">重试</button>
                               <button class="row-action-btn" onclick="openRoi3SemiTask('copy', '1101')">复制</button>
                               <button class="row-action-btn danger" onclick="askRoi3SemiDelete(this, '1101', '明月照归途')">删除</button>
                             </div>
-                          </td>
-                        </tr>
-                        <tr data-task-row="1100">
-                          <td class="checkbox-col"><input type="checkbox" class="rs-task-checkbox" onclick="rsUpdateTaskSel()" /></td>
-                          <td>1100</td>
-                          <td><span class="rs-task-name link" title="小A-重生之都市医仙-20261104_09:32:18:018" onclick="drillRoi3SemiTaskToAccount('1100')">小A-重生之都市医仙-20261104_09:32:18:018</span></td>
-                          <td>
+                          </td></tr>
+                        <tr data-task-row="1100"><td class="checkbox-col"><input type="checkbox" class="rs-task-checkbox" onclick="rsUpdateTaskSel()" /></td><td>1100</td><td><span class="rs-task-name link" title="小A-重生之都市医仙-20261104_09:32:18:018" onclick="drillRoi3SemiTaskToAccount('1100')">小A-重生之都市医仙-20261104_09:32:18:018</span></td><td>
                             <span>重生之都市医仙</span>
                             <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 715</div>
-                          </td>
-                          <td><span class="link" onclick="drillRoi3SemiTaskToAccount('1100')">3</span></td>
-                          <td><span class="rs-dy-count" data-tip="共 7 个抖音号&#10;一小时追剧|80941169761&#10;追剧小分队|80941169827&#10;短剧研究所|80941169880&#10;一口气看完|80941169991&#10;深夜剧场|80941169935&#10;甜剧放映室|80941170008&#10;爆款短剧社|80941170044" onmouseenter="showRsDyCountTip(this)" onmouseleave="hideRsDyCountTip()">7</span></td>
-                          <td>
+                          </td><td><span class="link" onclick="drillRoi3SemiTaskToAccount('1100')">3</span></td><td><span class="rs-dy-count" data-tip="共 7 个抖音号&#10;一小时追剧|80941169761&#10;追剧小分队|80941169827&#10;短剧研究所|80941169880&#10;一口气看完|80941169991&#10;深夜剧场|80941169935&#10;甜剧放映室|80941170008&#10;爆款短剧社|80941170044" onmouseenter="showRsDyCountTip(this)" onmouseleave="hideRsDyCountTip()">7</span></td><td>10</td><td>
                             <span class="link" onclick="drillRoi3SemiTaskToProject('1100')">7</span>
                             <div class="stat-stack">
                               <div class="stat-row">
                                 <span class="stat-success-text">成功7</span>
-                                <span class="stat-fail-text">失败0</span>
+                                <span class="stat-zero-text">失败0</span>
                               </div>
                             </div>
-                          </td>
-                          <td>10</td>
-                          <td><span class="rs-raise-status off">未开启</span></td>
-                          <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1.1</td>
-                          <td>500</td>
-                          <td>小A</td>
-                          <td>2026-11-04 09:32:18</td>
-                          <td>
+                          </td><td><span class="rs-raise-status off">未开启</span></td><td><div class="row-actions"><button class="row-action-btn" onclick="rsSemiRefreshRow(this)">刷新</button><button class="row-action-btn" onclick="rsSemiRetryRow(this)">重试</button></div></td><td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td><td>1.1</td><td>500</td><td>小A</td><td>2026-11-04 09:32:18</td><td>
                             <div class="row-actions">
+                              <button class="row-action-btn" onclick="rsSemiRefreshRow(this)">刷新</button>
+                              <button class="row-action-btn" onclick="rsSemiRetryRow(this)">重试</button>
                               <button class="row-action-btn" onclick="openRoi3SemiTask('copy', '1100')">复制</button>
                               <button class="row-action-btn danger" onclick="askRoi3SemiDelete(this, '1100', '重生之都市医仙')">删除</button>
                             </div>
-                          </td>
-                        </tr>
+                          </td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -5167,7 +5127,7 @@
                             <span class="link" title="查看更多抖音号">+1</span>
                           </td>
                           <td><span class="link">2</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text">成功: 2</span><span class="stat-row-empty">失充: 0</span></div></div></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('账户', 36508)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('账户', 36508)">重试</button></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow(this, '账户', 36508)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow(this, '账户', 36508)">重试</button></div></td>
                           <td>随机</td>
                           <td>2026-10-29 12:41:46</td>
                           <td><span style="color: var(--color-error); font-weight: 600;">失效</span></td>
@@ -5193,7 +5153,7 @@
                             <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 5230643736</div>
                           </td>
                           <td><span class="link">1</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text">成功: 1</span><span class="stat-row-empty">失充: 0</span></div></div></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('账户', 36507)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('账户', 36507)">重试</button></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow(this, '账户', 36507)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow(this, '账户', 36507)">重试</button></div></td>
                           <td>随机</td>
                           <td>2026-10-29 12:31:42</td>
                           <td><span style="color: var(--color-error); font-weight: 600;">失效</span></td>
@@ -5220,7 +5180,7 @@
                             <span class="link" title="查看更多抖音号">+2</span>
                           </td>
                           <td><span class="link">3</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text">成功: 1</span><span class="stat-fail-text">失充: 2</span></div></div></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('账户', 36503)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('账户', 36503)">重试</button></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow(this, '账户', 36503)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow(this, '账户', 36503)">重试</button></div></td>
                           <td>随机</td>
                           <td>2026-10-29 12:01:38</td>
                           <td><span style="color: var(--color-error); font-weight: 600;">失效</span></td>
@@ -5246,7 +5206,7 @@
                             <div style="font-size: 12px; color: var(--color-text-tertiary);">ID: 80941169477</div>
                           </td>
                           <td><span class="link">4</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text">成功: 0</span><span class="stat-fail-text">失充: 4</span></div></div></td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('账户', 36502)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('账户', 36502)">重试</button></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow(this, '账户', 36502)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow(this, '账户', 36502)">重试</button></div></td>
                           <td>随机</td>
                           <td>2026-10-29 11:57:35</td>
                           <td><span style="color: var(--color-error); font-weight: 600;">失效</span></td>
@@ -5385,8 +5345,8 @@
                           <th>投放短剧</th>
                           <th>抖音号信息</th>
                           <th>素材量</th>
-                          <th>起量任务</th>
                           <th>项目提交状态</th>
+                          <th>起量任务</th>
                           <th>操作</th>
                           <th>投放变现模式</th>
                           <th>全域ROI系数</th>
@@ -5422,17 +5382,19 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功2</span> <span class="stat-fail-text">失败3</span></div></div>
                           </td>
-                          <td><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1102', 0)">成功5</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102', 0)">失败1</span></div></div></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
                           </td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('项目', 6251)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('项目', 6251)">重试</button></div></td>
+                          <td><span class="link rs-raise-total" onclick="openRsRaiseDetail('1102', 0)">6</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1102', 0)">成功5</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102', 0)">失败1</span><span class="rs-raise-retry" data-raise-task="1102" data-raise-proj="0" onclick="rsRetryRaiseOnlyBtn(this)">重试</span></div></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow(this, '项目', 6251)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow(this, '项目', 6251)">重试</button></div></td>
                           <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
                           <td>1</td>
                           <td>300</td>
                           <td>随机</td>
-                       <tr>
+                          <td>2026-10-29 11:57:35</td>
+                        </tr>
+                        <tr>
                           <td>6250</td>
                           <td>
                             <span class="link">乐量#393007#A-278_假少爷倒塌了，全家跪地爆娘#20261029</span>
@@ -5458,17 +5420,19 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功2</span> <span class="stat-fail-text">失败3</span></div></div>
                           </td>
-                          <td><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1101', 0)">成功3</span></div></div></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
                           </td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('项目', 6250)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('项目', 6250)">重试</button></div></td>
+                          <td><span class="link rs-raise-total" onclick="openRsRaiseDetail('1101', 0)">3</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1101', 0)">成功3</span><span class="stat-zero-text">失败0</span></div></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow(this, '项目', 6250)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow(this, '项目', 6250)">重试</button></div></td>
                           <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
                           <td>1</td>
                           <td>300</td>
                           <td>随机</td>
-                      <tr>
+                          <td>2026-10-29 11:57:35</td>
+                        </tr>
+                        <tr>
                           <td>6249</td>
                           <td>
                             <span class="link">乐量#393007#A-278_假少爷倒塌了，全家跪地爆娘#20261029</span>
@@ -5494,17 +5458,19 @@
                             <div>实际提交 <span class="link">--</span></div>
                             <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功1</span> <span class="stat-fail-text">失败6</span></div></div>
                           </td>
-                          <td><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1102', 0)">成功5</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102', 0)">失败1</span></div></div></td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
                           </td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('项目', 6249)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('项目', 6249)">重试</button></div></td>
+                          <td><span class="link rs-raise-total" onclick="openRsRaiseDetail('1102', 0)">6</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1102', 0)">成功5</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102', 0)">失败1</span><span class="rs-raise-retry" data-raise-task="1102" data-raise-proj="0" onclick="rsRetryRaiseOnlyBtn(this)">重试</span></div></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow(this, '项目', 6249)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow(this, '项目', 6249)">重试</button></div></td>
                           <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
                           <td>1</td>
                           <td>300</td>
                           <td>随机</td>
-                       <tr>
+                          <td>2026-10-29 11:57:35</td>
+                        </tr>
+                        <tr>
                           <td>6248</td>
                           <td>
                             <span class="link">乐量#393007#A-278_假少爷倒塌了，全家跪地爆娘#20261029</span>
@@ -5528,19 +5494,15 @@
                           </td>
                           <td>
                             <div>实际提交 <span class="link">--</span></div>
-                            <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功0</span> <span class="stat-fail-text">失败0</span></div></div>
+                            <div class="stat-stack"><div class="stat-row"><span style="color: var(--color-info);">待上传0</span> <span class="stat-success-text">成功0</span> <span class="stat-zero-text">失败0</span></div></div>
                           </td>
                           <td>
                             <div style="color: var(--color-error); font-size: 12px;">⊗ 账户:ut18584228594...</div>
                             <div style="color: var(--color-error); font-size: 12px;">失效</div>
                           </td>
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow('项目', 6248)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow('项目', 6248)">重试</button></div></td>
+                          <td><span class="rs-raise-status off">未开启</span></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="roi3RefreshRow(this, '项目', 6248)">刷新</button> <button class="row-action-btn" onclick="roi3RetryRow(this, '项目', 6248)">重试</button></div></td>
                           <td>混合投放<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
-                          <td>1</td>
-                          <td>300</td>
-                          <td>随机</td>
-                          <td>2026-10-29 11:57:35</td>
-                        </tr>x; color: var(--color-text-tertiary);">(IAP+IAA)</span></td>
                           <td>1</td>
                           <td>300</td>
                           <td>随机</td>
@@ -5950,10 +5912,10 @@
                           <td><div class="rmu-cell-main">紫鸾#59142#A-438_再…</div><div class="rmu-cell-sub">ID: 7707189550808514611</div></td>
                           <td><div class="rmu-cell-main">SNK-漫剧-IAA-番茄-…</div><div class="rmu-cell-sub">ID: 1870961603248266</div></td>
                           <td><div class="rmu-cell-main">再婚女王[番茄]</div><div class="rmu-cell-sub">ID: 59142</div></td>
-                          <td><div class="rmu-mat-num">实际提交 1</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功1</span><span class="c-red">失败0</span></div></td><td><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1102')">成功2</span> <span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败1</span></td>
+                          <td><div class="rmu-mat-num">实际提交 1</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功1</span><span class="c-red">失败0</span></div></td><td><span class="link rs-raise-total" onclick="openRsRaiseDetail('1102')">3</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1102')">成功2</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败1</span><span class="rs-raise-retry" data-raise-task="1102" data-raise-proj="" onclick="rsRetryRaiseOnlyBtn(this)">重试</span></div></div></td>
                           <td><span class="rmu-dot-ok" title="成功">✓</span></td>
                           
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(4085)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(4085)">重试</button></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(this, 4085)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(this, 4085)">重试</button></div></td>
                           <td>2026-11-12 16:14:08</td><td>2026-11-12 16:13:01</td>
                         </tr>
                         <tr>
@@ -5962,10 +5924,10 @@
                           <td><div class="rmu-cell-main">紫鸾#59650#A-438_再…</div><div class="rmu-cell-sub">ID: 7707189057801551926</div></td>
                           <td><div class="rmu-cell-main">SNK-漫剧-IAA-番茄-…</div><div class="rmu-cell-sub">ID: 1870961603248266</div></td>
                           <td><div class="rmu-cell-main">再婚女王[端原生]</div><div class="rmu-cell-sub">ID: 59650</div></td>
-                          <td><div class="rmu-mat-num">实际提交 1</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功1</span><span class="c-red">失败0</span></div></td><td><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1101')">成功3</span></td>
+                          <td><div class="rmu-mat-num">实际提交 1</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功1</span><span class="c-red">失败0</span></div></td><td><span class="link rs-raise-total" onclick="openRsRaiseDetail('1101')">3</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1101')">成功3</span><span class="stat-zero-text">失败0</span></div></div></td>
                           <td><span class="rmu-dot-ok" title="成功">✓</span></td>
                           
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(4085)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(4085)">重试</button></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(this, 4085)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(this, 4085)">重试</button></div></td>
                           <td>2026-11-12 16:14:07</td><td>2026-11-12 16:13:01</td>
                         </tr>
                         <tr>
@@ -5977,7 +5939,7 @@
                           <td><div class="rmu-mat-num">实际提交 13</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功13</span><span class="c-red">失败2</span></div></td><td><span class="rs-raise-status off">未起量</span></td>
                           <td><span class="rmu-dot-ok" title="成功">✓</span></td>
                           
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(4013)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(4013)">重试</button></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(this, 4013)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(this, 4013)">重试</button></div></td>
                           <td>2026-11-11 15:33:49</td><td>2026-11-11 15:32:01</td>
                         </tr>
                         <tr>
@@ -5986,10 +5948,10 @@
                           <td><div class="rmu-cell-main">乐霄#183186#A-269_…</div><div class="rmu-cell-sub">ID: 7701922709122695222</div></td>
                           <td><div class="rmu-cell-main">snk-端漫剧-IAA-番茄-…</div><div class="rmu-cell-sub">ID: 1863064438448137</div></td>
                           <td><div class="rmu-cell-main">假少爷别装了，全家…</div><div class="rmu-cell-sub">ID: 393007</div></td>
-                          <td><div class="rmu-mat-num">实际提交 --</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功0</span><span class="c-red">失败0</span></div></td><td><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1102')">成功2</span> <span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败1</span></td>
+                          <td><div class="rmu-mat-num">实际提交 --</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功0</span><span class="c-red">失败0</span></div></td><td><span class="link rs-raise-total" onclick="openRsRaiseDetail('1102')">3</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1102')">成功2</span><span class="stat-fail-text fail-clickable" onclick="openRsRaiseDetail('1102')">失败1</span><span class="rs-raise-retry" data-raise-task="1102" data-raise-proj="" onclick="rsRetryRaiseOnlyBtn(this)">重试</span></div></div></td>
                           <td><span class="rmu-dot-warn" title="待更新">!</span></td>
                           
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(4006)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(4006)">重试</button></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(this, 4006)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(this, 4006)">重试</button></div></td>
                           <td>2026-10-29 12:15:26</td><td>2026-10-29 12:14:25</td>
                         </tr>
                         <tr>
@@ -6001,7 +5963,7 @@
                           <td><div class="rmu-mat-num">实际提交 --</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功0</span><span class="c-red">失败0</span></div></td><td><span class="rs-raise-status off">未起量</span></td>
                           <td><span class="rmu-dot-warn" title="待更新">!</span></td>
                           
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(4005)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(4005)">重试</button></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(this, 4005)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(this, 4005)">重试</button></div></td>
                           <td>2026-10-29 11:30:00</td><td>2026-10-29 11:27:20</td>
                         </tr>
                         <tr>
@@ -6010,10 +5972,10 @@
                           <td><div class="rmu-cell-main">乐霄#93199#A-256_帝…</div><div class="rmu-cell-sub">ID: 770082180255360171</div></td>
                           <td><div class="rmu-cell-main">SNK-独家-IAA-番茄-…</div><div class="rmu-cell-sub">ID: 1872828670349316</div></td>
                           <td><div class="rmu-cell-main">帝族没落，但我能回…</div><div class="rmu-cell-sub">ID: 93199</div></td>
-                          <td><div class="rmu-mat-num">实际提交 --</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功0</span><span class="c-red">失败0</span></div></td><td><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1101')">成功3</span></td>
+                          <td><div class="rmu-mat-num">实际提交 --</div><div class="rmu-mat-stats"><span class="c-blue">待上传0</span><span class="c-green">成功0</span><span class="c-red">失败0</span></div></td><td><span class="link rs-raise-total" onclick="openRsRaiseDetail('1101')">3</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail('1101')">成功3</span><span class="stat-zero-text">失败0</span></div></div></td>
                           <td><span class="rmu-dot-warn" title="待更新">!</span></td>
                           
-                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(4004)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(4004)">重试</button></div></td>
+                          <td><div class="row-actions"><button class="row-action-btn" onclick="rmuRefreshRow(this, 4004)">刷新</button><button class="row-action-btn" onclick="rmuRetryRow(this, 4004)">重试</button></div></td>
                           <td>2026-10-27 17:20:00</td><td>2026-10-27 17:09:11</td>
                         </tr>
                       </tbody>
@@ -7147,6 +7109,16 @@
                 cursor: pointer;
               }
 
+              /* 起量任务总数：与提交项目数总数一致的蓝色可点击 */
+              .rs-raise-total { color: var(--color-info); cursor: pointer; }
+
+              /* 起量任务：表格内重试报错数据入口 */
+              .rs-raise-retry, .rs-proj-retry { color: var(--color-info); cursor: pointer; margin-left: 2px; }
+              .rs-raise-retry:hover, .rs-proj-retry:hover { text-decoration: underline; }
+
+              /* 起量任务详情弹框内重试按钮 */
+              .rs-rd-retry-btn { margin-top: 6px; }
+
               /* 起量状态 */
               .rs-raise-status {
                 display: inline-block;
@@ -7248,9 +7220,15 @@
                 color: var(--color-text-primary);
               }
 
+              .rs-rd-sec-flex {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              }
+
               .rs-rd-config {
                 display: grid;
-                grid-template-columns: repeat(4, minmax(0, 1fr));
+                grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 10px;
               }
 
@@ -7288,10 +7266,21 @@
                 color: var(--color-error);
               }
 
+              /* 待创建：项目未创建成功、无巨量项目ID，中性灰 */
+              .stat-pending-text { color: var(--color-text-tertiary); }
+
               .rs-rd-fail {
                 margin-top: 4px;
                 font-size: 11px;
               }
+
+              .rs-rd-proj-id { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
+              .rs-rd-matnum { color: var(--color-primary); cursor: pointer; }
+
+              #modal-rs-mat-detail-overlay.modal-overlay { z-index: 1120; }
+              #modal-rs-mat-detail { z-index: 1121; }
+              .rs-mat-detail-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+              .rs-mat-detail-table th, .rs-mat-detail-table td { font-size: 12px; }
 
               /* 素材更新 · 补充素材确认 */
               .rmu-cf-head { font-size: 14px; color: var(--color-text-primary); }
@@ -7301,6 +7290,19 @@
                 font-size: 12px;
                 color: var(--color-text-tertiary);
               }
+
+              .rmu-cf-projbar {
+                display: flex;
+                align-items: center;
+                margin: 6px 0 10px;
+              }
+
+              .rmu-cf-projbar .rmu-cf-sub { margin: 0; }
+
+              /* 起量开关关闭时：项目范围表复选框禁用、置灰，全选/清空不可用 */
+              .rmu-cf-projbar.off .rs-raise-ops,
+              .rmu-cf-projbar.off .rs-raise-n { opacity: 0.45; pointer-events: none; }
+              #rmuCfTable.off input[type="checkbox"] { opacity: 0.45; cursor: not-allowed; }
 
               .rmu-cf-table th,
               .rmu-cf-table td {
@@ -14098,7 +14100,6 @@
           <div class="rs-rd-base">
             <div class="rs-rd-line"><span class="rs-rd-lb">所属任务：</span><span id="rsRdTask"></span></div>
             <div class="rs-rd-line"><span class="rs-rd-lb">投放短剧：</span><span id="rsRdDrama"></span></div>
-            <div class="rs-rd-line"><span class="rs-rd-lb">起量项目：</span><span id="rsRdProjects"></span></div>
           </div>
 
           <div class="rs-rd-sec-t">起量设置</div>
@@ -14106,18 +14107,44 @@
             <div class="rs-rd-cfg"><span class="rs-rd-lb">放量力度</span><b id="rsRdMode"></b></div>
             <div class="rs-rd-cfg"><span class="rs-rd-lb">日预算</span><b id="rsRdBudget"></b></div>
             <div class="rs-rd-cfg"><span class="rs-rd-lb">调控时长</span><b id="rsRdHours"></b></div>
-            <div class="rs-rd-cfg"><span class="rs-rd-lb">预计总花费</span><b id="rsRdCost"></b></div>
           </div>
 
-          <div class="rs-rd-sec-t">起量任务明细（按素材批次）</div>
+          <div class="rs-rd-sec-t rs-rd-sec-flex">
+            <span>起量任务明细</span>
+            <button class="btn btn-outline btn-sm" id="rsRdBatchRetry" onclick="rsRetryRaiseAllInDetail()">批量重试报错</button>
+          </div>
           <table class="data-table rs-rd-table">
-            <thead><tr><th>起量项目</th><th style="width:70px;">批次</th><th style="width:70px;">素材数</th><th>起量素材ID</th><th style="width:150px;">创建结果</th></tr></thead>
+            <thead><tr><th>项目</th><th>起量任务</th><th style="width:70px;">素材数</th><th style="width:150px;">起量任务状态</th></tr></thead>
             <tbody id="rsRdBatchBody"></tbody>
           </table>
         </div>
         <div class="modal-footer">
-          <span class="task-hint">创建结果 = 起量接口调用是否成功，不表示起量执行状态</span>
+          <span class="task-hint">起量任务状态 = 起量接口调用是否成功，不表示起量执行状态</span>
           <button class="btn btn-primary btn-sm" onclick="closeRsRaiseDetail()">知道了</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 起量素材明细 -->
+    <div id="modal-rs-mat-detail-overlay" class="modal-overlay" onclick="closeRsMatDetail()"></div>
+    <div id="modal-rs-mat-detail" class="modal">
+      <div class="modal-card" style="width:600px; max-width:94vw;">
+        <div class="modal-header">
+          <span>起量素材明细</span>
+          <button class="modal-close" onclick="closeRsMatDetail()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="rs-mat-detail-bar">
+            <input type="text" class="form-input" id="rsMatDetailSearch" placeholder="请输入素材名称 / 素材ID" oninput="rsMatDetailFilter()" style="width:260px;" />
+            <span class="task-hint" id="rsMatDetailCount"></span>
+          </div>
+          <table class="data-table rs-mat-detail-table">
+            <thead><tr><th>素材名称</th><th style="width:160px;">素材ID</th></tr></thead>
+            <tbody id="rsMatDetailBody"></tbody>
+          </table>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary btn-sm" onclick="closeRsMatDetail()">知道了</button>
         </div>
       </div>
     </div>
@@ -14174,9 +14201,13 @@
         </div>
         <div class="modal-body" style="max-height: 76vh; overflow-y: auto;">
           <div class="rmu-cf-head">补充素材数量：<b id="rmuCfCount">0</b></div>
-          <div class="rmu-cf-sub">项目范围如下</div>
-          <table class="data-table rmu-cf-table">
-            <thead><tr><th>序列</th><th>项目ID+名称</th><th>短剧名称</th><th>项目状态</th></tr></thead>
+          <div class="rmu-cf-projbar off" id="rmuCfProjbar">
+            <span class="rmu-cf-sub">项目范围如下（开启素材起量后可勾选起量项目）</span>
+            <span class="rs-raise-ops"><a onclick="rmuRaiseProjAll(true)">全选</a><a onclick="rmuRaiseProjAll(false)">清空</a></span>
+            <span class="rs-raise-n" id="rmuRaiseProjN">已选 0 个</span>
+          </div>
+          <table class="data-table rmu-cf-table" id="rmuCfTable">
+            <thead><tr><th style="width:40px;text-align:center;"><input type="checkbox" id="rmuCfAll" checked onchange="rmuRaiseProjAll(this.checked)" /></th><th>序列</th><th>项目ID+名称</th><th>短剧名称</th><th>项目状态</th></tr></thead>
             <tbody id="rmuCfBody"></tbody>
           </table>
 
@@ -14187,13 +14218,6 @@
               <span class="task-hint">开启后，补充素材成功将按以下配置自动创建起量任务</span>
             </div>
             <div id="rmuRaiseBody" style="display: none;">
-              <div class="rs-raise-block" style="margin-top: 10px;">
-                <div class="rs-raise-t"><span class="req">*</span>起量项目
-                  <span class="rs-raise-ops"><a onclick="rmuRaiseProjAll(true)">全选</a><a onclick="rmuRaiseProjAll(false)">清空</a></span>
-                  <span class="rs-raise-n" id="rmuRaiseProjN">已选 0 个</span>
-                </div>
-                <div id="rmuRaiseProjList"></div>
-              </div>
               <div class="rs-raise-block" style="margin-top: 10px;">
                 <div class="rs-raise-t"><span class="req">*</span>起量素材
                   <span class="rs-raise-ops"><a onclick="rmuRaiseMatAll(true)">全选</a><a onclick="rmuRaiseMatAll(false)">清空</a></span>
@@ -14207,7 +14231,7 @@
 
               <div class="rs-raise-params">
                 <div class="rs-raise-prow">
-                  <span class="rs-raise-plabel">起量预算（日预算）：</span>
+                  <span class="rs-raise-plabel"><span class="req">*</span>起量预算（日预算）：</span>
                   <input type="text" class="form-input rs-raise-num" id="rmuRaiseBudget" value="5000" oninput="rmuRaiseCalc()" placeholder="300～999999" />
                   <span class="rs-raise-unit">元/日</span>
                   <span class="rs-raise-quick">
@@ -14220,7 +14244,7 @@
                 <div class="rs-raise-calc" id="rmuRaiseCost"></div>
 
                 <div class="rs-raise-prow">
-                  <span class="rs-raise-plabel">放量探索：</span>
+                  <span class="rs-raise-plabel"><span class="req">*</span>放量探索：</span>
                   <div class="rs-raise-modes">
                     <div class="rs-mode-card on" data-v="mild" onclick="rmuRaiseModePick(this)">
                       <div class="rs-mode-t">温和版 <span class="rs-mode-tag">OFF</span><i class="rs-mode-dot"></i></div>
@@ -14234,17 +14258,19 @@
                 </div>
 
                 <div class="rs-raise-prow">
-                  <span class="rs-raise-plabel">调控时长：</span>
-                  <input type="text" class="form-input rs-raise-num" id="rmuRaiseHours" value="3" oninput="rmuRaiseCalc()" onblur="rmuRaiseClampHours()" placeholder="3～168 整数小时" />
+                  <span class="rs-raise-plabel"><span class="req">*</span>调控时长：</span>
+                  <input type="text" class="form-input rs-raise-num" id="rmuRaiseHours" value="3" oninput="rmuRaiseCalc()" onblur="rmuRaiseClampHours()" placeholder="0.5～24 小时（温和版）" />
                   <span class="rs-raise-unit">小时</span>
-                  <span class="rs-raise-quick">
-                    <button type="button" data-v="3" class="on" onclick="rmuRaiseQuickHours(this)">3</button>
-                    <button type="button" data-v="6" onclick="rmuRaiseQuickHours(this)">6</button>
-                    <button type="button" data-v="12" onclick="rmuRaiseQuickHours(this)">12</button>
-                    <button type="button" data-v="24" onclick="rmuRaiseQuickHours(this)">24</button>
+                  <span class="rs-raise-quick" id="rmuRaiseHoursQuick">
+                    <button type="button" data-v="0.5" onclick="rmuRaiseQuickHours(this)">0.5</button>
+                    <button type="button" data-v="1" onclick="rmuRaiseQuickHours(this)">1</button>
+                    <button type="button" data-v="2" onclick="rmuRaiseQuickHours(this)">2</button>
+                    <button type="button" data-v="4" onclick="rmuRaiseQuickHours(this)">4</button>
+                    <button type="button" data-v="8" onclick="rmuRaiseQuickHours(this)">8</button>
+                    <button type="button" data-v="24" class="on" onclick="rmuRaiseQuickHours(this)">24</button>
                   </span>
                 </div>
-                <input type="range" class="rs-raise-range" id="rmuRaiseHoursRange" min="3" max="168" step="1" value="3" oninput="rmuRaiseRangeHours(this.value)" />
+                <input type="range" class="rs-raise-range" id="rmuRaiseHoursRange" min="0.5" max="24" step="0.5" value="3" oninput="rmuRaiseRangeHours(this.value)" />
               </div>
             </div>
           </div>
@@ -14657,7 +14683,7 @@
                   </div>
                   <div class="rs-raise-params">
                     <div class="rs-raise-prow">
-                      <span class="rs-raise-plabel">起量预算（日预算）：</span>
+                      <span class="rs-raise-plabel"><span class="req">*</span>起量预算（日预算）：</span>
                       <input type="text" class="form-input rs-raise-num" id="rsRaiseBudget" value="5000" oninput="rsRaiseCalc()" placeholder="300～999999" />
                       <span class="rs-raise-unit">元/日</span>
                       <span class="rs-raise-quick">
@@ -14670,7 +14696,7 @@
                     <div class="rs-raise-calc" id="rsRaiseCost"></div>
 
                     <div class="rs-raise-prow">
-                      <span class="rs-raise-plabel">放量探索：</span>
+                      <span class="rs-raise-plabel"><span class="req">*</span>放量探索：</span>
                       <div class="rs-raise-modes">
                         <div class="rs-mode-card on" data-v="mild" onclick="rsRaiseModePick(this)">
                           <div class="rs-mode-t">温和版 <span class="rs-mode-tag">OFF</span><i class="rs-mode-dot"></i></div>
@@ -14684,17 +14710,19 @@
                     </div>
 
                     <div class="rs-raise-prow">
-                      <span class="rs-raise-plabel">调控时长：</span>
-                      <input type="text" class="form-input rs-raise-num" id="rsRaiseHours" value="3" oninput="rsRaiseCalc()" onblur="rsRaiseClampHours()" placeholder="3～168 整数小时" />
+                      <span class="rs-raise-plabel"><span class="req">*</span>调控时长：</span>
+                      <input type="text" class="form-input rs-raise-num" id="rsRaiseHours" value="3" oninput="rsRaiseCalc()" onblur="rsRaiseClampHours()" placeholder="0.5～24 小时（温和版）" />
                       <span class="rs-raise-unit">小时</span>
-                      <span class="rs-raise-quick">
-                        <button type="button" data-v="3" class="on" onclick="rsRaiseQuickHours(this)">3</button>
-                        <button type="button" data-v="6" onclick="rsRaiseQuickHours(this)">6</button>
-                        <button type="button" data-v="12" onclick="rsRaiseQuickHours(this)">12</button>
-                        <button type="button" data-v="24" onclick="rsRaiseQuickHours(this)">24</button>
+                      <span class="rs-raise-quick" id="rsRaiseHoursQuick">
+                        <button type="button" data-v="0.5" onclick="rsRaiseQuickHours(this)">0.5</button>
+                        <button type="button" data-v="1" onclick="rsRaiseQuickHours(this)">1</button>
+                        <button type="button" data-v="2" onclick="rsRaiseQuickHours(this)">2</button>
+                        <button type="button" data-v="4" onclick="rsRaiseQuickHours(this)">4</button>
+                        <button type="button" data-v="8" onclick="rsRaiseQuickHours(this)">8</button>
+                        <button type="button" data-v="24" class="on" onclick="rsRaiseQuickHours(this)">24</button>
                       </span>
                     </div>
-                    <input type="range" class="rs-raise-range" id="rsRaiseHoursRange" min="3" max="168" step="1" value="3" oninput="rsRaiseRangeHours(this.value)" />
+                    <input type="range" class="rs-raise-range" id="rsRaiseHoursRange" min="0.5" max="24" step="0.5" value="3" oninput="rsRaiseRangeHours(this.value)" />
                   </div>
                 </div>
               </div>
@@ -15401,12 +15429,14 @@
         showAiToast('已对选中的 ' + n + ' 条执行记录发起重试');
       }
 
-      function roi3RefreshRow(kind, id) {
-        showAiToast('已刷新「' + kind + '」执行记录 ' + id + ' 的最新状态');
+      function roi3RefreshRow(el, kind, id) {
+        rsRetryTaskBoth(el ? el.closest('tr') : null);
+        showAiToast('已刷新「' + kind + '」执行记录 ' + id + ' 并依次重试项目与起量任务');
       }
 
-      function roi3RetryRow(kind, id) {
-        showAiToast('已对「' + kind + '」执行记录 ' + id + ' 发起重试');
+      function roi3RetryRow(el, kind, id) {
+        rsRetryTaskBoth(el ? el.closest('tr') : null);
+        showAiToast('已对「' + kind + '」执行记录 ' + id + ' 依次重试项目与起量任务');
       }
 
       /* ---- 新建任务弹框 ---- */
@@ -15933,17 +15963,97 @@
         rsUpdateTaskSel();
       }
 
-      function rsBatchRetryTasks() {
+      /* 重试「提交项目失败」：失败转成功并清零，返回条数 */
+      function rsRetryProjPart(tr) {
+        var n = 0;
+        if (!tr) return 0;
+        tr.querySelectorAll('.stat-fail-text').forEach(function (el) {
+          var oc = el.getAttribute('onclick') || '';
+          if (oc.indexOf('FailDetail') === -1 || oc.indexOf('openRsRaiseDetail') !== -1) return;
+          var f = parseInt(el.textContent.replace(/[^0-9]/g, ''), 10) || 0;
+          if (f <= 0) return;
+          var td = el.closest('td');
+          var succ = td ? td.querySelector('.stat-success-text') : null;
+          var sv = parseInt(succ ? succ.textContent.replace(/[^0-9]/g, '') : '0', 10) || 0;
+          if (succ) succ.textContent = '成功' + (sv + f);
+          el.textContent = '失败0';
+          el.classList.remove('stat-fail-text', 'fail-clickable');
+          el.classList.add('stat-zero-text');
+          el.removeAttribute('onclick');
+          var pb = td ? td.querySelector('.rs-proj-retry') : null;
+          if (pb) pb.style.display = 'none';
+          n += f;
+        });
+        return n;
+      }
+
+      /* 重试「起量任务失败」：走真正起量重试逻辑（成功数/总数/详情弹框同步），返回条数 */
+      function rsRetryRaisePart(tr) {
+        if (!tr) return 0;
+        var raiseBtn = tr.querySelector('.rs-raise-retry');
+        if (!raiseBtn || raiseBtn.style.display === 'none') return 0;
+        var rtd = raiseBtn.closest('td');
+        var rfail = rtd ? rtd.querySelector('.stat-fail-text') : null;
+        var rf = parseInt(rfail ? rfail.textContent.replace(/[^0-9]/g, '') : '0', 10) || 0;
+        if (rf <= 0) return 0;
+        var tid = raiseBtn.getAttribute('data-raise-task');
+        return rsRetryRaiseTask(raiseBtn, tid, true) || rf;
+      }
+
+      /* 依次重试项目 + 起量（项目重试成功后自动提交起量任务） */
+      function rsRetryTaskBoth(tr) {
+        if (!tr) return { proj: 0, raise: 0 };
+        return { proj: rsRetryProjPart(tr), raise: rsRetryRaisePart(tr) };
+      }
+
+      /* 起量任务列「单独重试」：仅重试起量，项目保持不变 */
+      function rsRetryRaiseOnlyBtn(el) {
+        var n = rsRetryRaisePart(el ? el.closest('tr') : null);
+        if (!n) { showAiToast('当前无可重试的起量任务'); return; }
+        showAiToast('已重试 ' + n + ' 条起量任务（项目保持不变）');
+      }
+
+      /* 提交项目数「重试」：重试项目失败，成功后自动提交起量任务 */
+      function rsRetryProjAutoRaiseBtn(el) {
+        var tr = el ? el.closest('tr') : null;
+        var p = rsRetryProjPart(tr);
+        if (!p) { showAiToast('当前无可重试的失败项目'); return; }
+        var r = rsRetryRaisePart(tr);
+        showAiToast('已重试 ' + p + ' 个失败项目' + (r ? '，并自动提交 ' + r + ' 条起量任务' : '，已自动提交起量任务'));
+      }
+
+      /* 半自动操作列 刷新/重试 -> 依次重试项目 + 起量 */
+      function rsSemiRetryRow(el) {
+        var r = rsRetryTaskBoth(el ? el.closest('tr') : null);
+        if (!r.proj && !r.raise) { showAiToast('当前无待重试的项目或起量任务'); return; }
+        var parts = [];
+        if (r.proj) parts.push(r.proj + ' 个失败项目');
+        if (r.raise) parts.push(r.raise + ' 条起量任务');
+        showAiToast('已依次重试' + parts.join('、'));
+      }
+      function rsSemiRefreshRow(el) { rsSemiRetryRow(el); }
+
+      /* 顶部批量重试：显式区分两类 */
+      function rsBatchRetryTasks(kind) {
         var rows = rsSelectedTaskRows();
         if (!rows.length) { showAiToast('请先勾选任务'); return; }
+        var projN = 0, raiseN = 0;
         rows.forEach(function (tr) {
-          tr.querySelectorAll('.stat-fail-text').forEach(function (el) {
-            el.textContent = '失败0';
-            el.classList.remove('fail-clickable');
-            el.removeAttribute('onclick');
-          });
+          if (kind === 'proj') {
+            var p = rsRetryProjPart(tr);
+            if (p > 0) { projN += p; raiseN += rsRetryRaisePart(tr); }
+          } else if (kind === 'raise') {
+            raiseN += rsRetryRaisePart(tr);
+          }
         });
-        showAiToast('已重试 ' + rows.length + ' 个任务，失败项目重新进入提交');
+        if (!projN && !raiseN) {
+          showAiToast(kind === 'proj' ? '所选任务没有可重试的失败项目' : '所选任务没有可重试的起量任务');
+          return;
+        }
+        var parts = [];
+        if (projN) parts.push(projN + ' 个失败项目');
+        if (raiseN) parts.push(raiseN + ' 条起量任务');
+        showAiToast('已重试' + parts.join('、') + (kind === 'proj' && projN ? '（项目成功后已自动提交起量）' : ''));
       }
 
       function rsAskBatchDeleteTasks() {
@@ -17497,11 +17607,12 @@
           '<td><span class="link" onclick="drillRoi3SemiTaskToAccount(\'' + taskId + '\')">' + info.accCount + '</span></td>' +
           '<td><span class="rs-dy-count" data-tip="' + dyTip + '" onmouseenter="showRsDyCountTip(this)" onmouseleave="hideRsDyCountTip()">' + info.dyCount + '</span></td>' +
           '<td><span class="link" onclick="drillRoi3SemiTaskToProject(\'' + taskId + '\')">' + info.projCount + '</span>' +
-          '<div class="stat-stack"><div class="stat-row"><span class="stat-success-text">成功' + info.projCount + '</span><span class="stat-fail-text">失败0</span></div></div></td>' +
+          '<div class="stat-stack"><div class="stat-row"><span class="stat-success-text">成功' + info.projCount + '</span><span class="stat-zero-text">失败0</span></div></div></td>' +
           '<td>' + info.matCount + '</td>' +
           '<td>' + (info.raiseOn
-            ? '<div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail(\'' + taskId + '\')">成功' + info.raiseCount + '</span></div></div>'
+            ? '<span class="link rs-raise-total" onclick="openRsRaiseDetail(\'' + taskId + '\')">' + info.raiseCount + '</span><div class="stat-stack"><div class="stat-row"><span class="stat-success-text link-success" onclick="openRsRaiseDetail(\'' + taskId + '\')">成功' + info.raiseCount + '</span><span class="stat-zero-text">失败0</span></div></div>'
             : '<span class="rs-raise-status off">未开启</span>') + '</td>' +
+          '<td><div class="row-actions"><button class="row-action-btn" onclick="rsSemiRefreshRow(this)">刷新</button><button class="row-action-btn" onclick="rsSemiRetryRow(this)">重试</button></div></td>' +
           '<td>' + modeText + '<br /><span style="font-size: 12px; color: var(--color-text-tertiary);">' + modeSub + '</span></td>' +
           '<td>' + info.roi + '</td>' +
           '<td>' + info.budget + '</td>' +
@@ -17541,11 +17652,20 @@
         if (!(accCount > 0)) accCount = 1;
         var matCount = tds[7] ? (parseInt(tds[7].textContent, 10) || 0) : 0;
         var modeText = tds[8] ? tds[8].textContent : '';
-        var roi = tds[9] ? tds[9].textContent.trim() : '';
-        var budget = tds[10] ? tds[10].textContent.trim() : '';
+        var roi = tds[10] ? tds[10].textContent.trim() : '';
+        var budget = tds[11] ? tds[11].textContent.trim() : '';
+        /* 起量配置详情：开启状态从列表行读取，参数用内置演示数据模拟接口返回 */
+        var raiseOn = !!tr.querySelector('.rs-raise-total');
+        var raiseDemo = {
+          '1102': { mode: 'explore', budget: '20000', hours: '72' },
+          '1101': { mode: 'mild', budget: '5000', hours: '1' },
+          '1100': { mode: 'mild', budget: '5000', hours: '3' }
+        };
+        var rd = raiseDemo[taskId] || { mode: 'mild', budget: '5000', hours: '3' };
+        var raise = { on: raiseOn, mode: rd.mode, budget: rd.budget, hours: rd.hours };
         return { taskId: taskId, dramaName: dramaName, dramaId: dramaId, dyIds: dyIds,
                  accCount: accCount, roi: roi, budget: budget, matCount: matCount,
-                 revMode: /用户付费/.test(modeText) ? 'iap' : 'mix' };
+                 revMode: /用户付费/.test(modeText) ? 'iap' : 'mix', raise: raise };
       }
 
       /* 回显任务详情：短剧 / 抖音号 / 账户与分配 / 投放配置，与调接口查询详情等价 */
@@ -17586,6 +17706,27 @@
         rsRenderAll();
         renderRsDyList();
         updateRsMatModeHint();
+        /* 起量配置回显：随任务详情一并回填（开启态 + 力度/预算/时长 + 抖音号/素材全选） */
+        if (d.raise && d.raise.on) {
+          rsRaiseOn = true;
+          var raiseSw = document.getElementById('rsRaiseSwitch');
+          if (raiseSw) raiseSw.classList.add('on');
+          var raiseBody = document.getElementById('rsRaiseBody');
+          if (raiseBody) raiseBody.style.display = '';
+          document.querySelectorAll('#rsRaiseBody .rs-mode-card').forEach(function (c) {
+            c.classList.toggle('on', c.getAttribute('data-v') === d.raise.mode);
+          });
+          rsHoursApplyMode('rs', d.raise.mode);
+          var raiseBud = document.getElementById('rsRaiseBudget');
+          if (raiseBud) raiseBud.value = d.raise.budget;
+          var raiseHrs = document.getElementById('rsRaiseHours');
+          if (raiseHrs) raiseHrs.value = d.raise.hours;
+          var raiseRg = document.getElementById('rsRaiseHoursRange');
+          if (raiseRg) raiseRg.value = d.raise.hours;
+          rsRaiseDyOff = {};
+          rsRaiseMatOff = {};
+          rsRaiseSync();
+        }
       }
 
       /* ===== 素材起量：任务内配置，投放成功后自动拉起 ===== */
@@ -17670,6 +17811,40 @@
       }
 
       /* 起量参数：快捷金额 / 快捷时长 / 滑杆 / 力度卡片 */
+      /* ===== 调控时长口径：随放量力度联动 =====
+         温和版（mild）= 旧口径 0.5～24、步长 0.5；放量版（explore）= 新版 3～168 整数 */
+      var RS_HOURS_CFG = {
+        mild:    { min: 0.5, max: 24,  step: 0.5, quick: [0.5, 1, 2, 4, 8, 24],     tip: '0.5～24 小时（可填 0.5）' },
+        explore: { min: 3,   max: 168, step: 1,   quick: [3, 6, 12, 24, 72, 168], tip: '3～168 整数小时' }
+      };
+      function rsHoursCfg(mode) { return RS_HOURS_CFG[mode] || RS_HOURS_CFG.mild; }
+
+      /* 模式切换/弹框打开时：重建快捷项、更新滑杆范围与 placeholder，并把当前值收敛到新口径 */
+      function rsHoursApplyMode(scope, mode) {
+        var cfg = rsHoursCfg(mode);
+        var isRmu = scope === 'rmu';
+        var prefix = isRmu ? 'rmuRaise' : 'rsRaise';
+        var quickFn = isRmu ? 'rmuRaiseQuickHours' : 'rsRaiseQuickHours';
+        var quickBox = document.getElementById(prefix + 'HoursQuick');
+        if (quickBox) {
+          quickBox.innerHTML = cfg.quick.map(function (v) {
+            return '<button type="button" data-v="' + v + '" onclick="' + quickFn + '(this)">' + v + '</button>';
+          }).join('');
+        }
+        var range = document.getElementById(prefix + 'HoursRange');
+        if (range) { range.min = cfg.min; range.max = cfg.max; range.step = cfg.step; }
+        var inp = document.getElementById(prefix + 'Hours');
+        if (inp) {
+          inp.placeholder = cfg.tip;
+          var h = parseFloat(inp.value);
+          if (isNaN(h)) h = cfg.min;
+          var clamped = Math.min(cfg.max, Math.max(cfg.min, h));
+          clamped = cfg.step === 1 ? Math.round(clamped) : Math.round(clamped * 2) / 2;
+          inp.value = String(clamped);
+          if (range) range.value = String(clamped);
+        }
+      }
+
       function rsRaiseQuickBudget(btn) {
         document.getElementById('rsRaiseBudget').value = btn.getAttribute('data-v');
         rsRaiseCalc();
@@ -17689,6 +17864,8 @@
         document.querySelectorAll('#rsRaiseBody .rs-mode-card').forEach(function (c) {
           c.classList.toggle('on', c === card);
         });
+        rsHoursApplyMode('rs', rsRaiseModeValue());
+        rsRaiseCalc();
       }
 
       function rsRaiseModeValue() {
@@ -17756,15 +17933,15 @@
         var el = document.getElementById('rsRaiseCost');
         if (!el) return;
         var b = parseInt(document.getElementById('rsRaiseBudget').value, 10) || 0;
-        var h = parseInt(document.getElementById('rsRaiseHours').value, 10) || 0;
+        var h = parseFloat(document.getElementById('rsRaiseHours').value) || 0;
         var days = Math.max(1, Math.ceil(h / 24));
         var total = b * days;
         el.textContent = '调控 ' + h + ' 小时 · 按 ' + days + ' 天计 · 日预算 ¥'
           + b.toLocaleString('en-US') + ' × ' + days + ' 天 ≈ 预计总花费 ¥' + total.toLocaleString('en-US');
-        /* 快捷按钮与滑杆联动 */
+        /* 快捷按钮与滑杆联动：时长按钮按当前模式口径判断，预算按钮按预算值判断 */
         document.querySelectorAll('#rsRaiseBody .rs-raise-quick button').forEach(function (btn) {
-          var isHours = /^(3|6|12|24)$/.test(btn.getAttribute('data-v')) && btn.getAttribute('data-v').length < 3;
-          var v = parseInt(btn.getAttribute('data-v'), 10);
+          var isHours = btn.parentElement && btn.parentElement.id === 'rsRaiseHoursQuick';
+          var v = parseFloat(btn.getAttribute('data-v'));
           var hit = isHours ? (v === h) : (v === b);
           btn.classList.toggle('on', hit);
         });
@@ -17779,16 +17956,18 @@
         }
       }
 
-      /* 调控时长：只接受整数小时，失焦收敛到 3～168 并提示 */
+      /* 调控时长：失焦按当前模式口径收敛（温和 0.5～24/0.5；放量 3～168/整数） */
       function rsRaiseClampHours() {
         var el = document.getElementById('rsRaiseHours');
         if (!el) return;
-        var h = parseInt(el.value, 10);
-        if (isNaN(h)) h = 3;
-        var clamped = Math.min(168, Math.max(3, Math.round(h)));
+        var cfg = rsHoursCfg(rsRaiseModeValue());
+        var h = parseFloat(el.value);
+        if (isNaN(h)) h = cfg.min;
+        var clamped = Math.min(cfg.max, Math.max(cfg.min, h));
+        clamped = cfg.step === 1 ? Math.round(clamped) : Math.round(clamped * 2) / 2;
         if (clamped !== h) {
           el.value = clamped;
-          showAiToast('调控时长需为 3～168 整数小时，已调整为 ' + clamped + ' 小时');
+          showAiToast('调控时长需为 ' + cfg.tip + '，已调整为 ' + clamped + ' 小时');
         } else {
           el.value = clamped;
         }
@@ -17803,8 +17982,9 @@
         if (!rsRaiseMatSel.length) { bad = true; miss.push('起量素材至少选择 1 个'); }
         var b = parseInt(document.getElementById('rsRaiseBudget').value, 10);
         if (!(b >= 300 && b <= 999999)) { bad = true; miss.push('起量日预算需为 300～999999 元'); }
-        var h = parseInt(document.getElementById('rsRaiseHours').value, 10);
-        if (!(h >= 3 && h <= 168)) { bad = true; miss.push('起量调控时长需为 3～168 小时'); }
+        var hc = rsHoursCfg(rsRaiseModeValue());
+        var h = parseFloat(document.getElementById('rsRaiseHours').value);
+        if (!(h >= hc.min && h <= hc.max)) { bad = true; miss.push('起量调控时长需为 ' + hc.tip); }
         if (bad && row) row.classList.add('is-error');
       }
 
@@ -17827,6 +18007,7 @@
         document.querySelectorAll('#rsRaiseBody .rs-mode-card').forEach(function (c) {
           c.classList.toggle('on', c.getAttribute('data-v') === 'mild');
         });
+        rsHoursApplyMode('rs', 'mild');
         rsRaiseCalc();
         var row = document.getElementById('rsRowRaise');
         if (row) row.classList.remove('is-error');
@@ -18077,36 +18258,195 @@
       }
 
       /* ===== 起量任务详情：含起量素材ID 与起量设置 ===== */
+      /* 记录已重试成功的批次：key = taskId|projIdx|项目|批次号 */
+      var rsRaiseRetried = {};
+      function rsRaiseKey(taskId, projIdx, project, no) {
+        var p = (projIdx == null || projIdx === 'null') ? 'all' : projIdx;
+        return taskId + '|' + p + '|' + project + '|' + no;
+      }
+
+      /* 当前弹框上下文，供「批量重试报错」按钮使用 */
+      var rsRaiseDetailCtx = { taskId: null, projIdx: null };
+
       function openRsRaiseDetail(taskId, projIdx) {
         var d = rsRaiseDetailData(taskId, projIdx);
+        rsRaiseDetailCtx.taskId = taskId;
+        rsRaiseDetailCtx.projIdx = projIdx;
         document.getElementById('rsRdTask').textContent = d.taskName + '（ID: ' + d.taskId + '）';
         document.getElementById('rsRdDrama').textContent = d.drama;
-        document.getElementById('rsRdProjects').innerHTML = d.projects.join('<br/>');
         document.getElementById('rsRdMode').textContent = d.mode;
         document.getElementById('rsRdBudget').textContent = '¥' + d.budget.toLocaleString('en-US') + ' / 日';
         document.getElementById('rsRdHours').textContent = d.hours + ' 小时';
-        document.getElementById('rsRdCost').textContent = '调控 ' + d.hours + ' 小时 · 按 ' + d.days
-          + ' 天计 · 日预算 ¥' + d.budget.toLocaleString('en-US') + ' × ' + d.days
-          + ' 天 ≈ ¥' + (d.budget * d.days).toLocaleString('en-US');
+        var failCount = 0;
+        var refN = 0;
+        rsMatDetailStore = {};
         document.getElementById('rsRdBatchBody').innerHTML = d.groups.map(function (g) {
-          var head = '';
-          var rows = g.batches.map(function (b) {
-            return '<tr><td>' + g.project + '</td><td>第 ' + b.no + ' 批</td><td>' + b.matIds.length + '</td>'
-              + '<td><div class="rs-rd-matids">' + b.matIds.join('、') + '</div></td>'
-              + '<td>' + (b.ok
+          return g.batches.map(function (b) {
+            var key = rsRaiseKey(taskId, projIdx, g.project, b.no);
+            var ok = b.ok || !!rsRaiseRetried[key];
+            /* 项目未创建成功：拿不到巨量项目ID，无法创建起量任务，结果为「待创建」 */
+            var pending = !!b.pending;
+            if (!ok && !pending) failCount++;
+            var ref = 'm' + (++refN);
+            rsMatDetailStore[ref] = { items: b.matIds, drama: d.drama };
+            var raiseTaskName = d.taskName + ' · 第' + b.no + '批';
+            var pm = g.project.match(/^(.*)（([^）]+)）$/);
+            var projName = pm ? pm[1] : g.project;
+            var projId = pm ? pm[2] : '';
+            var projCell = pending
+              ? '<div>' + projName + '</div><div class="rs-rd-proj-id">项目未创建</div>'
+              : '<div>' + projName + '</div><div class="rs-rd-proj-id">ID: ' + projId + '</div>';
+            var resultCell = pending
+              ? '<span class="stat-pending-text">待创建</span>'
+              : (ok
                   ? '<span class="stat-success-text">创建成功</span>'
-                  : '<span class="stat-fail-text">创建失败</span><div class="rs-rd-fail">' + b.reason + '</div>')
-              + '</td></tr>';
+                  : '<span class="stat-fail-text">创建失败</span><div class="rs-rd-fail">' + b.reason + '</div>'
+                    + '<button class="row-action-btn rs-rd-retry-btn" onclick="rsRetryRaiseBatch(\'' + taskId + '\',' + (projIdx == null ? 'null' : projIdx) + ',\'' + g.project + '\',' + b.no + ')">重试</button>');
+            return '<tr><td>' + projCell + '</td><td>' + raiseTaskName + '</td>'
+              + '<td><span class="rs-rd-matnum" onclick="openRsMatDetail(\'' + ref + '\')">' + b.matIds.length + '</span></td>'
+              + '<td>' + resultCell + '</td></tr>';
           }).join('');
-          return head + rows;
         }).join('');
+        /* 批量重试按钮：仅当存在失败批次时显示 */
+        var batchRetryBtn = document.getElementById('rsRdBatchRetry');
+        if (batchRetryBtn) batchRetryBtn.style.display = failCount > 0 ? '' : 'none';
         document.getElementById('modal-rs-raise-detail-overlay').classList.add('open');
         document.getElementById('modal-rs-raise-detail').classList.add('open');
+      }
+
+      /* 弹框内：重试单个失败批次 */
+      function rsRetryRaiseBatch(taskId, projIdx, project, no) {
+        rsRaiseRetried[rsRaiseKey(taskId, projIdx, project, no)] = true;
+        rsBumpRaiseCell(taskId, 1);
+        showAiToast('已重新提交该批次报错数据，起量接口调用成功');
+        if (document.getElementById('modal-rs-raise-detail').classList.contains('open')) {
+          openRsRaiseDetail(taskId, projIdx);
+        }
+      }
+
+      /* 弹框内：批量重试当前可见范围的全部失败批次 */
+      function rsRetryRaiseAllInDetail() {
+        var taskId = rsRaiseDetailCtx.taskId;
+        var projIdx = rsRaiseDetailCtx.projIdx;
+        if (taskId == null) return;
+        var d = rsRaiseDetailData(taskId, projIdx);
+        var marked = 0;
+        d.groups.forEach(function (g) {
+          g.batches.forEach(function (b) {
+            var k = rsRaiseKey(taskId, projIdx, g.project, b.no);
+            if (!b.ok && !rsRaiseRetried[k]) { rsRaiseRetried[k] = true; marked++; }
+          });
+        });
+        if (!marked) { showAiToast('当前无可重试的报错数据'); return; }
+        rsBumpRaiseCell(taskId, marked);
+        showAiToast('已批量重新提交 ' + marked + ' 条报错数据，起量接口调用成功');
+        if (document.getElementById('modal-rs-raise-detail').classList.contains('open')) {
+          openRsRaiseDetail(taskId, projIdx);
+        }
+      }
+
+      /* 表格内：重试该任务全部报错数据 */
+      function rsRetryRaiseTask(el, taskId, silent) {
+        var td = el.closest('td');
+        var failEl = td ? td.querySelector('.stat-fail-text') : null;
+        var f = parseInt(failEl ? failEl.textContent.replace(/[^0-9]/g, '') : '0', 10) || 0;
+        if (!f) { if (!silent) showAiToast('当前无可重试的报错数据'); return 0; }
+        var projRaw = el.getAttribute('data-raise-proj');
+        var pIdx = (projRaw === null || projRaw === undefined || projRaw === '' || projRaw === 'null') ? null : parseInt(projRaw, 10);
+        var d = rsRaiseDetailData(taskId, pIdx);
+        var marked = 0;
+        d.groups.forEach(function (g) {
+          g.batches.forEach(function (b) {
+            var k = rsRaiseKey(taskId, pIdx, g.project, b.no);
+            if (!b.ok && !rsRaiseRetried[k]) { rsRaiseRetried[k] = true; marked++; }
+          });
+        });
+        rsBumpRaiseCell(taskId, f, el);
+        if (!silent) showAiToast('已重新提交 ' + (marked || f) + ' 条报错数据，起量接口调用成功');
+        if (document.getElementById('modal-rs-raise-detail').classList.contains('open')) {
+          openRsRaiseDetail(taskId, pIdx);
+        }
+        return marked || f;
+      }
+
+      /* 表格单元格计数：失败转成功（失败- N，成功+ N） */
+      function rsBumpRaiseCell(taskId, times, sourceEl) {
+        var retryEls;
+        if (sourceEl) {
+          var srcTd = sourceEl.closest('td');
+          if (!srcTd) return;
+          retryEls = [srcTd.querySelector('.rs-raise-retry')].filter(Boolean);
+        } else {
+          retryEls = document.querySelectorAll('.rs-raise-retry[data-raise-task="' + taskId + '"]');
+        }
+        retryEls.forEach(function (retryEl) {
+          var td = retryEl.closest('td');
+          if (!td) return;
+          var failEl = td.querySelector('.stat-fail-text');
+          var succEl = td.querySelector('.stat-success-text');
+          if (!failEl) return;
+          var f = parseInt(failEl.textContent.replace(/[^0-9]/g, ''), 10) || 0;
+          var s = parseInt(succEl ? succEl.textContent.replace(/[^0-9]/g, '') : '0', 10) || 0;
+          var dec = Math.min(times, f);
+          if (dec <= 0) return;
+          if (succEl) succEl.textContent = '成功' + (s + dec);
+          var left = f - dec;
+          if (left > 0) {
+            failEl.textContent = '失败' + left;
+          } else {
+            failEl.textContent = '失败0';
+            failEl.classList.remove('fail-clickable');
+            failEl.classList.remove('stat-fail-text');
+            failEl.classList.add('stat-zero-text');
+            failEl.removeAttribute('onclick');
+            retryEl.style.display = 'none';
+          }
+          var totalEl = td.querySelector('.rs-raise-total');
+          if (totalEl) totalEl.textContent = String(s + dec + Math.max(f - dec, 0));
+        });
       }
 
       function closeRsRaiseDetail() {
         document.getElementById('modal-rs-raise-detail-overlay').classList.remove('open');
         document.getElementById('modal-rs-raise-detail').classList.remove('open');
+      }
+
+      /* ===== 起量素材明细弹框 ===== */
+      var rsMatDetailStore = {};
+      var rsMatDetailCurrent = [];
+      function openRsMatDetail(ref) {
+        var data = rsMatDetailStore[ref];
+        if (!data) return;
+        rsMatDetailCurrent = data.items || [];
+        document.getElementById('rsMatDetailSearch').value = '';
+        rsMatDetailRender(rsMatDetailCurrent);
+        document.getElementById('modal-rs-mat-detail-overlay').classList.add('open');
+        document.getElementById('modal-rs-mat-detail').classList.add('open');
+      }
+      function closeRsMatDetail() {
+        document.getElementById('modal-rs-mat-detail-overlay').classList.remove('open');
+        document.getElementById('modal-rs-mat-detail').classList.remove('open');
+      }
+      function rsMatDetailRender(list) {
+        var tbody = document.getElementById('rsMatDetailBody');
+        var countEl = document.getElementById('rsMatDetailCount');
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;color:var(--color-text-tertiary);padding:24px;">暂无素材</td></tr>';
+          if (countEl) countEl.textContent = '共 0 条';
+          return;
+        }
+        tbody.innerHTML = list.map(function(m) {
+          return '<tr><td>' + (m.name || '') + '</td><td>' + (m.id || '') + '</td></tr>';
+        }).join('');
+        if (countEl) countEl.textContent = '共 ' + list.length + ' 条';
+      }
+      function rsMatDetailFilter() {
+        var kw = (document.getElementById('rsMatDetailSearch').value || '').trim().toLowerCase();
+        if (!kw) { rsMatDetailRender(rsMatDetailCurrent); return; }
+        var filtered = rsMatDetailCurrent.filter(function(m) {
+          return (m.name || '').toLowerCase().indexOf(kw) !== -1 || (m.id || '').toLowerCase().indexOf(kw) !== -1;
+        });
+        rsMatDetailRender(filtered);
       }
 
       /* 详情数据：与行内「成功 N / 失败 M」对应（原型演示数据） */
@@ -18116,7 +18456,7 @@
           taskName: '小A-谁言寸草心-20261106_10:12:33:020',
           drama: '谁言寸草心（ID: 163）',
           projects: ['巨量-星野-01 × 野可剧场（80941169477）', '巨量-星河剧场-02 × 星河追剧社（80941169512）'],
-          mode: '放量探索（EXPLORE_VOLUME）',
+          mode: '放量探索',
           budget: 5000,
           hours: 72,
           days: 3
@@ -18125,16 +18465,17 @@
           {
             project: '巨量-星野-01 × 野可剧场（80941169477）',
             batches: [
-              { no: 1, ok: true, matIds: ['88701', '88702', '88703', '88704'] },
-              { no: 2, ok: true, matIds: ['88705', '88706', '88707'] },
-              { no: 3, ok: false, reason: '日预算低于 300 元，素材ID 88712、88713 未通过校验', matIds: ['88712', '88713'] }
+              { no: 1, ok: true, matIds: [{id:'88701',name:'星野-谁言寸草心-01'},{id:'88702',name:'星野-谁言寸草心-02'},{id:'88703',name:'星野-谁言寸草心-03'},{id:'88704',name:'星野-谁言寸草心-04'}] },
+              { no: 2, ok: true, matIds: [{id:'88705',name:'星野-谁言寸草心-05'},{id:'88706',name:'星野-谁言寸草心-06'},{id:'88707',name:'星野-谁言寸草心-07'}] },
+              { no: 3, ok: false, reason: '日预算低于 300 元，素材ID 88712、88713 未通过校验', matIds: [{id:'88712',name:'星野-谁言寸草心-12'},{id:'88713',name:'星野-谁言寸草心-13'}] }
             ]
           },
           {
             project: '巨量-星河剧场-02 × 星河追剧社（80941169512）',
             batches: [
-              { no: 1, ok: true, matIds: ['99101', '99102', '99103'] },
-              { no: 2, ok: true, matIds: ['99104', '99105'] }
+              { no: 1, ok: true, matIds: [{id:'99101',name:'星河-谁言寸草心-01'},{id:'99102',name:'星河-谁言寸草心-02'},{id:'99103',name:'星河-谁言寸草心-03'}] },
+              { no: 2, ok: true, matIds: [{id:'99104',name:'星河-谁言寸草心-04'},{id:'99105',name:'星河-谁言寸草心-05'}] },
+              { no: 3, pending: true, matIds: [{id:'99106',name:'星河-谁言寸草心-06'},{id:'99107',name:'星河-谁言寸草心-07'}] }
             ]
           }
         ];
@@ -18239,9 +18580,6 @@
         if (!rmuMatSel.length) { rmuToast('请先选择要补充的素材'); return; }
         var projects = rmuCheckedProjects();
         document.getElementById('rmuCfCount').textContent = rmuMatSel.length;
-        document.getElementById('rmuCfBody').innerHTML = projects.map(function (p, i) {
-          return '<tr><td>' + (i + 1) + '</td><td>' + p.proj + '</td><td>' + p.drama + '</td><td>' + p.state + '</td></tr>';
-        }).join('');
         rmuRaiseProjects = projects;
         rmuRaiseProjSel = projects.map(function (p, i) { return i; });
         renderRmuRaiseProjects();
@@ -18251,6 +18589,12 @@
         rmuRaiseOn = false;
         document.getElementById('rmuRaiseSwitch').classList.remove('on');
         document.getElementById('rmuRaiseBody').style.display = 'none';
+        rmuRaiseProjSetEnabled(false);
+        /* 时长口径复位为温和版（0.5～24） */
+        document.querySelectorAll('#rmuRaiseBody .rs-mode-card').forEach(function (c) {
+          c.classList.toggle('on', c.getAttribute('data-v') === 'mild');
+        });
+        rsHoursApplyMode('rmu', 'mild');
         renderRmuRaiseMat();
         document.getElementById('modal-rmu-addmat-confirm-overlay').classList.add('open');
         document.getElementById('modal-rmu-addmat-confirm').classList.add('open');
@@ -18259,17 +18603,35 @@
       var rmuRaiseProjects = [];
       var rmuRaiseProjSel = [];
 
+      /* 起量开关关闭时，项目范围表复选框不可选；开启后才可选 */
+      function rmuRaiseProjSetEnabled(on) {
+        var bar = document.getElementById('rmuCfProjbar');
+        var table = document.getElementById('rmuCfTable');
+        if (bar) bar.classList.toggle('off', !on);
+        if (table) table.classList.toggle('off', !on);
+        var all = document.getElementById('rmuCfAll');
+        if (all) all.disabled = !on;
+        var boxes = document.querySelectorAll('#rmuCfBody .rmu-cf-proj');
+        for (var i = 0; i < boxes.length; i++) boxes[i].disabled = !on;
+      }
+
+      /* 项目范围表即起量项目选择源：勾选框直接落在表格每行 */
       function renderRmuRaiseProjects() {
-        var box = document.getElementById('rmuRaiseProjList');
-        if (!box) return;
-        box.innerHTML = rmuRaiseProjects.map(function (p, i) {
-          var ck = rmuRaiseProjSel.indexOf(i) > -1 ? ' checked' : '';
-          return '<label class="rs-dy-item"><input type="checkbox"' + ck
-            + ' onchange="toggleRmuRaiseProj(' + i + ', this.checked)" />'
-            + '<span>' + p.proj + '</span><span class="id">' + p.drama + '</span></label>';
-        }).join('');
+        var body = document.getElementById('rmuCfBody');
+        if (body) {
+          var dis = rmuRaiseOn ? '' : ' disabled';
+          body.innerHTML = rmuRaiseProjects.map(function (p, i) {
+            var ck = rmuRaiseProjSel.indexOf(i) > -1 ? ' checked' : '';
+            return '<tr><td style="text-align:center;"><input type="checkbox" class="rmu-cf-proj"' + ck + dis
+              + ' onchange="toggleRmuRaiseProj(' + i + ', this.checked)" /></td>'
+              + '<td>' + (i + 1) + '</td><td>' + p.proj + '</td><td>' + p.drama + '</td><td>' + p.state + '</td></tr>';
+          }).join('');
+        }
         var n = document.getElementById('rmuRaiseProjN');
         if (n) n.textContent = '已选 ' + rmuRaiseProjSel.length + ' 个';
+        var all = document.getElementById('rmuCfAll');
+        if (all) all.checked = rmuRaiseProjects.length > 0 && rmuRaiseProjSel.length === rmuRaiseProjects.length;
+        rmuRaiseProjSetEnabled(rmuRaiseOn);
       }
 
       function toggleRmuRaiseProj(i, ck) {
@@ -18288,6 +18650,8 @@
         rmuRaiseOn = !rmuRaiseOn;
         document.getElementById('rmuRaiseSwitch').classList.toggle('on', rmuRaiseOn);
         document.getElementById('rmuRaiseBody').style.display = rmuRaiseOn ? '' : 'none';
+        /* 项目范围表复选框随起量开关启用/禁用 */
+        rmuRaiseProjSetEnabled(rmuRaiseOn);
         if (rmuRaiseOn) { renderRmuRaiseMat(); rmuRaiseCalc(); }
       }
 
@@ -18354,6 +18718,8 @@
         document.querySelectorAll('#rmuRaiseBody .rs-mode-card').forEach(function (c) {
           c.classList.toggle('on', c === card);
         });
+        rsHoursApplyMode('rmu', rmuRaiseModeValue());
+        rmuRaiseCalc();
       }
 
       function rmuRaiseModeValue() {
@@ -18363,7 +18729,7 @@
 
       function rmuRaiseCalc() {
         var b = parseInt(document.getElementById('rmuRaiseBudget').value, 10) || 0;
-        var h = parseInt(document.getElementById('rmuRaiseHours').value, 10) || 0;
+        var h = parseFloat(document.getElementById('rmuRaiseHours').value) || 0;
         var days = Math.max(1, Math.ceil(h / 24));
         document.getElementById('rmuRaiseCost').textContent = '调控 ' + h + ' 小时 · 按 ' + days
           + ' 天计 · 日预算 ¥' + b.toLocaleString('en-US') + ' × ' + days
@@ -18373,8 +18739,8 @@
         err.style.display = bad ? '' : 'none';
         err.textContent = bad ? '日预算需为 300～999999 元' : '';
         document.querySelectorAll('#rmuRaiseBody .rs-raise-quick button').forEach(function (btn) {
-          var isHours = /^(3|6|12|24)$/.test(btn.getAttribute('data-v')) && btn.getAttribute('data-v').length < 3;
-          var v = parseInt(btn.getAttribute('data-v'), 10);
+          var isHours = btn.parentElement && btn.parentElement.id === 'rmuRaiseHoursQuick';
+          var v = parseFloat(btn.getAttribute('data-v'));
           btn.classList.toggle('on', isHours ? v === h : v === b);
         });
         var rg = document.getElementById('rmuRaiseHoursRange');
@@ -18383,10 +18749,12 @@
 
       function rmuRaiseClampHours() {
         var el = document.getElementById('rmuRaiseHours');
-        var h = parseInt(el.value, 10);
-        if (isNaN(h)) h = 3;
-        var c = Math.min(168, Math.max(3, Math.round(h)));
-        if (c !== h) rmuToast('调控时长需为 3～168 整数小时，已调整为 ' + c + ' 小时');
+        var cfg = rsHoursCfg(rmuRaiseModeValue());
+        var h = parseFloat(el.value);
+        if (isNaN(h)) h = cfg.min;
+        var c = Math.min(cfg.max, Math.max(cfg.min, h));
+        c = cfg.step === 1 ? Math.round(c) : Math.round(c * 2) / 2;
+        if (c !== h) rmuToast('调控时长需为 ' + cfg.tip + '，已调整为 ' + c + ' 小时');
         el.value = c;
         rmuRaiseCalc();
       }
@@ -18399,8 +18767,9 @@
           if (!rmuRaiseMatSel.length) { rmuToast('起量素材至少选择 1 个'); return; }
           var b = parseInt(document.getElementById('rmuRaiseBudget').value, 10);
           if (!(b >= 300 && b <= 999999)) { rmuToast('起量日预算需为 300～999999 元'); return; }
-          var h = parseInt(document.getElementById('rmuRaiseHours').value, 10);
-          if (!(h >= 3 && h <= 168)) { rmuToast('起量调控时长需为 3～168 小时'); return; }
+          var hc = rsHoursCfg(rmuRaiseModeValue());
+          var h = parseFloat(document.getElementById('rmuRaiseHours').value);
+          if (!(h >= hc.min && h <= hc.max)) { rmuToast('起量调控时长需为 ' + hc.tip); return; }
         }
         closeRmuAddMatConfirm();
         closeRmuAddMat();
@@ -18423,12 +18792,14 @@
       }
 
       /* 页签 3：明细行操作 */
-      function rmuRefreshRow(id) {
-        rmuToast('已刷新执行记录 ' + id + ' 的素材更新状态（模拟）');
+      function rmuRefreshRow(el, id) {
+        rsRetryTaskBoth(el ? el.closest('tr') : null);
+        rmuToast('已刷新执行记录 ' + id + ' 并依次重试项目与起量任务（模拟）');
       }
 
-      function rmuRetryRow(id) {
-        rmuToast('已重新提交执行记录 ' + id + ' 的失败素材（模拟）');
+      function rmuRetryRow(el, id) {
+        rsRetryTaskBoth(el ? el.closest('tr') : null);
+        rmuToast('已对执行记录 ' + id + ' 依次重试项目与起量任务（模拟）');
       }
 
       /* 抽屉：创建 / 编辑 / 复制素材自动任务 */
