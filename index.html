@@ -11197,7 +11197,9 @@
               .am-cb-main { display: block; }
               .am-cb-sub { display: block; font-size: 12px; color: var(--color-text-tertiary); margin-top: 2px; white-space: nowrap; }
               .am-cb-sub.red { color: var(--color-error); }
-              .am-acc-x { display: inline-block; width: 14px; height: 14px; line-height: 14px; text-align: center; border-radius: 50%; background: var(--color-error); color: #fff; font-size: 10px; font-style: normal; margin-right: 4px; }
+              .am-restrict-tag { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; vertical-align: middle; padding: 2px 8px; border-radius: 4px; font-size: 12px; line-height: 18px; white-space: nowrap; }
+              .am-restrict-tag.normal { background: color-mix(in srgb, var(--color-success) 10%, #fff); color: var(--color-success); }
+              .am-restrict-tag.limited { background: color-mix(in srgb, var(--color-error) 10%, #fff); color: var(--color-error); }
               .am-info-icon { font-style: normal; color: var(--color-info); font-size: 13px; margin-left: 2px; }
               .am-text-danger { color: var(--color-error); }
               .am-batch-link { border: none; background: none; padding: 2px 6px; font-size: 13px; color: #bfbfbf; cursor: not-allowed; }
@@ -12169,9 +12171,14 @@
                     <option>开启</option>
                     <option>关闭</option>
                   </select>
+                  <select class="filter-select" id="am-acc-restrict-filter">
+                    <option value="">账户限制状态</option>
+                    <option value="normal">正常</option>
+                    <option value="limited">限制</option>
+                  </select>
                   <div class="filter-actions">
-                    <button class="btn btn-info btn-sm" onclick="amToast('查询完成')">查询</button>
-                    <button class="btn btn-outline btn-sm" onclick="amResetFilters(this)">重置</button>
+                    <button class="btn btn-info btn-sm" onclick="amAccQuery()">查询</button>
+                    <button class="btn btn-outline btn-sm" onclick="amResetFilters(this);amAccFilterRestrict();return false;">重置</button>
                   </div>
                 </div>
                 <div class="filter-bar-row">
@@ -12181,6 +12188,7 @@
 
               <div class="filter-status-bar">
                 <span>已选 <b id="am-acc-selected">0</b> 个</span>
+                <button class="am-batch-link" disabled onclick="amAccRefreshStatus();return false;">刷新账户状态</button>
                 <button class="am-batch-link" disabled onclick="amAccBatch('修改账户日预算')">修改账户日预算</button>
                 <button class="am-batch-link" disabled onclick="amAccBatch('同步主体')">同步主体</button>
                 <button class="am-batch-link" disabled onclick="amAccBatch('关停全部项目')">关停全部项目</button>
@@ -12214,7 +12222,7 @@
                     <tbody>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><i class="am-acc-x">✕</i>账户001</span><span class="am-cb-sub red">6600000000000001</span></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag limited" title="原始状态：STATUS_LIMIT（限制）｜最后同步：2026-12-22 02:00">⊘ 限制</span> 账户001</span><span class="am-cb-sub red">6600000000000001</span></td>
                         <td><span class="am-cb-main">广告主应用001</span><span class="am-cb-sub">APPID:8800010000001</span></td>
                         <td><span class="am-cb-main">组织-三级A</span><span class="am-cb-sub red">ID: 5500000000000001</span></td>
                         <td></td>
@@ -12227,7 +12235,7 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><i class="am-acc-x">✕</i>账户002</span><span class="am-cb-sub red">6600000000000002</span></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag limited" title="原始状态：STATUS_LIMIT（限制）｜最后同步：2026-12-22 02:00">⊘ 限制</span> 账户002</span><span class="am-cb-sub red">6600000000000002</span></td>
                         <td><span class="am-cb-main">广告主应用001</span><span class="am-cb-sub">APPID:8800010000001</span></td>
                         <td><span class="am-cb-main">组织-三级A</span><span class="am-cb-sub red">ID: 5500000000000001</span></td>
                         <td></td>
@@ -12240,7 +12248,7 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><i class="am-acc-x">✕</i>账户003</span><span class="am-cb-sub red">6600000000000003</span></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag limited" title="原始状态：STATUS_LIMIT（限制）｜最后同步：2026-12-22 02:00">⊘ 限制</span> 账户003</span><span class="am-cb-sub red">6600000000000003</span></td>
                         <td><span class="am-cb-main">广告主应用001</span><span class="am-cb-sub">APPID:8800010000001</span></td>
                         <td><span class="am-cb-main">组织-三级A</span><span class="am-cb-sub red">ID: 5500000000000001</span></td>
                         <td></td>
@@ -12253,7 +12261,7 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><i class="am-acc-x">✕</i>账户004</span><span class="am-cb-sub red">6600000000000004</span></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag limited" title="原始状态：STATUS_LIMIT（限制）｜最后同步：2026-12-22 02:00">⊘ 限制</span> 账户004</span><span class="am-cb-sub red">6600000000000004</span></td>
                         <td><span class="am-cb-main">广告主应用001</span><span class="am-cb-sub">APPID:8800010000001</span></td>
                         <td><span class="am-cb-main">组织-三级A</span><span class="am-cb-sub red">ID: 5500000000000001</span></td>
                         <td></td>
@@ -12266,7 +12274,7 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><i class="am-acc-x">✕</i>账户005</span><span class="am-cb-sub red">6600000000000005</span></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始状态：STATUS_ENABLE（已审核）｜最后同步：2026-12-22 02:00">● 正常</span> 账户005</span><span class="am-cb-sub red">6600000000000005</span></td>
                         <td><span class="am-cb-main">广告主应用002</span><span class="am-cb-sub">APPID:8800010000002</span></td>
                         <td><span class="am-cb-main">组织-三级B</span><span class="am-cb-sub red">ID: 5500000000000002</span></td>
                         <td>示例文化传媒有限公司一分公司</td>
@@ -12279,7 +12287,7 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><i class="am-acc-x">✕</i>账户006</span><span class="am-cb-sub red">6600000000000006</span></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始状态：STATUS_ENABLE（已审核）｜最后同步：2026-12-22 02:00">● 正常</span> 账户006</span><span class="am-cb-sub red">6600000000000006</span></td>
                         <td><span class="am-cb-main">广告主应用002</span><span class="am-cb-sub">APPID:8800010000002</span></td>
                         <td><span class="am-cb-main">组织-三级B</span><span class="am-cb-sub red">ID: 5500000000000002</span></td>
                         <td>示例文化传媒有限公司一分公司</td>
@@ -12292,7 +12300,7 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><i class="am-acc-x">✕</i>账户007</span><span class="am-cb-sub red">6600000000000007</span></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始状态：STATUS_ENABLE（已审核）｜最后同步：2026-12-22 02:00">● 正常</span> 账户007</span><span class="am-cb-sub red">6600000000000007</span></td>
                         <td><span class="am-cb-main">广告主应用003</span><span class="am-cb-sub">APPID:8800010000003</span></td>
                         <td><span class="am-cb-main">组织-三级B</span><span class="am-cb-sub red">ID: 5500000000000002</span></td>
                         <td>示例文化传媒有限公司二分公司</td>
@@ -12305,7 +12313,7 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><i class="am-acc-x">✕</i>账户008</span><span class="am-cb-sub red">6600000000000008</span></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始状态：STATUS_ENABLE（已审核）｜最后同步：2026-12-22 02:00">● 正常</span> 账户008</span><span class="am-cb-sub red">6600000000000008</span></td>
                         <td><span class="am-cb-main">广告主应用003</span><span class="am-cb-sub">APPID:8800010000003</span></td>
                         <td><span class="am-cb-main">组织-三级B</span><span class="am-cb-sub red">ID: 5500000000000002</span></td>
                         <td>示例文化传媒有限公司二分公司</td>
@@ -12318,7 +12326,7 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><i class="am-acc-x">✕</i>账户009</span><span class="am-cb-sub red">6600000000000009</span></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始状态：STATUS_ENABLE（已审核）｜最后同步：2026-12-22 02:00">● 正常</span> 账户009</span><span class="am-cb-sub red">6600000000000009</span></td>
                         <td><span class="am-cb-main">广告主应用003</span><span class="am-cb-sub">APPID:8800010000003</span></td>
                         <td><span class="am-cb-main">组织-三级B</span><span class="am-cb-sub red">ID: 5500000000000002</span></td>
                         <td>示例文化传媒有限公司二分公司</td>
@@ -12331,7 +12339,7 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><i class="am-acc-x">✕</i>账户010</span><span class="am-cb-sub red">6600000000000010</span></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始状态：STATUS_ENABLE（已审核）｜最后同步：2026-12-22 02:00">● 正常</span> 账户010</span><span class="am-cb-sub red">6600000000000010</span></td>
                         <td><span class="am-cb-main">广告主应用003</span><span class="am-cb-sub">APPID:8800010000003</span></td>
                         <td><span class="am-cb-main">组织-三级B</span><span class="am-cb-sub red">ID: 5500000000000002</span></td>
                         <td>示例文化传媒有限公司二分公司</td>
@@ -13033,6 +13041,37 @@
               var n = document.querySelectorAll('#page-ocean-account .am-acc-cb:checked').length;
               document.getElementById('am-acc-selected').textContent = n;
               document.querySelectorAll('#page-ocean-account .am-batch-link').forEach(function (b) { b.disabled = n === 0; });
+            }
+            function amAccFilterRestrict() {
+              var sel = document.getElementById('am-acc-restrict-filter');
+              if (!sel) return;
+              var val = sel.value;
+              document.querySelectorAll('#page-ocean-account tbody tr').forEach(function (tr) {
+                var tag = tr.querySelector('.am-restrict-tag');
+                var state = tag ? (tag.classList.contains('limited') ? 'limited' : 'normal') : '';
+                tr.style.display = (!val || state === val) ? '' : 'none';
+              });
+            }
+            function amAccQuery() {
+              amAccFilterRestrict();
+              amToast('查询完成');
+            }
+            function amAccRefreshStatus() {
+              var rows = Array.prototype.slice.call(document.querySelectorAll('#page-ocean-account .am-acc-cb:checked')).map(function (cb) { return cb.closest('tr'); });
+              if (!rows.length) { amToast('请先选择账户'); return; }
+              document.querySelectorAll('#page-ocean-account .am-batch-link').forEach(function (b) { b.disabled = true; });
+              var now = new Date();
+              var pad = function (v) { return v < 10 ? '0' + v : '' + v; };
+              var ts = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+              rows.forEach(function (tr) {
+                var tag = tr.querySelector('.am-restrict-tag');
+                if (tag) {
+                  var state = tag.classList.contains('limited') ? 'STATUS_LIMIT（限制）' : 'STATUS_ENABLE（已审核）';
+                  tag.setAttribute('title', '原始状态：' + state + '｜最后同步：' + ts);
+                }
+              });
+              setTimeout(function () { amAccUpdateSelected(); }, 300);
+              amToast('已刷新 ' + rows.length + ' 个账户的账户限制状态（成功 ' + rows.length + '，失败 0）');
             }
             function amAccBatch(label) {
               var n = document.querySelectorAll('#page-ocean-account .am-acc-cb:checked').length;
