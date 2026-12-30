@@ -6871,7 +6871,7 @@ body.theme-antd .btn.wxl-btn-detail:hover {
 
 .wxh-table .wxh-operator {
   font-weight: 500;
-  color: var(--color-text-primary);
+  color: #389e0d;
 }
 .wxh-table .wxh-operator-time {
   margin-top: 2px;
