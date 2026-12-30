@@ -825,6 +825,39 @@ body {
   background: var(--color-info-bg);
 }
 
+/* ============ 视频号投放分区（视频号加热业务，与腾讯广告区分） ============ */
+.nav-section-video {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.nav-section-video > .nav-item {
+  color: #167b56;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav-section-video > .nav-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  background: var(--color-success);
+  border-radius: 0 2px 2px 0;
+}
+
+.nav-section-video .nav-child-item.active,
+.nav-section-video .nav-grandchild-item.active {
+  color: #167b56;
+}
+
+.nav-section-video .nav-grandchild-item.active {
+  background: var(--color-success-bg);
+}
+
 /* ============ Breadcrumb ============ */
 .breadcrumb {
   font-size: 13px;
@@ -6184,3 +6217,855 @@ body {
 /* ---- 窄屏：表格横向滚动由 .table-wrapper 承载 ---- */
 .rmu-table-project { min-width: 1480px; }
 .rmu-table-detail { min-width: 1420px; }
+
+/* ============ 视频号投放 · 短视频主统计 ============ */
+.wxv-layout {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.wxv-account-panel {
+  width: 188px;
+  flex-shrink: 0;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.wxv-account-head {
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-border-light);
+}
+.wxv-account-head b { color: #167b56; }
+.wxv-account-search { padding: 8px; }
+.wxv-account-search .filter-input { width: 100%; }
+.wxv-account-list { max-height: 560px; overflow-y: auto; }
+.wxv-account-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.wxv-account-row:hover,
+.wxv-account-row.selected { background: var(--color-success-bg); }
+.wxv-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #e8f5ee;
+  color: #167b56;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wxv-account-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wxv-tag { font-size: 10px; padding: 1px 5px; border-radius: 3px; flex-shrink: 0; }
+.wxv-tag-bound { color: var(--color-info); background: var(--color-info-bg); }
+.wxv-tag-unbound { color: var(--color-warning); background: var(--color-warning-bg); }
+.wxv-main-panel { flex: 1; min-width: 0; }
+.wxv-main-panel .filter-bar { flex-wrap: wrap; }
+.wxv-date-range { display: flex; align-items: center; gap: 6px; }
+.wxv-date-range .filter-input { width: 136px; }
+.wxv-summary {
+  display: flex;
+  gap: 28px;
+  padding: 10px 16px;
+  background: var(--color-bg-soft);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.wxv-summary-item b { margin-left: 6px; font-size: 14px; }
+.wxv-num-blue { color: var(--color-info); }
+.wxv-num-red { color: var(--color-error); }
+.wxv-num-green { color: var(--color-success); }
+.wxv-num-orange { color: var(--color-warning); }
+.wxv-table { min-width: 1060px; }
+.wxv-table .wxv-cell-main { font-size: 12px; color: var(--color-text-primary); }
+.wxv-table .wxv-cell-sub {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  margin-top: 2px;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============ 腾讯-视频号 · 加热号信息（表格） ============ */
+.wxh-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.wxh-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wxh-total {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.wxh-total b { color: #167b56; }
+.wxh-toolbar-left .filter-input { width: 200px; }
+.wxh-toolbar-left .filter-select { width: 132px; }
+.wxh-empty {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--color-text-tertiary);
+}
+#page-wx-video-heat-info .page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.wxh-table { min-width: 1480px; }
+.wxh-table .wxh-avatar-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e8f5ee;
+  font-size: 17px;
+}
+.wxh-table .wxh-name-cell {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.wxh-table .wxh-users {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.wxh-table .wxh-user-tag {
+  padding: 1px 6px;
+  font-size: 11px;
+  color: var(--color-info);
+  background: var(--color-info-bg);
+  border-radius: 3px;
+}
+.wxh-table .wxh-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+body.theme-antd .btn.wxh-btn-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  background: #1677ff;
+  border-color: #1677ff;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(22, 119, 255, 0.18);
+}
+body.theme-antd .btn.wxh-btn-enter svg {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+body.theme-antd .btn.wxh-btn-enter:hover {
+  color: #fff;
+  background: #4096ff;
+  border-color: #4096ff;
+}
+body.theme-antd .btn.wxh-btn-enter:hover svg { transform: translate(1px, -1px); }
+body.theme-antd .btn.wxh-btn-enter:active {
+  background: #0958d9;
+  border-color: #0958d9;
+}
+body.theme-antd .btn.wxh-btn-edit {
+  color: var(--color-info);
+  border-color: transparent;
+  background: transparent;
+}
+body.theme-antd .btn.wxh-btn-edit:hover {
+  background: var(--color-info-bg);
+}
+body.theme-antd .btn.wxh-btn-unbind {
+  color: var(--color-error);
+  border-color: transparent;
+  background: transparent;
+}
+body.theme-antd .btn.wxh-btn-unbind:hover {
+  background: var(--color-error-bg);
+}
+.wxh-form-card { width: min(460px, calc(100vw - 40px)); }
+.wxh-form-card .modal-body { padding: 22px 24px; }
+.wxh-remark-card { width: min(460px, calc(100vw - 40px)); }
+.wxh-remark-card .modal-body { padding: 22px 24px; }
+.wxh-form-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.wxh-form-row:last-child { margin-bottom: 0; }
+.wxh-form-label {
+  width: 96px;
+  flex-shrink: 0;
+  padding-top: 6px;
+  font-size: 13px;
+  text-align: right;
+  color: var(--color-text-primary);
+}
+.wxh-form-label em {
+  font-style: normal;
+  color: var(--color-error);
+}
+.wxh-input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.wxh-input:focus {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.1);
+}
+.wxh-textarea {
+  height: 58px;
+  min-height: 58px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.wxh-tag-select {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.wxh-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 8px;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.wxh-tags:hover { border-color: #1677ff; }
+.wxh-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 12px;
+  color: var(--color-text-primary);
+  background: #f5f5f5;
+  border: 1px solid #e8e8e8;
+  border-radius: 2px;
+}
+.wxh-chip-close {
+  font-size: 13px;
+  line-height: 1;
+  color: #999;
+  cursor: pointer;
+}
+.wxh-chip-close:hover { color: var(--color-text-primary); }
+.wxh-tag-add {
+  display: none;
+  padding: 0 2px;
+  font-size: 14px;
+  color: #bfbfbf;
+}
+.wxh-tags:hover .wxh-tag-add { display: inline; }
+.wxh-tag-options {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 10;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.wxh-tag-options.open { display: block; }
+.wxh-tag-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.wxh-tag-option:hover { background: #f5f5f5; }
+.wxh-tag-option.picked { color: #1677ff; }
+.wxh-option-check { font-size: 12px; }
+
+/* ============ 腾讯-视频号 · 内容号管理 ============ */
+.wxc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.wxc-toolbar-left,
+.wxc-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wxc-toolbar-left .filter-select { width: 132px; }
+.wxc-toolbar-left .filter-input { width: 170px; }
+.wxc-toolbar-right .wxc-btn-soft {
+  color: var(--color-info);
+  background: var(--color-info-bg);
+  border-color: transparent;
+}
+#wxcBatchTagBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.wxc-table { min-width: 1080px; }
+.wxc-table .wxc-check-col {
+  width: 36px;
+  text-align: center;
+}
+.wxc-table input[type="checkbox"] {
+  accent-color: #1677ff;
+  cursor: pointer;
+}
+.wxc-table .wxc-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f2f4f7;
+  font-size: 16px;
+}
+.wxc-table .wxc-name-cell {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.wxc-tag-unbound {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-right: 4px;
+  font-size: 11px;
+  color: #d48806;
+  background: #fffbe6;
+  border: 1px solid #ffe58f;
+  border-radius: 3px;
+}
+.wxc-tag-visible {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 11px;
+  color: #389e0d;
+  background: #f6ffed;
+  border: 1px solid #b7eb8f;
+  border-radius: 3px;
+}
+.wxc-table .wxc-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+body.theme-antd .btn.wxc-btn-rate {
+  color: #fff;
+  background: #1677ff;
+  border-color: #1677ff;
+}
+body.theme-antd .btn.wxc-btn-rate:hover {
+  background: #4096ff;
+  border-color: #4096ff;
+}
+body.theme-antd .btn.wxc-btn-bind {
+  color: #fff;
+  background: #ff4d4f;
+  border-color: #ff4d4f;
+}
+body.theme-antd .btn.wxc-btn-bind:hover {
+  background: #ff7875;
+  border-color: #ff7875;
+}
+body.theme-antd .btn.wxc-btn-ghost {
+  color: var(--color-text-secondary);
+  background: #fff;
+  border-color: var(--color-border);
+}
+body.theme-antd .btn.wxc-btn-ghost:hover {
+  color: #1677ff;
+  border-color: #1677ff;
+}
+.wxc-empty {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--color-text-tertiary);
+}
+.wxc-page-size {
+  width: 96px;
+  margin-left: 8px;
+}
+#page-wx-video-content-manage .page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ============ 腾讯-视频号 · 官方小程序 ============ */
+.wxm-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.wxm-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wxm-toolbar-left .filter-input { width: 210px; }
+.wxm-table { min-width: 920px; }
+.wxm-table .wxm-name-cell {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.wxm-table .wxm-secret {
+  word-break: break-all;
+  max-width: 300px;
+}
+.wxm-unbound { color: #ff4d4f; }
+.wxm-btn-edit {
+  color: #1677ff;
+  border-color: transparent;
+  background: transparent;
+}
+body.theme-antd .btn.wxm-btn-edit:hover {
+  background: var(--color-info-bg);
+}
+.wxm-empty {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--color-text-tertiary);
+}
+#page-wx-video-miniapp .page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.wxm-form-card { width: min(480px, calc(100vw - 40px)); }
+.wxm-form-card .modal-body { padding: 26px 28px; }
+.wxm-form-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.wxm-form-row:last-child { margin-bottom: 0; }
+.wxm-form-label {
+  width: 100px;
+  flex-shrink: 0;
+  padding-top: 7px;
+  font-size: 13px;
+  text-align: right;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+.wxm-form-label em {
+  font-style: normal;
+  color: var(--color-error);
+}
+.wxm-input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.wxm-input:focus {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.1);
+}
+select.wxm-input {
+  height: 32px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+/* ============ 腾讯-视频号 · 加热号页签与登录记录 ============ */
+.wxh-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+.wxh-tab {
+  padding: 8px 18px;
+  margin-bottom: -1px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.wxh-tab:hover { color: #1677ff; }
+.wxh-tab.active {
+  color: #1677ff;
+  font-weight: 500;
+  border-bottom-color: #1677ff;
+}
+
+.wxl-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.wxl-filter .filter-input { width: 150px; }
+.wxl-filter .filter-select { width: 132px; }
+
+.wxl-summary {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.wxl-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 3px;
+  color: #fff;
+}
+.wxl-chip b { font-size: 13px; font-weight: 600; }
+.wxl-chip-blue { background: #1677ff; }
+.wxl-chip-green { background: #52c41a; }
+.wxl-chip-yellow { background: #d48806; }
+.wxl-chip-orange { background: #fa8c16; }
+.wxl-chip-red { background: #f5222d; }
+
+.wxl-table { min-width: 1100px; }
+.wxl-table .wxl-name-cell {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.wxl-table .wxl-neg { color: #fa8c16; }
+.wxl-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  font-size: 12px;
+  border: 1px solid;
+  border-radius: 3px;
+}
+.wxl-tag-red {
+  color: #ff4d4f;
+  background: #fff1f0;
+  border-color: #ffa39e;
+}
+.wxl-tag-green {
+  color: #389e0d;
+  background: #f6ffed;
+  border-color: #b7eb8f;
+}
+.wxl-table .wxl-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+body.theme-antd .btn.wxl-btn-remark {
+  color: var(--color-text-secondary);
+  background: transparent;
+  border-color: transparent;
+}
+body.theme-antd .btn.wxl-btn-remark:hover {
+  background: var(--color-bg-soft);
+}
+body.theme-antd .btn.wxl-btn-detail {
+  color: #1677ff;
+  background: transparent;
+  border-color: transparent;
+}
+body.theme-antd .btn.wxl-btn-detail:hover {
+  background: var(--color-info-bg);
+}
+.wxl-empty {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--color-text-tertiary);
+}
+#page-wx-video-heat-info .page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#wxlDetailDrawer { z-index: 1201; }
+#wxlDetailOverlay { z-index: 1200; }
+.wxl-detail-card {
+  width: min(420px, calc(100vw - 80px));
+  margin-left: auto;
+}
+.wxl-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.wxl-detail-table th {
+  padding: 8px 10px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+}
+.wxl-detail-table td {
+  padding: 10px;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border-light);
+}
+.wxl-detail-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 56px 0;
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+}
+.wxl-detail-table td { white-space: nowrap; }
+
+.wxh-table .wxh-operator {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.wxh-table .wxh-operator-time {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+.wxh-table .wxh-operator-none {
+  color: var(--color-text-tertiary);
+}
+
+/* 加热号：备注行内编辑 + 状态合并列 */
+.wxh-table .wxh-remark-cell { min-width: 140px; }
+.wxh-table .wxh-remark-text {
+  display: inline-block;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.wxh-remark-edit {
+  margin-left: 4px;
+  padding: 2px 5px;
+  border: none;
+  background: none;
+  color: #bfbfbf;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 2px;
+  vertical-align: middle;
+  line-height: 1;
+}
+.wxh-remark-edit:hover {
+  color: #1677ff;
+  background: var(--color-info-bg);
+}
+.wxh-remark-input {
+  width: 140px;
+  height: 26px;
+  padding: 2px 6px;
+  font-size: 12px;
+  border: 1px solid #1677ff;
+  border-radius: 2px;
+  outline: none;
+}
+.wxh-table .wxh-status-cell { min-width: 120px; }
+
+/* ============ 腾讯-视频号 · 平台账号 ============ */
+.wxa-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.wxa-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wxa-toolbar-left .filter-select { width: 132px; }
+.wxa-toolbar-left .filter-input { width: 180px; }
+.wxa-table { min-width: 880px; }
+.wxa-table .wxa-name-cell {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.wxa-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  font-size: 12px;
+  border: 1px solid;
+  border-radius: 3px;
+}
+.wxa-tag-green {
+  color: #389e0d;
+  background: #f6ffed;
+  border-color: #b7eb8f;
+}
+.wxa-tag-red {
+  color: #ff4d4f;
+  background: #fff1f0;
+  border-color: #ffa39e;
+}
+.wxa-table .wxa-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+body.theme-antd .btn.wxa-btn-edit {
+  color: #1677ff;
+  background: transparent;
+  border-color: transparent;
+}
+body.theme-antd .btn.wxa-btn-edit:hover {
+  background: var(--color-info-bg);
+}
+body.theme-antd .btn.wxa-btn-del {
+  color: #ff4d4f;
+  background: transparent;
+  border-color: transparent;
+}
+body.theme-antd .btn.wxa-btn-del:hover {
+  background: var(--color-error-bg);
+}
+.wxa-empty {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--color-text-tertiary);
+}
+#page-wx-video-account .page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.wxa-form-card { width: min(480px, calc(100vw - 40px)); }
+.wxa-form-card .modal-body { padding: 26px 28px; }
+.wxa-form-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.wxa-form-row:last-child { margin-bottom: 0; }
+.wxa-form-label {
+  width: 86px;
+  flex-shrink: 0;
+  padding-top: 7px;
+  font-size: 13px;
+  text-align: right;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+.wxa-form-label em {
+  font-style: normal;
+  color: var(--color-error);
+}
+.wxa-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.wxa-input {
+  width: 100%;
+  height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.wxa-input:focus {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.1);
+}
+select.wxa-input { cursor: pointer; }
+.wxa-input-pwd { padding-right: 56px; }
+.wxa-count {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #bfbfbf;
+  pointer-events: none;
+}
+.wxa-eye {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wxh-date-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.wxh-date-label {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+.wxh-date-filter .filter-input { width: 150px; }

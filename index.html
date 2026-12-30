@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>短剧投放系统</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles/main.css?v=20261202a" />
+    <link rel="stylesheet" href="styles/main.css?v=20261229r" />
     <link rel="stylesheet" href="styles/theme-antd.css?v=20261009a" />
     <link rel="stylesheet" href="styles/multi-select.css" />
   </head>
@@ -144,10 +144,10 @@
 
           <!-- 巨量 -->
           <div class="nav-section">
-            <div class="nav-item has-children expanded">
+            <div class="nav-item has-children">
               <span class="nav-item-icon">🔷</span>
               <span>巨量</span>
-              <span class="nav-item-caret">▼</span>
+              <span class="nav-item-caret">▶</span>
             </div>
             <div class="nav-children">
               <span class="nav-child-item has-children expanded">
@@ -357,6 +357,54 @@
                 <span class="nav-grandchild-item" data-page="tencent-account-revenue">资金流水</span>
                 <span class="nav-grandchild-item" data-page="tencent-auto-recharge">自动充值</span>
               </div>
+            </div>
+          </div>
+
+          <!-- 腾讯-视频号：视频号投放独立业务，与腾讯广告（ADQ）平级区分；仅包含截图中的模块 -->
+          <div class="nav-section nav-section-video">
+            <div class="nav-item has-children expanded">
+              <span class="nav-item-icon">🎥</span>
+              <span>腾讯-视频号</span>
+              <span class="nav-item-caret">▼</span>
+            </div>
+            <div class="nav-children">
+              <span class="nav-child-item has-children expanded">
+                <span>数据统计</span>
+                <span class="nav-child-caret">▼</span>
+              </span>
+              <div class="nav-grandchildren">
+                <span class="nav-grandchild-item" data-page="wx-video-user-consume">用户消耗</span>
+                <span class="nav-grandchild-item" data-page="wx-video-small-stat">官小统计</span>
+                <span class="nav-grandchild-item" data-page="wx-video-main-stat">端原生统计</span>
+                <span class="nav-grandchild-item" data-page="wx-video-stat">视频统计</span>
+                <span class="nav-grandchild-item" data-page="wx-video-content-stat">内容号统计</span>
+                <span class="nav-grandchild-item" data-page="wx-video-material-stat">素材统计</span>
+              </div>
+              <span class="nav-child-item has-children expanded">
+                <span>推广管理</span>
+                <span class="nav-child-caret">▼</span>
+              </span>
+              <div class="nav-grandchildren">
+                <span class="nav-grandchild-item" data-page="wx-video-order-detail">加热订单</span>
+              </div>
+              <span class="nav-child-item has-children expanded">
+                <span>资产管理</span>
+                <span class="nav-child-caret">▼</span>
+              </span>
+              <div class="nav-grandchildren">
+                <span class="nav-grandchild-item" data-page="wx-video-heat-info">加热号</span>
+                <span class="nav-grandchild-item" data-page="wx-video-content-manage">内容号</span>
+                <span class="nav-grandchild-item" data-page="wx-video-miniapp">官方小程序</span>
+                <span class="nav-grandchild-item" data-page="wx-video-account">平台账号</span>
+              </div>
+              <span class="nav-child-item has-children expanded">
+                <span>控损管理</span>
+                <span class="nav-child-caret">▼</span>
+              </span>
+              <div class="nav-grandchildren">
+                <span class="nav-grandchild-item" data-page="wx-video-plan-setting">计划控损</span>
+              </div>
+              <span class="nav-child-item" data-page="wx-video-binding">视频绑定</span>
             </div>
           </div>
 
@@ -575,6 +623,536 @@
             <div class="table-card" style="padding: 40px; text-align: center; color: #999;">
               看板详情图表 - 待后续截图补充
             </div>
+            </div>
+          </div>
+
+          <!-- 腾讯-视频号 · 端原生统计 -->
+          <div id="page-wx-video-main-stat" class="page">
+            <div class="breadcrumb">
+              <a href="#" onclick="showPage('dashboard')">首页</a>
+              <span class="breadcrumb-sep">/</span>
+              <span>腾讯-视频号</span>
+              <span class="breadcrumb-sep">/</span>
+              <span>端原生统计</span>
+            </div>
+            <div class="wxv-layout">
+              <section class="wxv-main-panel">
+                <div class="filter-bar">
+                  <div class="filter-combo">
+                    <select class="filter-combo-select"><option>计划名称</option><option>计划ID</option></select>
+                    <input type="text" class="filter-combo-input" placeholder="请输入" />
+                  </div>
+                  <div class="wxv-date-range">
+                    <input type="date" class="filter-input" value="2026-12-29" />
+                    <span>~</span>
+                    <input type="date" class="filter-input" value="2026-12-29" />
+                  </div>
+                  <div class="filter-combo">
+                    <select class="filter-combo-select"><option>短剧名称</option><option>短剧ID</option></select>
+                    <input type="text" class="filter-combo-input" placeholder="请输入" />
+                  </div>
+                  <div class="filter-combo">
+                    <select class="filter-combo-select"><option>视频名称</option><option>视频ID</option></select>
+                    <input type="text" class="filter-combo-input" placeholder="请输入" />
+                  </div>
+                  <select class="filter-select"><option value="">选择用户/团队</option><option>般若</option></select>
+                  <div class="filter-actions">
+                    <button class="btn btn-info btn-sm">查询</button>
+                    <button class="btn btn-outline btn-sm">重置</button>
+                    <button class="btn btn-primary btn-sm">导出</button>
+                  </div>
+                </div>
+                <div class="wxv-summary">
+                  <span class="wxv-summary-item">盈利 <b class="wxv-num-blue">5415</b></span>
+                  <span class="wxv-summary-item">利润 <b class="wxv-num-red">-2194.6093</b></span>
+                  <span class="wxv-summary-item">曝光 <b class="wxv-num-blue">701 290</b></span>
+                  <span class="wxv-summary-item">订单量 <b class="wxv-num-orange">375.85073</b></span>
+                </div>
+                <div class="table-card">
+                  <div class="table-wrapper">
+                    <table class="data-table wxv-table">
+                      <thead>
+                        <tr>
+                          <th>计划信息</th>
+                          <th>投手</th>
+                          <th>日期</th>
+                          <th>投放短剧</th>
+                          <th>视频号信息</th>
+                          <th>视频信息</th>
+                          <th>曝光</th>
+                          <th>利润</th>
+                          <th>消耗</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><div class="wxv-cell-main">胖爷老丈搭配生蚝工装</div><div class="wxv-cell-sub">179547600_89263</div></td>
+                          <td>般若</td>
+                          <td>2026-12-29</td>
+                          <td><div class="wxv-cell-main">老丈搭配生蚝工装</div><div class="wxv-cell-sub">ID: 56082</div></td>
+                          <td><div class="wxv-cell-main">胖爷短剧</div><div class="wxv-cell-sub">sphXZQwEgzbVDrq</div></td>
+                          <td><div class="wxv-cell-main">car工装切片</div><div class="wxv-cell-sub">export/UXZfgb/AoPDEOzDw7Kzq</div></td>
+                          <td>190</td>
+                          <td class="wxv-num-red">-6.297</td>
+                          <td>10.097</td>
+                        </tr>
+                        <tr>
+                          <td><div class="wxv-cell-main">大盐-12.28</div><div class="wxv-cell-sub">179547600_879443</div></td>
+                          <td>般若</td>
+                          <td>2026-12-29</td>
+                          <td><div class="wxv-cell-main">六年的苦恋顶他，他却右拥</div><div class="wxv-cell-sub">ID: 1015346</div></td>
+                          <td><div class="wxv-cell-main">大盐短剧</div><div class="wxv-cell-sub">sph5HkRqb8q</div></td>
+                          <td><div class="wxv-cell-main">大盐短剧切片A</div><div class="wxv-cell-sub">export/UXZfgb/AoPGGomWYTLpqz</div></td>
+                          <td>1</td>
+                          <td>0</td>
+                          <td>0</td>
+                        </tr>
+                        <tr>
+                          <td><div class="wxv-cell-main">大盐-12.28</div><div class="wxv-cell-sub">179547600_879443</div></td>
+                          <td>般若</td>
+                          <td>2026-12-29</td>
+                          <td><div class="wxv-cell-main">六年的苦恋顶他，他却右拥</div><div class="wxv-cell-sub">ID: 1015346</div></td>
+                          <td><div class="wxv-cell-main">大盐短剧</div><div class="wxv-cell-sub">sph5HkRqb8q</div></td>
+                          <td><div class="wxv-cell-main">大盐短剧切片B</div><div class="wxv-cell-sub">export/UXZfgb/AoPCCbKCPEczt</div></td>
+                          <td>2</td>
+                          <td class="wxv-num-green">0.05225</td>
+                          <td>0</td>
+                        </tr>
+                        <tr>
+                          <td><div class="wxv-cell-main">花花螺蛳-12.28</div><div class="wxv-cell-sub">179547600_878838</div></td>
+                          <td>般若</td>
+                          <td>2026-12-29</td>
+                          <td><div class="wxv-cell-main">美貌娇妻被渣夫抛弃</div><div class="wxv-cell-sub">ID: 9832660</div></td>
+                          <td><div class="wxv-cell-main">花花螺蛳短剧</div><div class="wxv-cell-sub">sphQp8rKx2mN</div></td>
+                          <td><div class="wxv-cell-main">花花螺蛳切片</div><div class="wxv-cell-sub">export/UXZfgb/AoPJ9dLmNqRst</div></td>
+                          <td>2</td>
+                          <td class="wxv-num-green">0.12035</td>
+                          <td>0.025</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="pagination">
+                    <div class="pagination-info">共 70 条　每页 10 条</div>
+                    <div class="pagination-pages">
+                      <button class="page-btn">1</button>
+                      <button class="page-btn">2</button>
+                      <button class="page-btn">3</button>
+                      <button class="page-btn">4</button>
+                      <button class="page-btn">5</button>
+                      <button class="page-btn">6</button>
+                      <button class="page-btn">7</button>
+                      <button class="page-btn">8</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 腾讯-视频号 · 加热号信息（查看加热号详情与进入系统） -->
+          <div id="page-wx-video-heat-info" class="page">
+            <div class="breadcrumb">
+              <a href="#" onclick="showPage('dashboard')">首页</a>
+              <span class="breadcrumb-sep">/</span>
+              <span>腾讯-视频号</span>
+              <span class="breadcrumb-sep">/</span>
+              <span>加热号</span>
+            </div>
+            <div class="wxh-toolbar">
+              <div class="wxh-toolbar-left">
+                <input type="text" class="filter-input" id="wxhAccountSearch" placeholder="账号名称" onkeydown="if(event.key==='Enter')wxhQuery()" />
+                <select class="filter-select" id="wxhUserFilter">
+                  <option value="">绑定用户</option>
+                  <option value="九牛">九牛</option>
+                  <option value="沐初">沐初</option>
+                  <option value="Miss.鱼">Miss.鱼</option>
+                  <option value="小桂">小桂</option>
+                </select>
+                <select class="filter-select" id="wxhStatusFilter">
+                  <option value="">登录状态</option>
+                  <option value="已登录">已登录</option>
+                  <option value="未登录">未登录</option>
+                </select>
+                <select class="filter-select" id="wxhOperatorFilter">
+                  <option value="">登录人</option>
+                  <option value="芯草">芯草</option>
+                  <option value="阿琼">阿琼</option>
+                  <option value="卡兹克">卡兹克</option>
+                  <option value="般若">般若</option>
+                </select>
+                <div class="wxh-date-filter">
+                  <span class="wxh-date-label">登录时间</span>
+                  <input type="date" class="filter-input" id="wxhLoginDateFilter" />
+                </div>
+                <input type="text" class="filter-input" id="wxhRemarkFilter" placeholder="备注" onkeydown="if(event.key==='Enter')wxhQuery()" />
+                <button type="button" class="btn btn-primary btn-sm" onclick="wxhQuery()">查询</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="wxhResetFilter()">重置</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="wxhOpenCreateModal()">新建加热号</button>
+            </div>
+            <div class="wxl-summary">
+              <span class="wxl-chip wxl-chip-blue">总账号 <b id="wxhTotalCount">0</b></span>
+              <span class="wxl-chip wxl-chip-green">已登录 <b id="wxhLoggedCount">0</b></span>
+              <span class="wxl-chip wxl-chip-yellow">未登录 <b id="wxhNotLoggedCount">0</b></span>
+              <span class="wxl-chip wxl-chip-orange">手机余额 <b id="wxhPhoneBalance">0</b></span>
+              <span class="wxl-chip wxl-chip-orange">计划余额 <b id="wxhPlanBalance">0</b></span>
+              <span class="wxl-chip wxl-chip-red">总余额 <b id="wxhTotalBalance">0</b></span>
+            </div>
+            <div class="table-card">
+              <div class="table-wrapper">
+                <table class="data-table wxh-table">
+                  <thead>
+                    <tr>
+                      <th>账号头像</th>
+                      <th>账号名称</th>
+                      <th>绑定用户</th>
+                      <th>登录状态</th>
+                      <th>备注</th>
+                      <th>剩余优惠券</th>
+                      <th>手机余额</th>
+                      <th>计划余额</th>
+                      <th>创建时间</th>
+                      <th>更新时间</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wxhTableBody"></tbody>
+                </table>
+              </div>
+              <div class="pagination">
+                <span class="pagination-info" id="wxhPageInfo">共 0 条</span>
+                <div class="pagination-pages" id="wxhPageBtns"></div>
+              </div>
+            </div>
+
+            <!-- 登录详情抽屉 -->
+            <div id="wxlDetailOverlay" class="drawer-overlay" onclick="wxlCloseDetail()"></div>
+            <div id="wxlDetailDrawer" class="drawer">
+              <div class="drawer-card wxl-detail-card">
+                <div class="drawer-header">
+                  <span id="wxlDetailTitle">登录详情</span>
+                  <button type="button" class="drawer-close" onclick="wxlCloseDetail()">×</button>
+                </div>
+                <div class="drawer-body">
+                  <table class="wxl-detail-table">
+                    <thead>
+                      <tr>
+                        <th>登录人</th>
+                        <th>状态</th>
+                        <th>过期时间</th>
+                        <th>最后登录时间</th>
+                      </tr>
+                    </thead>
+                    <tbody id="wxlDetailBody"></tbody>
+                  </table>
+                  <div id="wxlDetailEmpty" class="wxl-detail-empty">
+                    <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <rect x="8" y="16" width="48" height="36" rx="3" fill="#f0f2f5" stroke="#d9d9d9" stroke-width="2"/>
+                      <path d="M8 24 L32 40 L56 24" stroke="#d9d9d9" stroke-width="2" fill="none"/>
+                    </svg>
+                    <span>暂无数据</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="wxhFormOverlay" class="modal-overlay" onclick="wxhCloseFormModal()"></div>
+            <div id="wxhFormModal" class="modal">
+              <div class="modal-card wxh-form-card">
+                <div class="modal-header">
+                  <span id="wxhFormTitle">新建加热号</span>
+                  <button type="button" class="modal-close" onclick="wxhCloseFormModal()">×</button>
+                </div>
+                <div class="modal-body">
+                  <div class="wxh-form-row" id="wxhFormNameRow">
+                    <label class="wxh-form-label" for="wxhFormName">账号名称 <em>*</em></label>
+                    <input type="text" id="wxhFormName" class="wxh-input" placeholder="请输入加热号名称" maxlength="30" />
+                  </div>
+                  <div class="wxh-form-row">
+                    <label class="wxh-form-label" for="wxhFormPhone">管理员手机号</label>
+                    <input type="text" id="wxhFormPhone" class="wxh-input" maxlength="20" />
+                  </div>
+                  <div class="wxh-form-row">
+                    <label class="wxh-form-label" for="wxhFormWechat">管理员微信号</label>
+                    <input type="text" id="wxhFormWechat" class="wxh-input" maxlength="40" />
+                  </div>
+                  <div class="wxh-form-row">
+                    <span class="wxh-form-label">用户</span>
+                    <div class="wxh-tag-select" id="wxhTagSelect">
+                      <div class="wxh-tags" id="wxhFormUserTags" onclick="wxhToggleTagOptions(event)"></div>
+                      <div class="wxh-tag-options" id="wxhTagOptions"></div>
+                    </div>
+                  </div>
+                  <div class="wxh-form-row">
+                    <label class="wxh-form-label" for="wxhFormRemark">备注</label>
+                    <textarea id="wxhFormRemark" class="wxh-input wxh-textarea" rows="2" maxlength="120"></textarea>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-outline" onclick="wxhCloseFormModal()">取消</button>
+                  <button type="button" class="btn btn-primary" onclick="wxhSubmitForm()">确定</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="wxhRemarkOverlay" class="modal-overlay" onclick="wxhCloseRemarkModal()"></div>
+            <div id="wxhRemarkModal" class="modal">
+              <div class="modal-card wxh-remark-card">
+                <div class="modal-header">
+                  <span id="wxhRemarkTitle">编辑备注</span>
+                  <button type="button" class="modal-close" onclick="wxhCloseRemarkModal()">×</button>
+                </div>
+                <div class="modal-body">
+                  <div class="wxh-form-row">
+                    <label class="wxh-form-label" for="wxhRemarkInput">备注</label>
+                    <textarea id="wxhRemarkInput" class="wxh-input wxh-textarea" rows="3" maxlength="120" placeholder="请输入备注"></textarea>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-outline" onclick="wxhCloseRemarkModal()">取消</button>
+                  <button type="button" class="btn btn-primary" onclick="wxhSaveRemarkModal()">保存</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 腾讯-视频号 · 内容号管理 -->
+          <div id="page-wx-video-content-manage" class="page">
+            <div class="breadcrumb">
+              <a href="#" onclick="showPage('dashboard')">首页</a>
+              <span class="breadcrumb-sep">/</span>
+              <span>腾讯-视频号</span>
+              <span class="breadcrumb-sep">/</span>
+              <span>内容号管理</span>
+            </div>
+            <div class="wxc-toolbar">
+              <div class="wxc-toolbar-left">
+                <select class="filter-select" id="wxcOwnerFilter">
+                  <option value="">选择投手</option>
+                  <option value="沐初">沐初</option>
+                  <option value="般若">般若</option>
+                  <option value="月槐">月槐</option>
+                  <option value="芯草">芯草</option>
+                  <option value="霜明">霜明</option>
+                </select>
+                <input type="text" class="filter-input" id="wxcNameSearch" placeholder="请输入昵称" onkeydown="if(event.key==='Enter')wxcQuery()" />
+                <select class="filter-select" id="wxcTagFilter">
+                  <option value="">选择标签</option>
+                  <option value="端原生IAA">端原生IAA</option>
+                  <option value="官方小程序IAA">官方小程序IAA</option>
+                  <option value="端剧集加热账号">端剧集加热账号</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" onclick="wxcQuery()">查询</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="wxcBindUsers()">绑定用户</button>
+                <button type="button" class="btn btn-outline btn-sm" id="wxcBatchTagBtn" disabled onclick="wxcBatchSetTag()">批量设置标签</button>
+              </div>
+              <div class="wxc-toolbar-right">
+                <button type="button" class="btn btn-outline btn-sm" onclick="wxcToast('标签管理（原型演示）')">标签管理</button>
+                <button type="button" class="btn btn-outline btn-sm wxc-btn-soft" onclick="wxcToast('设置充值利率（原型演示）')">设置充值利率</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="wxcToast('修改自然流利率（原型演示）')">修改自然流利率</button>
+              </div>
+            </div>
+            <div class="table-card">
+              <div class="table-wrapper">
+                <table class="data-table wxc-table">
+                  <thead>
+                    <tr>
+                      <th class="wxc-check-col"><input type="checkbox" id="wxcCheckAll" onchange="wxcToggleAll(this.checked)" /></th>
+                      <th>内容号头像</th>
+                      <th>昵称</th>
+                      <th>绑定人</th>
+                      <th>代理ID</th>
+                      <th>内容号标签</th>
+                      <th>自然流利率</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wxcTableBody"></tbody>
+                </table>
+              </div>
+              <div class="pagination">
+                <span class="pagination-info" id="wxcPageInfo">共 0 项</span>
+                <div class="pagination-pages" id="wxcPageBtns"></div>
+                <select class="filter-select wxc-page-size" id="wxcPageSize" onchange="wxcChangePageSize()">
+                  <option value="15">15 条/页</option>
+                  <option value="30">30 条/页</option>
+                  <option value="50">50 条/页</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 腾讯-视频号 · 官方小程序 -->
+          <div id="page-wx-video-miniapp" class="page">
+            <div class="breadcrumb">
+              <a href="#" onclick="showPage('dashboard')">首页</a>
+              <span class="breadcrumb-sep">/</span>
+              <span>腾讯-视频号</span>
+              <span class="breadcrumb-sep">/</span>
+              <span>官方小程序</span>
+            </div>
+            <div class="wxm-toolbar">
+              <div class="wxm-toolbar-left">
+                <input type="text" class="filter-input" id="wxmAppIdSearch" placeholder="小程序id" onkeydown="if(event.key==='Enter')wxmQuery()" />
+                <button type="button" class="btn btn-primary btn-sm" onclick="wxmQuery()">查询</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="wxmOpenCreateModal()">新增小程序</button>
+            </div>
+            <div class="table-card">
+              <div class="table-wrapper">
+                <table class="data-table wxm-table">
+                  <thead>
+                    <tr>
+                      <th>小程序名称</th>
+                      <th>小程序id</th>
+                      <th>小程序密钥</th>
+                      <th>关联人</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wxmTableBody"></tbody>
+                </table>
+              </div>
+              <div class="pagination">
+                <span class="pagination-info" id="wxmPageInfo">共 0 项</span>
+                <div class="pagination-pages" id="wxmPageBtns"></div>
+              </div>
+            </div>
+
+            <div id="wxmFormOverlay" class="modal-overlay" onclick="wxmCloseFormModal()"></div>
+            <div id="wxmFormModal" class="modal">
+              <div class="modal-card wxm-form-card">
+                <div class="modal-header">
+                  <span id="wxmFormTitle">新增小程序</span>
+                  <button type="button" class="modal-close" onclick="wxmCloseFormModal()">×</button>
+                </div>
+                <div class="modal-body">
+                  <div class="wxm-form-row">
+                    <label class="wxm-form-label" for="wxmFormName"><em>*</em> 小程序名称：</label>
+                    <input type="text" id="wxmFormName" class="wxm-input" placeholder="请输入" maxlength="30" />
+                  </div>
+                  <div class="wxm-form-row">
+                    <label class="wxm-form-label" for="wxmFormAppId"><em>*</em> 小程序id：</label>
+                    <input type="text" id="wxmFormAppId" class="wxm-input" placeholder="请输入" maxlength="40" />
+                  </div>
+                  <div class="wxm-form-row">
+                    <label class="wxm-form-label" for="wxmFormSecret"><em>*</em> 小程序密钥：</label>
+                    <input type="text" id="wxmFormSecret" class="wxm-input" placeholder="请输入" maxlength="64" />
+                  </div>
+                  <div class="wxm-form-row">
+                    <label class="wxm-form-label" for="wxmFormOwner"><em>*</em> 关联人：</label>
+                    <select class="wxm-input" id="wxmFormOwner">
+                      <option value="">请选择关联人</option>
+                      <option value="沐初">沐初</option>
+                      <option value="般若">般若</option>
+                      <option value="月槐">月槐</option>
+                      <option value="芯草">芯草</option>
+                      <option value="霜明">霜明</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-outline" onclick="wxmCloseFormModal()">取消</button>
+                  <button type="button" class="btn btn-primary" onclick="wxmSubmitForm()">保存</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 腾讯-视频号 · 平台账号 -->
+          <div id="page-wx-video-account" class="page">
+            <div class="breadcrumb">
+              <a href="#" onclick="showPage('dashboard')">首页</a>
+              <span class="breadcrumb-sep">/</span>
+              <span>腾讯-视频号</span>
+              <span class="breadcrumb-sep">/</span>
+              <span>平台账号</span>
+            </div>
+            <div class="wxa-toolbar">
+              <div class="wxa-toolbar-left">
+                <select class="filter-select" id="wxaPlatformFilter">
+                  <option value="">选择平台</option>
+                  <option value="麦芽">麦芽</option>
+                  <option value="番茄">番茄</option>
+                  <option value="点众">点众</option>
+                  <option value="九州">九州</option>
+                </select>
+                <input type="text" class="filter-input" id="wxaNameSearch" placeholder="用户名" onkeydown="if(event.key==='Enter')wxaQuery()" />
+                <button type="button" class="btn btn-primary btn-sm" onclick="wxaQuery()">查询</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="wxaResetFilter()">重置</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="wxaOpenCreateModal()">＋ 新增账号</button>
+            </div>
+            <div class="table-card">
+              <div class="table-wrapper">
+                <table class="data-table wxa-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>用户名</th>
+                      <th>平台</th>
+                      <th>状态</th>
+                      <th>创建时间</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wxaTableBody"></tbody>
+                </table>
+              </div>
+              <div class="pagination">
+                <span class="pagination-info" id="wxaPageInfo">共 0 项</span>
+                <div class="pagination-pages" id="wxaPageBtns"></div>
+              </div>
+            </div>
+
+            <div id="wxaFormOverlay" class="modal-overlay" onclick="wxaCloseFormModal()"></div>
+            <div id="wxaFormModal" class="modal">
+              <div class="modal-card wxa-form-card">
+                <div class="modal-header">
+                  <span id="wxaFormTitle">新增账号</span>
+                  <button type="button" class="modal-close" onclick="wxaCloseFormModal()">×</button>
+                </div>
+                <div class="modal-body">
+                  <div class="wxa-form-row">
+                    <label class="wxa-form-label" for="wxaFormPlatform"><em>*</em> 平台：</label>
+                    <select class="wxa-input" id="wxaFormPlatform">
+                      <option value="麦芽">麦芽</option>
+                      <option value="番茄">番茄</option>
+                      <option value="点众">点众</option>
+                      <option value="九州">九州</option>
+                    </select>
+                  </div>
+                  <div class="wxa-form-row">
+                    <label class="wxa-form-label" for="wxaFormUsername"><em>*</em> 用户名：</label>
+                    <div class="wxa-input-wrap">
+                      <input type="text" class="wxa-input" id="wxaFormUsername" placeholder="请输入" maxlength="50" oninput="wxaSyncCount('wxaFormUsername', 'wxaCountUser', 50)" />
+                      <span class="wxa-count" id="wxaCountUser">0/50</span>
+                    </div>
+                  </div>
+                  <div class="wxa-form-row">
+                    <label class="wxa-form-label" for="wxaFormPassword"><em>*</em> 密码：</label>
+                    <div class="wxa-input-wrap">
+                      <input type="password" class="wxa-input wxa-input-pwd" id="wxaFormPassword" placeholder="请输入" maxlength="50" oninput="wxaSyncCount('wxaFormPassword', 'wxaCountPwd', 50)" />
+                      <span class="wxa-count" id="wxaCountPwd">0/50</span>
+                      <button type="button" class="wxa-eye" id="wxaPwdEye" onclick="wxaTogglePwd()" title="显示/隐藏密码">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.5 8C3 4.5 5.5 3 8 3s5 1.5 6.5 5C13 11.5 10.5 13 8 13S3 11.5 1.5 8Z" stroke="#999" stroke-width="1.2"/><circle cx="8" cy="8" r="2" stroke="#999" stroke-width="1.2"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="wxa-form-row">
+                    <label class="wxa-form-label" for="wxaFormApiKey"><em>*</em> api密匙：</label>
+                    <div class="wxa-input-wrap">
+                      <input type="text" class="wxa-input" id="wxaFormApiKey" placeholder="请输入" maxlength="300" oninput="wxaSyncCount('wxaFormApiKey', 'wxaCountApi', 300)" />
+                      <span class="wxa-count" id="wxaCountApi">0/300</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-outline" onclick="wxaCloseFormModal()">取消</button>
+                  <button type="button" class="btn btn-primary" onclick="wxaSubmitForm()">确定</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -11200,6 +11778,9 @@
               .am-restrict-tag { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; vertical-align: middle; padding: 2px 8px; border-radius: 4px; font-size: 12px; line-height: 18px; white-space: nowrap; }
               .am-restrict-tag.normal { background: color-mix(in srgb, var(--color-success) 10%, #fff); color: var(--color-success); }
               .am-restrict-tag.limited { background: color-mix(in srgb, var(--color-error) 10%, #fff); color: var(--color-error); }
+              .am-sync-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-left: 4px; vertical-align: middle; padding: 0; border: none; border-radius: 4px; background: transparent; color: var(--color-text-tertiary); cursor: pointer; }
+              .am-sync-icon-btn:hover { color: var(--color-info); background: var(--color-info-bg); }
+              .am-sync-icon-btn:disabled { opacity: 0.5; cursor: not-allowed; }
               .am-info-icon { font-style: normal; color: var(--color-info); font-size: 13px; margin-left: 2px; }
               .am-text-danger { color: var(--color-error); }
               .am-batch-link { border: none; background: none; padding: 2px 6px; font-size: 13px; color: #bfbfbf; cursor: not-allowed; }
@@ -12176,6 +12757,11 @@
                     <option value="active">活跃账户</option>
                     <option value="idle">闲置账户</option>
                   </select>
+                  <select class="filter-select" id="am-acc-sync-filter">
+                    <option value="">同步巨量账户状态</option>
+                    <option value="on">开启</option>
+                    <option value="off">关闭</option>
+                  </select>
                   <div class="filter-actions">
                     <button class="btn btn-info btn-sm" onclick="amAccQuery()">查询</button>
                     <button class="btn btn-outline btn-sm" onclick="amResetFilters(this);amAccFilterRestrict();return false;">重置</button>
@@ -12188,6 +12774,7 @@
 
               <div class="filter-status-bar">
                 <span>已选 <b id="am-acc-selected">0</b> 个</span>
+                <button class="am-batch-link" disabled onclick="amAccBatchSyncSwitch();return false;">同步账户状态开关</button>
                 <button class="am-batch-link" disabled onclick="amAccRefreshStatus();return false;">刷新账户状态</button>
                 <button class="am-batch-link" disabled onclick="amAccBatch('修改账户日预算')">修改账户日预算</button>
                 <button class="am-batch-link" disabled onclick="amAccBatch('同步主体')">同步主体</button>
@@ -12207,6 +12794,7 @@
                     <thead>
                       <tr>
                         <th class="checkbox-col"><input type="checkbox" onclick="amToggleAll(this,'am-acc-cb',amAccUpdateSelected)" /></th>
+                        <th>同步巨量账户状态<button type="button" class="am-sync-icon-btn am-sync-task-btn" title="同步飞书账户列表" aria-label="同步飞书账户列表" onclick="amAccRunSyncTask();return false;"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v2.8h-2.8"/></svg></button></th>
                         <th>账户</th>
                         <th>所属应用</th>
                         <th>所属三级组织</th>
@@ -12222,7 +12810,8 @@
                     <tbody>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><span class="am-restrict-tag limited" title="原始状态：闲置账户（STATUS_LIMIT）｜最后同步：2026-12-22 02:00">⊘ 闲置</span> 账户001</span><span class="am-cb-sub red">6600000000000001</span></td>
+                        <td><label class="toggle-switch am-acc-sync-sw" title="同步巨量账户状态"><input type="checkbox" data-acc-id="6600000000000001" checked onchange="amAccSyncToggle(this)" /><span class="toggle-slider"></span></label></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag limited" title="原始 is_active：非活跃（闲置账户）｜最后同步：2026-12-22 02:00">⊘ 闲置</span> 账户001</span><span class="am-cb-sub red">6600000000000001</span></td>
                         <td><span class="am-cb-main">广告主应用001</span><span class="am-cb-sub">APPID:8800010000001</span></td>
                         <td><span class="am-cb-main">组织-三级A</span><span class="am-cb-sub red">ID: 5500000000000001</span></td>
                         <td></td>
@@ -12235,7 +12824,8 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><span class="am-restrict-tag limited" title="原始状态：闲置账户（STATUS_LIMIT）｜最后同步：2026-12-22 02:00">⊘ 闲置</span> 账户002</span><span class="am-cb-sub red">6600000000000002</span></td>
+                        <td><label class="toggle-switch am-acc-sync-sw" title="同步巨量账户状态"><input type="checkbox" data-acc-id="6600000000000002" checked onchange="amAccSyncToggle(this)" /><span class="toggle-slider"></span></label></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag limited" title="原始 is_active：非活跃（闲置账户）｜最后同步：2026-12-22 02:00">⊘ 闲置</span> 账户002</span><span class="am-cb-sub red">6600000000000002</span></td>
                         <td><span class="am-cb-main">广告主应用001</span><span class="am-cb-sub">APPID:8800010000001</span></td>
                         <td><span class="am-cb-main">组织-三级A</span><span class="am-cb-sub red">ID: 5500000000000001</span></td>
                         <td></td>
@@ -12248,7 +12838,8 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><span class="am-restrict-tag limited" title="原始状态：闲置账户（STATUS_LIMIT）｜最后同步：2026-12-22 02:00">⊘ 闲置</span> 账户003</span><span class="am-cb-sub red">6600000000000003</span></td>
+                        <td><label class="toggle-switch am-acc-sync-sw" title="同步巨量账户状态"><input type="checkbox" data-acc-id="6600000000000003" onchange="amAccSyncToggle(this)" /><span class="toggle-slider"></span></label></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag limited" title="原始 is_active：非活跃（闲置账户）｜最后同步：2026-12-22 02:00">⊘ 闲置</span> 账户003</span><span class="am-cb-sub red">6600000000000003</span></td>
                         <td><span class="am-cb-main">广告主应用001</span><span class="am-cb-sub">APPID:8800010000001</span></td>
                         <td><span class="am-cb-main">组织-三级A</span><span class="am-cb-sub red">ID: 5500000000000001</span></td>
                         <td></td>
@@ -12261,7 +12852,8 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><span class="am-restrict-tag limited" title="原始状态：闲置账户（STATUS_LIMIT）｜最后同步：2026-12-22 02:00">⊘ 闲置</span> 账户004</span><span class="am-cb-sub red">6600000000000004</span></td>
+                        <td><label class="toggle-switch am-acc-sync-sw" title="同步巨量账户状态"><input type="checkbox" data-acc-id="6600000000000004" onchange="amAccSyncToggle(this)" /><span class="toggle-slider"></span></label></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag limited" title="原始 is_active：非活跃（闲置账户）｜最后同步：2026-12-22 02:00">⊘ 闲置</span> 账户004</span><span class="am-cb-sub red">6600000000000004</span></td>
                         <td><span class="am-cb-main">广告主应用001</span><span class="am-cb-sub">APPID:8800010000001</span></td>
                         <td><span class="am-cb-main">组织-三级A</span><span class="am-cb-sub red">ID: 5500000000000001</span></td>
                         <td></td>
@@ -12274,7 +12866,8 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始状态：活跃账户（STATUS_ENABLE）｜最后同步：2026-12-22 02:00">● 活跃</span> 账户005</span><span class="am-cb-sub red">6600000000000005</span></td>
+                        <td><label class="toggle-switch am-acc-sync-sw" title="同步巨量账户状态"><input type="checkbox" data-acc-id="6600000000000005" checked onchange="amAccSyncToggle(this)" /><span class="toggle-slider"></span></label></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始 is_active：活跃（活跃账户）｜最后同步：2026-12-22 02:00">● 活跃</span> 账户005</span><span class="am-cb-sub red">6600000000000005</span></td>
                         <td><span class="am-cb-main">广告主应用002</span><span class="am-cb-sub">APPID:8800010000002</span></td>
                         <td><span class="am-cb-main">组织-三级B</span><span class="am-cb-sub red">ID: 5500000000000002</span></td>
                         <td>示例文化传媒有限公司一分公司</td>
@@ -12287,7 +12880,8 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始状态：活跃账户（STATUS_ENABLE）｜最后同步：2026-12-22 02:00">● 活跃</span> 账户006</span><span class="am-cb-sub red">6600000000000006</span></td>
+                        <td><label class="toggle-switch am-acc-sync-sw" title="同步巨量账户状态"><input type="checkbox" data-acc-id="6600000000000006" checked onchange="amAccSyncToggle(this)" /><span class="toggle-slider"></span></label></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始 is_active：活跃（活跃账户）｜最后同步：2026-12-22 02:00">● 活跃</span> 账户006</span><span class="am-cb-sub red">6600000000000006</span></td>
                         <td><span class="am-cb-main">广告主应用002</span><span class="am-cb-sub">APPID:8800010000002</span></td>
                         <td><span class="am-cb-main">组织-三级B</span><span class="am-cb-sub red">ID: 5500000000000002</span></td>
                         <td>示例文化传媒有限公司一分公司</td>
@@ -12300,7 +12894,8 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始状态：活跃账户（STATUS_ENABLE）｜最后同步：2026-12-22 02:00">● 活跃</span> 账户007</span><span class="am-cb-sub red">6600000000000007</span></td>
+                        <td><label class="toggle-switch am-acc-sync-sw" title="同步巨量账户状态"><input type="checkbox" data-acc-id="6600000000000007" onchange="amAccSyncToggle(this)" /><span class="toggle-slider"></span></label></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始 is_active：活跃（活跃账户）｜最后同步：2026-12-22 02:00">● 活跃</span> 账户007</span><span class="am-cb-sub red">6600000000000007</span></td>
                         <td><span class="am-cb-main">广告主应用003</span><span class="am-cb-sub">APPID:8800010000003</span></td>
                         <td><span class="am-cb-main">组织-三级B</span><span class="am-cb-sub red">ID: 5500000000000002</span></td>
                         <td>示例文化传媒有限公司二分公司</td>
@@ -12313,7 +12908,8 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始状态：活跃账户（STATUS_ENABLE）｜最后同步：2026-12-22 02:00">● 活跃</span> 账户008</span><span class="am-cb-sub red">6600000000000008</span></td>
+                        <td><label class="toggle-switch am-acc-sync-sw" title="同步巨量账户状态"><input type="checkbox" data-acc-id="6600000000000008" onchange="amAccSyncToggle(this)" /><span class="toggle-slider"></span></label></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始 is_active：活跃（活跃账户）｜最后同步：2026-12-22 02:00">● 活跃</span> 账户008</span><span class="am-cb-sub red">6600000000000008</span></td>
                         <td><span class="am-cb-main">广告主应用003</span><span class="am-cb-sub">APPID:8800010000003</span></td>
                         <td><span class="am-cb-main">组织-三级B</span><span class="am-cb-sub red">ID: 5500000000000002</span></td>
                         <td>示例文化传媒有限公司二分公司</td>
@@ -12326,7 +12922,8 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始状态：活跃账户（STATUS_ENABLE）｜最后同步：2026-12-22 02:00">● 活跃</span> 账户009</span><span class="am-cb-sub red">6600000000000009</span></td>
+                        <td><label class="toggle-switch am-acc-sync-sw" title="同步巨量账户状态"><input type="checkbox" data-acc-id="6600000000000009" onchange="amAccSyncToggle(this)" /><span class="toggle-slider"></span></label></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始 is_active：活跃（活跃账户）｜最后同步：2026-12-22 02:00">● 活跃</span> 账户009</span><span class="am-cb-sub red">6600000000000009</span></td>
                         <td><span class="am-cb-main">广告主应用003</span><span class="am-cb-sub">APPID:8800010000003</span></td>
                         <td><span class="am-cb-main">组织-三级B</span><span class="am-cb-sub red">ID: 5500000000000002</span></td>
                         <td>示例文化传媒有限公司二分公司</td>
@@ -12339,7 +12936,8 @@
                       </tr>
                       <tr>
                         <td class="checkbox-col"><input type="checkbox" class="am-acc-cb" onclick="amAccUpdateSelected()" /></td>
-                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始状态：活跃账户（STATUS_ENABLE）｜最后同步：2026-12-22 02:00">● 活跃</span> 账户010</span><span class="am-cb-sub red">6600000000000010</span></td>
+                        <td><label class="toggle-switch am-acc-sync-sw" title="同步巨量账户状态"><input type="checkbox" data-acc-id="6600000000000010" onchange="amAccSyncToggle(this)" /><span class="toggle-slider"></span></label></td>
+                        <td><span class="am-cb-main"><span class="am-restrict-tag normal" title="原始 is_active：活跃（活跃账户）｜最后同步：2026-12-22 02:00">● 活跃</span> 账户010</span><span class="am-cb-sub red">6600000000000010</span></td>
                         <td><span class="am-cb-main">广告主应用003</span><span class="am-cb-sub">APPID:8800010000003</span></td>
                         <td><span class="am-cb-main">组织-三级B</span><span class="am-cb-sub red">ID: 5500000000000002</span></td>
                         <td>示例文化传媒有限公司二分公司</td>
@@ -12370,6 +12968,27 @@
                   <span>跳至</span>
                   <input type="text" class="jump-input" value="1" />
                   <span>页</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 批量设置同步开关 -->
+            <div id="am-acc-sync-batch-overlay" class="modal-overlay" onclick="amClose('am-acc-sync-batch')"></div>
+            <div id="am-acc-sync-batch" class="modal">
+              <div class="modal-card" style="width: min(440px, calc(100vw - 40px));">
+                <div class="modal-header">
+                  <span>批量设置同步巨量账户状态</span>
+                  <button class="modal-close" onclick="amClose('am-acc-sync-batch')">×</button>
+                </div>
+                <div class="modal-body">
+                  <div class="form-item">
+                    <label class="form-label">将已勾选的 <b id="am-acc-sync-batch-count">0</b> 个账户的「同步巨量账户状态」设置为：</label>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn btn-outline" onclick="amClose('am-acc-sync-batch')">取消</button>
+                  <button class="btn btn-outline" onclick="amAccBatchSyncSwitchSave(false);return false;">关闭</button>
+                  <button class="btn btn-primary" onclick="amAccBatchSyncSwitchSave(true);return false;">开启</button>
                 </div>
               </div>
             </div>
@@ -13037,20 +13656,79 @@
             }
 
             /* 账户 */
+            /* 原型演示：飞书表格《巨量-**部门保留账户统计》B列账户ID白名单，真实环境应读取飞书表格 */
+            var AM_ACC_FEISHU_IDS = ['6600000000000001', '6600000000000002', '6600000000000003', '6600000000000005'];
+            function amAccSyncPermitted() { return true; } /* 原型默认具备权限，接入角色权限配置后由后端校验 */
+            function amAccSyncNow() {
+              var d = new Date();
+              var pad = function (v) { return v < 10 ? '0' + v : '' + v; };
+              return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+            }
             function amAccUpdateSelected() {
               var n = document.querySelectorAll('#page-ocean-account .am-acc-cb:checked').length;
               document.getElementById('am-acc-selected').textContent = n;
-              document.querySelectorAll('#page-ocean-account .am-batch-link').forEach(function (b) { b.disabled = n === 0; });
+              document.querySelectorAll('#page-ocean-account .am-batch-link').forEach(function (b) {
+                b.disabled = n === 0 && !b.classList.contains('am-sync-task-btn');
+              });
             }
             function amAccFilterRestrict() {
               var sel = document.getElementById('am-acc-restrict-filter');
-              if (!sel) return;
-              var val = sel.value;
+              var syncSel = document.getElementById('am-acc-sync-filter');
+              var val = sel ? sel.value : '';
+              var syncVal = syncSel ? syncSel.value : '';
               document.querySelectorAll('#page-ocean-account tbody tr').forEach(function (tr) {
                 var tag = tr.querySelector('.am-restrict-tag');
                 var state = tag ? (tag.classList.contains('limited') ? 'idle' : 'active') : '';
-                tr.style.display = (!val || state === val) ? '' : 'none';
+                var sw = tr.querySelector('.am-acc-sync-sw input');
+                var syncState = sw ? (sw.checked ? 'on' : 'off') : '';
+                var okState = !val || state === val;
+                var okSync = !syncVal || syncState === syncVal;
+                tr.style.display = (okState && okSync) ? '' : 'none';
               });
+            }
+            function amAccSyncToggle(el) {
+              if (!amAccSyncPermitted()) { el.checked = !el.checked; amToast('无权限'); return; }
+              amAccFilterRestrict();
+            }
+            function amAccBatchSyncSwitch() {
+              if (!amAccSyncPermitted()) { amToast('无权限'); return; }
+              var n = document.querySelectorAll('#page-ocean-account .am-acc-cb:checked').length;
+              if (!n) { amToast('请先选择账户'); return; }
+              document.getElementById('am-acc-sync-batch-count').textContent = n;
+              amOpen('am-acc-sync-batch');
+            }
+            function amAccBatchSyncSwitchSave(on) {
+              var rows = Array.prototype.slice.call(document.querySelectorAll('#page-ocean-account .am-acc-cb:checked')).map(function (cb) { return cb.closest('tr'); });
+              rows.forEach(function (tr) {
+                var sw = tr.querySelector('.am-acc-sync-sw input');
+                if (sw) sw.checked = on;
+              });
+              amClose('am-acc-sync-batch');
+              amAccFilterRestrict();
+              amToast('已' + (on ? '开启' : '关闭') + ' ' + rows.length + ' 个账户的同步巨量账户状态');
+            }
+            function amAccRunSyncTask() {
+              if (!amAccSyncPermitted()) { amToast('无权限'); return; }
+              var btn = document.querySelector('#page-ocean-account .am-sync-task-btn');
+              if (btn) btn.disabled = true;
+              var ts = amAccSyncNow();
+              var matched = 0, updated = 0;
+              document.querySelectorAll('#page-ocean-account tbody tr').forEach(function (tr) {
+                var sw = tr.querySelector('.am-acc-sync-sw input');
+                if (!sw) return;
+                if (AM_ACC_FEISHU_IDS.indexOf(sw.getAttribute('data-acc-id')) >= 0) {
+                  matched++;
+                  if (!sw.checked) { sw.checked = true; updated++; }
+                  var tag = tr.querySelector('.am-restrict-tag');
+                  if (tag) {
+                    var label = tag.classList.contains('limited') ? '非活跃（闲置账户）' : '活跃（活跃账户）';
+                    tag.setAttribute('title', '原始 is_active：' + label + '｜最后同步：' + ts);
+                  }
+                }
+              });
+              amAccFilterRestrict();
+              setTimeout(function () { if (btn) btn.disabled = false; }, 300);
+              amToast('同步完成：飞书表格匹配 ' + matched + ' 个账户，开关置开启 ' + updated + ' 个，状态已更新');
             }
             function amAccQuery() {
               amAccFilterRestrict();
@@ -13060,14 +13738,12 @@
               var rows = Array.prototype.slice.call(document.querySelectorAll('#page-ocean-account .am-acc-cb:checked')).map(function (cb) { return cb.closest('tr'); });
               if (!rows.length) { amToast('请先选择账户'); return; }
               document.querySelectorAll('#page-ocean-account .am-batch-link').forEach(function (b) { b.disabled = true; });
-              var now = new Date();
-              var pad = function (v) { return v < 10 ? '0' + v : '' + v; };
-              var ts = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+              var ts = amAccSyncNow();
               rows.forEach(function (tr) {
                 var tag = tr.querySelector('.am-restrict-tag');
                 if (tag) {
-                  var state = tag.classList.contains('limited') ? '闲置账户（STATUS_LIMIT）' : '活跃账户（STATUS_ENABLE）';
-                  tag.setAttribute('title', '原始状态：' + state + '｜最后同步：' + ts);
+                  var state = tag.classList.contains('limited') ? '非活跃（闲置账户）' : '活跃（活跃账户）';
+                  tag.setAttribute('title', '原始 is_active：' + state + '｜最后同步：' + ts);
                 }
               });
               setTimeout(function () { amAccUpdateSelected(); }, 300);
@@ -22239,6 +22915,986 @@
         overflow-wrap: anywhere;
       }
     </style>
+
+  <script>
+    /* ===== 腾讯-视频号 · 加热号信息：详情、新建与编辑 ===== */
+    (function () {
+      var accounts = [
+        { name: '阿正爱短剧', avatar: '🐸', phone: '13800138001', wechat: 'azheng_duanju', users: ['九牛', 'Miss.鱼', '小桂'], remark: '', balance: '0', coupon: '0', created: '2026-11-11 14:50:02', updated: '2026-12-29 09:28:28', phoneBalance: '0', planBalance: '0', status: '未登录', operator: '', lastLogin: '2026-08-10 11:35:12', operators: [] },
+        { name: '锤姐短剧1号', avatar: '🐔', phone: '13800138002', wechat: 'chuijie01', users: ['九牛'], remark: '', balance: '120.50', coupon: '2', created: '2026-10-08 10:12:33', updated: '2026-12-28 18:05:11', phoneBalance: '0', planBalance: '0', status: '未登录', operator: '', lastLogin: '2026-09-26 11:18:29', operators: [] },
+        { name: '阿正爱短剧', avatar: '🐸', phone: '13800138003', wechat: 'azheng_self', users: ['小桂'], remark: '自营加热号', balance: '300.00', coupon: '5', created: '2026-11-20 09:30:00', updated: '2026-12-29 11:02:14', phoneBalance: '0', planBalance: '0', status: '未登录', operator: '', lastLogin: '2026-12-25 17:53:40', operators: [] },
+        { name: '好彩婆588', avatar: '😊', phone: '13800138004', wechat: 'haocaipo588', users: ['Miss.鱼'], remark: '', balance: '58.20', coupon: '1', created: '2026-09-15 16:40:12', updated: '2026-12-27 20:11:09', phoneBalance: '0', planBalance: '0', status: '未登录', operator: '', lastLogin: '2026-12-25 17:55:45', operators: [] },
+        { name: 'VIVI刷剧', avatar: '👧', phone: '13800138005', wechat: 'vivi_shuaju', users: ['九牛', '沐初'], remark: '', balance: '0', coupon: '0', created: '2026-10-21 11:08:45', updated: '2026-12-26 14:33:51', phoneBalance: '0', planBalance: '0', status: '未登录', operator: '', lastLogin: '2026-12-25 17:57:29', operators: [] },
+        { name: '质感短剧', avatar: '🎬', phone: '13800138006', wechat: 'zhigan_duanju', users: ['小桂'], remark: '', balance: '210.00', coupon: '3', created: '2026-08-30 09:22:10', updated: '2026-12-29 08:45:02', phoneBalance: '0', planBalance: '0', status: '未登录', operator: '', lastLogin: '2026-12-25 18:15:52', operators: [] },
+        { name: '恒姐爱短剧', avatar: '👩', phone: '13800138007', wechat: 'hengjie_dj', users: ['Miss.鱼'], remark: '', balance: '35.60', coupon: '0', created: '2026-11-02 13:55:27', updated: '2026-12-28 22:10:36', phoneBalance: '0', planBalance: '0', status: '未登录', operator: '', lastLogin: '2026-12-27 14:41:59', operators: [] },
+        { name: '笨蛋爱短剧', avatar: '🙈', phone: '13800138008', wechat: 'bendan_dj', users: ['九牛'], remark: '', balance: '0', coupon: '1', created: '2026-11-18 15:19:04', updated: '2026-12-25 17:42:18', phoneBalance: '0', planBalance: '-2261.85', status: '已登录', operator: '芯草', lastLogin: '2026-12-24 16:35:38', operators: [{ name: '芯草', status: '已登录', expire: '2026-12-29 23:59:59', lastLogin: '2026-12-24 16:35:38' }] },
+        { name: '牛牛天天看到', avatar: '🐮', phone: '13800138009', wechat: 'niuniu_kanju', users: ['小桂'], remark: '', balance: '86.00', coupon: '2', created: '2026-10-11 08:41:39', updated: '2026-12-28 10:20:45', phoneBalance: '0', planBalance: '-1345.65', status: '已登录', operator: '阿琼', lastLogin: '2026-12-25 10:48:47', operators: [{ name: '阿琼', status: '已登录', expire: '2026-12-30 23:59:59', lastLogin: '2026-12-25 10:48:47' }] },
+        { name: '月姐追剧', avatar: '🌙', phone: '13800138010', wechat: 'yuejie_zhui', users: ['Miss.鱼', '九牛'], remark: '', balance: '0', coupon: '0', created: '2026-12-01 10:05:51', updated: '2026-12-29 09:12:33', phoneBalance: '0', planBalance: '-552.17', status: '已登录', operator: '卡兹克', lastLogin: '2026-12-26 20:03:29', operators: [{ name: '卡兹克', status: '已登录', expire: '2026-12-28 23:59:59', lastLogin: '2026-12-26 20:03:29' }] },
+        { name: '启哲爱短剧', avatar: '🎭', phone: '13800138011', wechat: 'qizhe_dj', users: ['小桂'], remark: '', balance: '45.30', coupon: '1', created: '2026-11-25 18:28:16', updated: '2026-12-27 16:50:22', phoneBalance: '0', planBalance: '-399.21', status: '已登录', operator: '般若', lastLogin: '2026-12-27 14:18:00', operators: [{ name: '般若', status: '已登录', expire: '2026-12-29 23:59:59', lastLogin: '2026-12-27 14:18:00' }] }
+      ];
+      var currentIndex = 0;
+      var formMode = 'create';
+      var userOptions = ['九牛', '沐初', 'Miss.鱼', '小桂'];
+      var selectedUsers = [];
+      var tagOptionsOpen = false;
+
+      function setText(id, value) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function nowText() {
+        var d = new Date();
+        function pad(n) { return n < 10 ? '0' + n : String(n); }
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+          ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      }
+
+      var pageSize = 10;
+      var currentPage = 1;
+      var filters = { name: '', user: '', operator: '', status: '', remark: '', loginDate: '' };
+
+      function getFilteredIndexes() {
+        var nameKw = filters.name.toLowerCase();
+        var remarkKw = filters.remark.toLowerCase();
+        return accounts.map(function (acc, i) { return i; }).filter(function (i) {
+          var acc = accounts[i];
+          if (nameKw && acc.name.toLowerCase().indexOf(nameKw) < 0) return false;
+          if (filters.user && acc.users.indexOf(filters.user) < 0) return false;
+          if (filters.operator && acc.operator !== filters.operator) return false;
+          if (filters.status && acc.status !== filters.status) return false;
+          if (remarkKw && (acc.remark || '').toLowerCase().indexOf(remarkKw) < 0) return false;
+          if (filters.loginDate && (acc.lastLogin || '').slice(0, 10) !== filters.loginDate) return false;
+          return true;
+        });
+      }
+
+      function fmtMoney(n) {
+        var num = Number(n) || 0;
+        var fixed = num.toFixed(2);
+        var sign = fixed.indexOf('-') === 0 ? '-' : '';
+        fixed = fixed.replace('-', '');
+        var parts = fixed.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return sign + parts.join('.');
+      }
+
+      function renderWxhSummary(list) {
+        var logged = list.filter(function (i) { return accounts[i].status === '已登录'; }).length;
+        var phoneSum = 0, planSum = 0;
+        list.forEach(function (i) {
+          phoneSum += Number(accounts[i].phoneBalance) || 0;
+          planSum += Number(accounts[i].planBalance) || 0;
+        });
+        setText('wxhTotalCount', String(list.length));
+        setText('wxhLoggedCount', String(logged));
+        setText('wxhNotLoggedCount', String(list.length - logged));
+        setText('wxhPhoneBalance', fmtMoney(phoneSum));
+        setText('wxhPlanBalance', fmtMoney(planSum));
+        setText('wxhTotalBalance', fmtMoney(phoneSum + planSum));
+      }
+
+      function renderPagination(totalPages) {
+        var box = document.getElementById('wxhPageBtns');
+        if (!box) return;
+        var html = '<button type="button" class="page-btn" ' + (currentPage <= 1 ? 'disabled' : '') + ' onclick="wxhGoPage(' + (currentPage - 1) + ')">‹</button>';
+        for (var p = 1; p <= totalPages; p++) {
+          html += '<button type="button" class="page-btn' + (p === currentPage ? ' active' : '') + '" onclick="wxhGoPage(' + p + ')">' + p + '</button>';
+        }
+        html += '<button type="button" class="page-btn" ' + (currentPage >= totalPages ? 'disabled' : '') + ' onclick="wxhGoPage(' + (currentPage + 1) + ')">›</button>';
+        box.innerHTML = html;
+      }
+
+      function renderTable() {
+        var tbody = document.getElementById('wxhTableBody');
+        if (!tbody) return;
+        var list = getFilteredIndexes();
+        var totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        var start = (currentPage - 1) * pageSize;
+        var pageItems = list.slice(start, start + pageSize);
+        if (!pageItems.length) {
+          tbody.innerHTML = '<tr><td colspan="11" class="wxh-empty">暂无数据</td></tr>';
+        } else {
+          tbody.innerHTML = pageItems.map(function (i) {
+            var acc = accounts[i];
+            var userTags = acc.users.map(function (u) {
+              return '<span class="wxh-user-tag">' + escapeHtml(u) + '</span>';
+            }).join('');
+            var statusCell = acc.status === '已登录'
+              ? (acc.operator
+                  ? '<div class="wxh-operator">' + escapeHtml(acc.operator) + '</div><div class="wxh-operator-time">' + escapeHtml(acc.lastLogin) + '</div>'
+                  : '')
+              : '<span class="wxl-tag wxl-tag-red">未登录</span>';
+            var remarkHtml = '<span class="wxh-remark-text" title="' + escapeHtml(acc.remark) + '">' + escapeHtml(acc.remark) + '</span>' +
+                '<button type="button" class="wxh-remark-edit" title="编辑备注" onclick="wxhOpenRemarkModal(' + i + ')">✎</button>';
+            return '<tr data-acc="' + i + '">' +
+              '<td><span class="wxh-avatar-badge">' + escapeHtml(acc.avatar) + '</span></td>' +
+              '<td class="wxh-name-cell">' + escapeHtml(acc.name) + '</td>' +
+              '<td><div class="wxh-users">' + userTags + '</div></td>' +
+              '<td class="wxh-status-cell">' + statusCell + '</td>' +
+              '<td class="wxh-remark-cell">' + remarkHtml + '</td>' +
+              '<td>' + escapeHtml(acc.coupon) + '</td>' +
+              '<td>' + fmtMoney(acc.phoneBalance) + '</td>' +
+              '<td class="' + (Number(acc.planBalance) < 0 ? 'wxl-neg' : '') + '">' + fmtMoney(acc.planBalance) + '</td>' +
+              '<td>' + escapeHtml(acc.created) + '</td>' +
+              '<td>' + escapeHtml(acc.updated) + '</td>' +
+              '<td><div class="wxh-actions">' +
+                '<button type="button" class="btn btn-sm wxh-btn-enter" onclick="wxhEnterSystem(' + i + ')">进入系统<svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5H9.5V7.5M9.5 2.5L2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+                '<button type="button" class="btn btn-sm wxl-btn-detail" onclick="wxlOpenDetail(' + i + ')">登录详情</button>' +
+                '<button type="button" class="btn btn-sm wxh-btn-edit" onclick="wxhOpenEditModal(' + i + ')">编辑</button>' +
+                '<button type="button" class="btn btn-sm wxh-btn-unbind" onclick="wxhUnbind(' + i + ')">解绑</button>' +
+              '</div></td></tr>';
+          }).join('');
+        }
+        setText('wxhPageInfo', '共 ' + list.length + ' 条　每页 ' + pageSize + ' 条');
+        renderPagination(totalPages);
+        renderWxhSummary(list);
+      }
+
+      window.wxhQuery = function () {
+        filters.name = ((document.getElementById('wxhAccountSearch') || {}).value || '').trim();
+        filters.user = (document.getElementById('wxhUserFilter') || {}).value || '';
+        filters.operator = (document.getElementById('wxhOperatorFilter') || {}).value || '';
+        filters.status = (document.getElementById('wxhStatusFilter') || {}).value || '';
+        filters.remark = ((document.getElementById('wxhRemarkFilter') || {}).value || '').trim();
+        filters.loginDate = (document.getElementById('wxhLoginDateFilter') || {}).value || '';
+        currentPage = 1;
+        renderTable();
+      };
+
+      window.wxhResetFilter = function () {
+        ['wxhAccountSearch', 'wxhUserFilter', 'wxhOperatorFilter', 'wxhStatusFilter', 'wxhRemarkFilter', 'wxhLoginDateFilter'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        filters = { name: '', user: '', operator: '', status: '', remark: '', loginDate: '' };
+        currentPage = 1;
+        renderTable();
+      };
+
+      window.wxhGoPage = function (page) {
+        var totalPages = Math.max(1, Math.ceil(getFilteredIndexes().length / pageSize));
+        currentPage = Math.min(Math.max(1, page), totalPages);
+        renderTable();
+      };
+
+      function setModalOpen(open) {
+        ['wxhFormOverlay', 'wxhFormModal'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.classList.toggle('open', open);
+        });
+      }
+
+      var remarkIndex = -1;
+
+      function setRemarkModalOpen(open) {
+        ['wxhRemarkOverlay', 'wxhRemarkModal'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.classList.toggle('open', open);
+        });
+      }
+
+      window.wxhOpenRemarkModal = function (i) {
+        if (!accounts[i]) return;
+        remarkIndex = i;
+        setText('wxhRemarkTitle', '编辑备注 - ' + accounts[i].name);
+        document.getElementById('wxhRemarkInput').value = accounts[i].remark || '';
+        setRemarkModalOpen(true);
+        setTimeout(function () {
+          var el = document.getElementById('wxhRemarkInput');
+          if (el) { el.focus(); el.select(); }
+        }, 30);
+      };
+
+      window.wxhCloseRemarkModal = function () {
+        setRemarkModalOpen(false);
+        remarkIndex = -1;
+      };
+
+      window.wxhSaveRemarkModal = function () {
+        if (remarkIndex < 0 || !accounts[remarkIndex]) return;
+        var v = (document.getElementById('wxhRemarkInput').value || '').trim();
+        if (v !== (accounts[remarkIndex].remark || '')) {
+          accounts[remarkIndex].remark = v;
+          accounts[remarkIndex].updated = nowText();
+          wxhToast('备注已保存：' + accounts[remarkIndex].name);
+        }
+        wxhCloseRemarkModal();
+        renderTable();
+      };
+
+      function renderSelectedTags() {
+        var box = document.getElementById('wxhFormUserTags');
+        if (!box) return;
+        box.innerHTML = selectedUsers.map(function (u, idx) {
+          return '<span class="wxh-user-chip">' + escapeHtml(u) +
+            '<span class="wxh-chip-close" onclick="wxhRemoveUserTag(event, ' + idx + ')">×</span></span>';
+        }).join('') + '<span class="wxh-tag-add">+</span>';
+      }
+
+      function renderTagOptions() {
+        var box = document.getElementById('wxhTagOptions');
+        if (!box) return;
+        box.innerHTML = userOptions.map(function (u, idx) {
+          var picked = selectedUsers.indexOf(u) >= 0;
+          return '<div class="wxh-tag-option' + (picked ? ' picked' : '') + '" onclick="wxhPickUserOption(event, ' + idx + ')">' +
+            '<span>' + escapeHtml(u) + '</span>' + (picked ? '<span class="wxh-option-check">✓</span>' : '') + '</div>';
+        }).join('');
+      }
+
+      function closeTagOptions() {
+        tagOptionsOpen = false;
+        var box = document.getElementById('wxhTagOptions');
+        if (box) box.classList.remove('open');
+      }
+
+      window.wxhToggleTagOptions = function (ev) {
+        if (ev && ev.target && ev.target.classList.contains('wxh-chip-close')) return;
+        tagOptionsOpen = !tagOptionsOpen;
+        var box = document.getElementById('wxhTagOptions');
+        if (box) {
+          box.classList.toggle('open', tagOptionsOpen);
+          if (tagOptionsOpen) renderTagOptions();
+        }
+      };
+
+      window.wxhRemoveUserTag = function (ev, idx) {
+        if (ev) ev.stopPropagation();
+        selectedUsers.splice(idx, 1);
+        renderSelectedTags();
+        if (tagOptionsOpen) renderTagOptions();
+      };
+
+      window.wxhPickUserOption = function (ev, idx) {
+        if (ev) ev.stopPropagation();
+        var u = userOptions[idx];
+        if (!u) return;
+        if (selectedUsers.indexOf(u) < 0) selectedUsers.push(u);
+        renderSelectedTags();
+        renderTagOptions();
+      };
+
+      document.addEventListener('click', function (ev) {
+        if (!ev.target || !ev.target.closest || !ev.target.closest('#wxhTagSelect')) closeTagOptions();
+      });
+
+      function fillForm(acc) {
+        var isEdit = !!acc;
+        var nameRow = document.getElementById('wxhFormNameRow');
+        if (nameRow) nameRow.style.display = isEdit ? 'none' : '';
+        document.getElementById('wxhFormName').value = acc ? acc.name : '';
+        document.getElementById('wxhFormPhone').value = acc ? (acc.phone || '') : '';
+        document.getElementById('wxhFormWechat').value = acc ? (acc.wechat || '') : '';
+        document.getElementById('wxhFormRemark').value = acc ? (acc.remark || '') : '';
+        selectedUsers = acc && acc.users ? acc.users.slice() : [];
+        closeTagOptions();
+        renderSelectedTags();
+      }
+
+      window.wxhOpenCreateModal = function () {
+        formMode = 'create';
+        setText('wxhFormTitle', '新建加热号');
+        fillForm(null);
+        setModalOpen(true);
+        setTimeout(function () {
+          var input = document.getElementById('wxhFormName');
+          if (input) input.focus();
+        }, 30);
+      };
+
+      window.wxhOpenEditModal = function (index) {
+        var acc = accounts[index];
+        if (!acc) return;
+        currentIndex = index;
+        formMode = 'edit';
+        setText('wxhFormTitle', acc.name);
+        fillForm(acc);
+        setModalOpen(true);
+      };
+
+      window.wxhCloseFormModal = function () {
+        closeTagOptions();
+        setModalOpen(false);
+      };
+
+      window.wxhSubmitForm = function () {
+        var phone = (document.getElementById('wxhFormPhone').value || '').trim();
+        var wechat = (document.getElementById('wxhFormWechat').value || '').trim();
+        var remark = (document.getElementById('wxhFormRemark').value || '').trim();
+        var users = selectedUsers.slice();
+        var now = nowText();
+        if (formMode === 'create') {
+          var name = (document.getElementById('wxhFormName').value || '').trim();
+          if (!name) {
+            wxhToast('请输入账号名称');
+            return;
+          }
+          accounts.push({
+            name: name, avatar: name.slice(0, 1), phone: phone, wechat: wechat,
+            users: users, remark: remark, balance: '0', coupon: '0', created: now, updated: now
+          });
+          currentIndex = accounts.length - 1;
+          renderTable();
+          wxhCloseFormModal();
+          wxhToast('新建加热号成功：' + name);
+        } else {
+          var acc = accounts[currentIndex];
+          if (!acc) return;
+          acc.phone = phone;
+          acc.wechat = wechat;
+          acc.users = users;
+          acc.remark = remark;
+          acc.updated = now;
+          renderTable();
+          wxhCloseFormModal();
+          wxhToast('加热号信息已更新：' + acc.name);
+        }
+      };
+
+      function wxhToast(msg) {
+        try {
+          if (typeof showAiToast === 'function') {
+            showAiToast(msg);
+            return;
+          }
+        } catch (e) {}
+        alert(msg);
+      }
+
+      window.wxhEnterSystem = function (index) {
+        var acc = accounts[index] || accounts[0];
+        wxhToast('正在进入「' + acc.name + '」的视频号加热系统（原型演示）');
+      };
+
+      window.wxhUnbind = function (index) {
+        var acc = accounts[index] || accounts[0];
+        wxhToast('解绑视频号：' + acc.name + '（原型演示）');
+      };
+
+      /* ===== 登录详情抽屉 ===== */
+      window.wxlOpenDetail = function (i) {
+        var acc = accounts[i];
+        if (!acc) return;
+        setText('wxlDetailTitle', acc.name);
+        var tbody = document.getElementById('wxlDetailBody');
+        var empty = document.getElementById('wxlDetailEmpty');
+        if (!acc.operators || !acc.operators.length) {
+          if (tbody) tbody.innerHTML = '';
+          if (empty) empty.style.display = 'flex';
+        } else {
+          if (empty) empty.style.display = 'none';
+          if (tbody) {
+            tbody.innerHTML = acc.operators.map(function (o) {
+              return '<tr><td>' + escapeHtml(o.name) + '</td>' +
+                '<td><span class="wxl-tag wxl-tag-green">' + escapeHtml(o.status) + '</span></td>' +
+                '<td>' + escapeHtml(o.expire) + '</td>' +
+                '<td>' + escapeHtml(o.lastLogin) + '</td></tr>';
+            }).join('');
+          }
+        }
+        ['wxlDetailOverlay', 'wxlDetailDrawer'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.classList.add('open');
+        });
+      };
+
+      window.wxlCloseDetail = function () {
+        ['wxlDetailOverlay', 'wxlDetailDrawer'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.classList.remove('open');
+        });
+      };
+
+      renderTable();
+    })();
+  </script>
+
+  <script>
+    /* ===== 腾讯-视频号 · 内容号管理 ===== */
+    (function () {
+      var rows = [
+        { name: '梁豆追剧', avatar: '😎', owner: '沐初', agentId: '', tag: '端原生IAA', rate: '1' },
+        { name: '洋洋子短剧', avatar: '👧', owner: '般若', agentId: '1256', tag: '端原生IAA', rate: '1' },
+        { name: '麦兮爱追剧', avatar: '🐰', owner: '月槐', agentId: '', tag: '官方小程序IAA', rate: '1' },
+        { name: '一月推剧', avatar: '👩', owner: '沐初', agentId: '', tag: '官方小程序IAA', rate: '1' },
+        { name: '云夏爱看剧', avatar: '🐱', owner: '芯草', agentId: '129738', tag: '官方小程序IAA', rate: '1' },
+        { name: '麦吉剧场', avatar: '🎬', owner: '霜明', agentId: '', tag: '端剧集加热账号', rate: '1' },
+        { name: '时时追剧大王', avatar: '👦', owner: '', agentId: '', tag: '', rate: '1' },
+        { name: '60渣渣辉玩游戏', avatar: '🎮', owner: '芯草', agentId: '', tag: '官方小程序IAA', rate: '1' }
+      ];
+      var extraNames = ['橙子短剧', '锤姐短剧1号', '阿正爱短剧', '好彩婆588', 'VIVI刷剧', '质感短剧', '恒姐爱短剧', '笨蛋追剧', '牛牛天天看到', '月姐追剧', '盲盒短剧', '胖爷短剧', '夜空剧场', '小满追剧', '十七短剧', '南风剧场', '白桃短剧', '青禾剧场', '一只鱼短剧', '三千剧场', '米粒短剧', '七爷剧场', '花间短剧', '红豆剧场', '山海短剧', '梧桐剧场'];
+      var ownerPool = ['沐初', '般若', '月槐', '芯草', '霜明', ''];
+      var tagPool = ['端原生IAA', '官方小程序IAA', '端剧集加热账号'];
+      extraNames.forEach(function (n, k) {
+        rows.push({
+          name: n, avatar: n.slice(0, 1), owner: ownerPool[k % ownerPool.length],
+          agentId: k % 3 === 0 ? String(1256 + k) : '', tag: tagPool[k % tagPool.length], rate: '1'
+        });
+      });
+
+      var filters = { owner: '', name: '', tag: '' };
+      var pageSize = 15;
+      var currentPage = 1;
+      var checked = {};
+
+      function setText(id, value) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      window.wxcToast = function (msg) {
+        try {
+          if (typeof showAiToast === 'function') {
+            showAiToast(msg);
+            return;
+          }
+        } catch (e) {}
+        alert(msg);
+      };
+
+      function getFilteredIndexes() {
+        var nameKw = filters.name.toLowerCase();
+        return rows.map(function (r, i) { return i; }).filter(function (i) {
+          var r = rows[i];
+          if (filters.owner && r.owner !== filters.owner) return false;
+          if (filters.tag && r.tag !== filters.tag) return false;
+          if (nameKw && r.name.toLowerCase().indexOf(nameKw) < 0) return false;
+          return true;
+        });
+      }
+
+      function checkedCount() {
+        return Object.keys(checked).filter(function (k) { return checked[k]; }).length;
+      }
+
+      function syncBatchState(pageItems) {
+        var btn = document.getElementById('wxcBatchTagBtn');
+        if (btn) btn.disabled = checkedCount() === 0;
+        var all = document.getElementById('wxcCheckAll');
+        if (all) {
+          all.checked = pageItems.length > 0 && pageItems.every(function (i) { return checked[i]; });
+        }
+      }
+
+      function renderPagination(totalPages) {
+        var box = document.getElementById('wxcPageBtns');
+        if (!box) return;
+        var pages = [];
+        for (var p = 1; p <= totalPages; p++) pages.push(p);
+        var html = '<button type="button" class="page-btn" ' + (currentPage <= 1 ? 'disabled' : '') + ' onclick="wxcGoPage(' + (currentPage - 1) + ')">‹</button>';
+        pages.forEach(function (p) {
+          html += '<button type="button" class="page-btn' + (p === currentPage ? ' active' : '') + '" onclick="wxcGoPage(' + p + ')">' + p + '</button>';
+        });
+        html += '<button type="button" class="page-btn" ' + (currentPage >= totalPages ? 'disabled' : '') + ' onclick="wxcGoPage(' + (currentPage + 1) + ')">›</button>';
+        box.innerHTML = html;
+      }
+
+      function renderTable() {
+        var tbody = document.getElementById('wxcTableBody');
+        if (!tbody) return;
+        var list = getFilteredIndexes();
+        var totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        var start = (currentPage - 1) * pageSize;
+        var pageItems = list.slice(start, start + pageSize);
+        if (!pageItems.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="wxc-empty">暂无数据</td></tr>';
+        } else {
+          tbody.innerHTML = pageItems.map(function (i) {
+            var r = rows[i];
+            var ownerHtml = r.owner
+              ? escapeHtml(r.owner)
+              : '<span class="wxc-tag-unbound">未绑定</span><span class="wxc-tag-visible">全员可见</span>';
+            var agentText = r.agentId ? escapeHtml(r.agentId) : (r.owner ? '' : '-');
+            return '<tr>' +
+              '<td class="wxc-check-col"><input type="checkbox" ' + (checked[i] ? 'checked' : '') + ' onchange="wxcToggleRow(' + i + ', this.checked)" /></td>' +
+              '<td><span class="wxc-avatar">' + escapeHtml(r.avatar) + '</span></td>' +
+              '<td class="wxc-name-cell">' + escapeHtml(r.name) + '</td>' +
+              '<td>' + ownerHtml + '</td>' +
+              '<td>' + agentText + '</td>' +
+              '<td>' + escapeHtml(r.tag) + '</td>' +
+              '<td>' + escapeHtml(r.rate) + '</td>' +
+              '<td><div class="wxc-actions">' +
+                '<button type="button" class="btn btn-sm wxc-btn-rate" onclick="wxcEditRate(' + i + ')">修改利率</button>' +
+                '<button type="button" class="btn btn-sm wxc-btn-bind" onclick="wxcEditBind(' + i + ')">修改绑定</button>' +
+                '<button type="button" class="btn btn-sm wxc-btn-ghost" onclick="wxcViewLogs(' + i + ')">变更日志</button>' +
+                '<button type="button" class="btn btn-sm wxc-btn-ghost" onclick="wxcEditTags(' + i + ')">编辑标签</button>' +
+              '</div></td></tr>';
+          }).join('');
+        }
+        setText('wxcPageInfo', '共 ' + list.length + ' 项');
+        renderPagination(totalPages);
+        syncBatchState(pageItems);
+      }
+
+      window.wxcQuery = function () {
+        filters.owner = (document.getElementById('wxcOwnerFilter') || {}).value || '';
+        filters.name = ((document.getElementById('wxcNameSearch') || {}).value || '').trim();
+        filters.tag = (document.getElementById('wxcTagFilter') || {}).value || '';
+        currentPage = 1;
+        renderTable();
+      };
+
+      window.wxcGoPage = function (page) {
+        var totalPages = Math.max(1, Math.ceil(getFilteredIndexes().length / pageSize));
+        currentPage = Math.min(Math.max(1, page), totalPages);
+        renderTable();
+      };
+
+      window.wxcChangePageSize = function () {
+        pageSize = Number((document.getElementById('wxcPageSize') || {}).value) || 15;
+        currentPage = 1;
+        renderTable();
+      };
+
+      window.wxcToggleRow = function (i, val) {
+        checked[i] = !!val;
+        renderTable();
+      };
+
+      window.wxcToggleAll = function (val) {
+        var list = getFilteredIndexes();
+        var start = (currentPage - 1) * pageSize;
+        list.slice(start, start + pageSize).forEach(function (i) { checked[i] = !!val; });
+        renderTable();
+      };
+
+      window.wxcBindUsers = function () {
+        var n = checkedCount();
+        if (!n) {
+          wxcToast('请先勾选需要绑定用户的内容号');
+          return;
+        }
+        wxcToast('为 ' + n + ' 个内容号绑定用户（原型演示）');
+      };
+
+      window.wxcBatchSetTag = function () {
+        var n = checkedCount();
+        if (!n) return;
+        wxcToast('批量设置标签：已选 ' + n + ' 个内容号（原型演示）');
+      };
+
+      window.wxcEditRate = function (i) {
+        wxcToast('修改利率：' + rows[i].name + '（当前自然流利率 ' + rows[i].rate + '，原型演示）');
+      };
+      window.wxcEditBind = function (i) {
+        wxcToast('修改绑定：' + rows[i].name + '（原型演示）');
+      };
+      window.wxcViewLogs = function (i) {
+        wxcToast('变更日志：' + rows[i].name + '（原型演示）');
+      };
+      window.wxcEditTags = function (i) {
+        wxcToast('编辑标签：' + rows[i].name + '（原型演示）');
+      };
+
+      renderTable();
+    })();
+  </script>
+
+  <script>
+    /* ===== 腾讯-视频号 · 官方小程序 ===== */
+    (function () {
+      var rows = [
+        { name: '珂雪短剧', appId: 'wx370ff459c0cb44df', secret: '5b5a9e12c5a6d294a49b4277aeaf0d11', owner: '' },
+        { name: '佩玖短剧', appId: 'wx8a7553a5291382bb', secret: 'f3da2145d357a75299c83f1b8b43c2a7', owner: '' },
+        { name: '若玄短剧', appId: 'wx4acbbae76d4e2ab9', secret: 'aab08d2fa532fb18c30640bf3099e5cc', owner: '' },
+        { name: '斐语短剧', appId: 'wx2bc978319955ab60', secret: '47d99e03cb91921cd39401a1948d7bfe', owner: '' },
+        { name: '洛苏短剧', appId: 'wx913e9115e4d65995', secret: '8fd52c7140616da5c7f84cf75618aa29', owner: '' },
+        { name: '苓羽短剧', appId: 'wx4567348766bf3320', secret: '8e6c1ab9b631aa6922a95d34a61a07d3', owner: '' },
+        { name: '默守短剧', appId: 'wx82855007a7ca0aba', secret: '10d34e22c2463a3e18aa06da058812c4', owner: '' }
+      ];
+      var extraNames = ['橙子剧场', '南风短剧', '白桃短剧', '青禾剧场', '一只鱼短剧', '三千剧场', '米粒短剧', '七爷剧场', '花间短剧', '红豆剧场', '山海短剧', '梧桐剧场', '千夏短剧', '星野剧场'];
+      var ownerPool = ['', '', '', '', '沐初', '般若', '月槐', '芯草', '霜明'];
+      function randHex(n) {
+        var s = '';
+        for (var k = 0; k < n; k++) s += '0123456789abcdef'[Math.floor(Math.random() * 16)];
+        return s;
+      }
+      extraNames.forEach(function (n, k) {
+        rows.push({
+          name: n,
+          appId: 'wx' + randHex(16),
+          secret: randHex(32),
+          owner: ownerPool[k % ownerPool.length]
+        });
+      });
+
+      var filterAppId = '';
+      var pageSize = 10;
+      var currentPage = 1;
+      var currentIndex = -1;
+
+      function setText(id, value) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function maskSecret(secret) {
+        secret = String(secret || '');
+        if (secret.length <= 11) return secret;
+        return secret.slice(0, 3) + '********' + secret.slice(-20);
+      }
+
+      window.wxmToast = function (msg) {
+        try {
+          if (typeof showAiToast === 'function') {
+            showAiToast(msg);
+            return;
+          }
+        } catch (e) {}
+        alert(msg);
+      };
+
+      function getFilteredIndexes() {
+        var kw = filterAppId.toLowerCase();
+        return rows.map(function (r, i) { return i; }).filter(function (i) {
+          if (!kw) return true;
+          return rows[i].appId.toLowerCase().indexOf(kw) >= 0;
+        });
+      }
+
+      function renderPagination(totalPages) {
+        var box = document.getElementById('wxmPageBtns');
+        if (!box) return;
+        var html = '<button type="button" class="page-btn" ' + (currentPage <= 1 ? 'disabled' : '') + ' onclick="wxmGoPage(' + (currentPage - 1) + ')">‹</button>';
+        for (var p = 1; p <= totalPages; p++) {
+          html += '<button type="button" class="page-btn' + (p === currentPage ? ' active' : '') + '" onclick="wxmGoPage(' + p + ')">' + p + '</button>';
+        }
+        html += '<button type="button" class="page-btn" ' + (currentPage >= totalPages ? 'disabled' : '') + ' onclick="wxmGoPage(' + (currentPage + 1) + ')">›</button>';
+        box.innerHTML = html;
+      }
+
+      function renderTable() {
+        var tbody = document.getElementById('wxmTableBody');
+        if (!tbody) return;
+        var list = getFilteredIndexes();
+        var totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        var start = (currentPage - 1) * pageSize;
+        var pageItems = list.slice(start, start + pageSize);
+        if (!pageItems.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="wxm-empty">暂无数据</td></tr>';
+        } else {
+          tbody.innerHTML = pageItems.map(function (i) {
+            var r = rows[i];
+            var ownerHtml = r.owner ? escapeHtml(r.owner) : '<span class="wxm-unbound">未关联</span>';
+            return '<tr>' +
+              '<td class="wxm-name-cell">' + escapeHtml(r.name) + '</td>' +
+              '<td>' + escapeHtml(r.appId) + '</td>' +
+              '<td class="wxm-secret">' + escapeHtml(maskSecret(r.secret)) + '</td>' +
+              '<td>' + ownerHtml + '</td>' +
+              '<td><button type="button" class="btn btn-sm wxm-btn-edit" onclick="wxmOpenEditModal(' + i + ')">编辑</button></td></tr>';
+          }).join('');
+        }
+        setText('wxmPageInfo', '共 ' + list.length + ' 项');
+        renderPagination(totalPages);
+      }
+
+      window.wxmQuery = function () {
+        filterAppId = ((document.getElementById('wxmAppIdSearch') || {}).value || '').trim();
+        currentPage = 1;
+        renderTable();
+      };
+
+      window.wxmGoPage = function (page) {
+        var totalPages = Math.max(1, Math.ceil(getFilteredIndexes().length / pageSize));
+        currentPage = Math.min(Math.max(1, page), totalPages);
+        renderTable();
+      };
+
+      function setModalOpen(open) {
+        ['wxmFormOverlay', 'wxmFormModal'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.classList.toggle('open', open);
+        });
+      }
+
+      function fillForm(r) {
+        document.getElementById('wxmFormName').value = r ? r.name : '';
+        document.getElementById('wxmFormAppId').value = r ? r.appId : '';
+        document.getElementById('wxmFormSecret').value = r ? r.secret : '';
+        document.getElementById('wxmFormOwner').value = r ? (r.owner || '') : '';
+      }
+
+      window.wxmOpenCreateModal = function () {
+        currentIndex = -1;
+        setText('wxmFormTitle', '新增小程序');
+        fillForm(null);
+        setModalOpen(true);
+        setTimeout(function () {
+          var input = document.getElementById('wxmFormName');
+          if (input) input.focus();
+        }, 30);
+      };
+
+      window.wxmOpenEditModal = function (i) {
+        if (!rows[i]) return;
+        currentIndex = i;
+        setText('wxmFormTitle', '编辑小程序');
+        fillForm(rows[i]);
+        setModalOpen(true);
+      };
+
+      window.wxmCloseFormModal = function () {
+        setModalOpen(false);
+      };
+
+      window.wxmSubmitForm = function () {
+        var name = (document.getElementById('wxmFormName').value || '').trim();
+        var appId = (document.getElementById('wxmFormAppId').value || '').trim();
+        var secret = (document.getElementById('wxmFormSecret').value || '').trim();
+        var owner = (document.getElementById('wxmFormOwner').value || '').trim();
+        if (!name) { wxmToast('请输入小程序名称'); return; }
+        if (!appId) { wxmToast('请输入小程序id'); return; }
+        if (!secret) { wxmToast('请输入小程序密钥'); return; }
+        if (!owner) { wxmToast('请选择关联人'); return; }
+        if (currentIndex < 0) {
+          rows.push({ name: name, appId: appId, secret: secret, owner: owner });
+          wxmToast('新增小程序成功：' + name);
+        } else {
+          var r = rows[currentIndex];
+          r.name = name; r.appId = appId; r.secret = secret; r.owner = owner;
+          wxmToast('小程序信息已保存：' + name);
+        }
+        renderTable();
+        wxmCloseFormModal();
+      };
+
+      renderTable();
+    })();
+  </script>
+
+  <script>
+    /* ===== 腾讯-视频号 · 平台账号 ===== */
+    (function () {
+      var rows = [
+        { id: 1, username: '0122@maiyawx.com', platform: '麦芽', status: '正常', created: '2025-09-02 10:24:17' },
+        { id: 2, username: '0183@maiyawx.com', platform: '番茄', status: '正常', created: '2025-11-11 17:58:39' },
+        { id: 3, username: '0210@maiyawx.com', platform: '点众', status: '正常', created: '2026-01-08 09:41:52' },
+        { id: 4, username: '0335@maiyawx.com', platform: '麦芽', status: '禁用', created: '2026-03-19 14:07:30' },
+        { id: 5, username: '0408@maiyawx.com', platform: '九州', status: '正常', created: '2026-05-27 16:33:05' },
+        { id: 6, username: '0521@maiyawx.com', platform: '番茄', status: '正常', created: '2026-08-14 11:12:48' },
+        { id: 7, username: '0666@maiyawx.com', platform: '麦芽', status: '正常', created: '2026-10-30 08:56:21' }
+      ];
+      var pwdStore = {};
+      var filters = { platform: '', name: '' };
+      var pageSize = 10;
+      var currentPage = 1;
+      var currentIndex = -1;
+
+      function setText(id, value) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      window.wxaToast = function (msg) {
+        try {
+          if (typeof showAiToast === 'function') {
+            showAiToast(msg);
+            return;
+          }
+        } catch (e) {}
+        alert(msg);
+      };
+
+      function getFilteredIndexes() {
+        var nameKw = filters.name.toLowerCase();
+        return rows.map(function (r, i) { return i; }).filter(function (i) {
+          var r = rows[i];
+          if (filters.platform && r.platform !== filters.platform) return false;
+          if (nameKw && r.username.toLowerCase().indexOf(nameKw) < 0) return false;
+          return true;
+        });
+      }
+
+      function renderPagination(totalPages) {
+        var box = document.getElementById('wxaPageBtns');
+        if (!box) return;
+        var html = '<button type="button" class="page-btn" ' + (currentPage <= 1 ? 'disabled' : '') + ' onclick="wxaGoPage(' + (currentPage - 1) + ')">‹</button>';
+        for (var p = 1; p <= totalPages; p++) {
+          html += '<button type="button" class="page-btn' + (p === currentPage ? ' active' : '') + '" onclick="wxaGoPage(' + p + ')">' + p + '</button>';
+        }
+        html += '<button type="button" class="page-btn" ' + (currentPage >= totalPages ? 'disabled' : '') + ' onclick="wxaGoPage(' + (currentPage + 1) + ')">›</button>';
+        box.innerHTML = html;
+      }
+
+      function renderTable() {
+        var tbody = document.getElementById('wxaTableBody');
+        if (!tbody) return;
+        var list = getFilteredIndexes();
+        var totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        var start = (currentPage - 1) * pageSize;
+        var pageItems = list.slice(start, start + pageSize);
+        if (!pageItems.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="wxa-empty">暂无数据</td></tr>';
+        } else {
+          tbody.innerHTML = pageItems.map(function (i) {
+            var r = rows[i];
+            var statusHtml = r.status === '正常'
+              ? '<span class="wxa-tag wxa-tag-green">正常</span>'
+              : '<span class="wxa-tag wxa-tag-red">禁用</span>';
+            return '<tr>' +
+              '<td>' + escapeHtml(r.id) + '</td>' +
+              '<td class="wxa-name-cell">' + escapeHtml(r.username) + '</td>' +
+              '<td>' + escapeHtml(r.platform) + '</td>' +
+              '<td>' + statusHtml + '</td>' +
+              '<td>' + escapeHtml(r.created) + '</td>' +
+              '<td><div class="wxa-actions">' +
+                '<button type="button" class="btn btn-sm wxa-btn-edit" onclick="wxaOpenEditModal(' + i + ')">编辑</button>' +
+                '<button type="button" class="btn btn-sm wxa-btn-del" onclick="wxaDeleteRow(' + i + ')">删除</button>' +
+              '</div></td></tr>';
+          }).join('');
+        }
+        setText('wxaPageInfo', '共 ' + list.length + ' 项');
+        renderPagination(totalPages);
+      }
+
+      window.wxaQuery = function () {
+        filters.platform = (document.getElementById('wxaPlatformFilter') || {}).value || '';
+        filters.name = ((document.getElementById('wxaNameSearch') || {}).value || '').trim();
+        currentPage = 1;
+        renderTable();
+      };
+
+      window.wxaResetFilter = function () {
+        var pf = document.getElementById('wxaPlatformFilter');
+        var nf = document.getElementById('wxaNameSearch');
+        if (pf) pf.value = '';
+        if (nf) nf.value = '';
+        filters = { platform: '', name: '' };
+        currentPage = 1;
+        renderTable();
+      };
+
+      window.wxaGoPage = function (page) {
+        var totalPages = Math.max(1, Math.ceil(getFilteredIndexes().length / pageSize));
+        currentPage = Math.min(Math.max(1, page), totalPages);
+        renderTable();
+      };
+
+      window.wxaDeleteRow = function (i) {
+        var r = rows[i];
+        if (!r) return;
+        rows.splice(i, 1);
+        renderTable();
+        wxaToast('已删除：' + r.username + '（原型演示）');
+      };
+
+      function setModalOpen(open) {
+        ['wxaFormOverlay', 'wxaFormModal'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.classList.toggle('open', open);
+        });
+      }
+
+      window.wxaSyncCount = function (inputId, countId, max) {
+        var input = document.getElementById(inputId);
+        var count = document.getElementById(countId);
+        if (input && count) count.textContent = (input.value || '').length + '/' + max;
+      };
+
+      window.wxaTogglePwd = function () {
+        var input = document.getElementById('wxaFormPassword');
+        if (!input) return;
+        input.type = input.type === 'password' ? 'text' : 'password';
+      };
+
+      function resetCounts() {
+        setText('wxaCountUser', '0/50');
+        setText('wxaCountPwd', '0/50');
+        setText('wxaCountApi', '0/300');
+      }
+
+      function fillForm(r, idx) {
+        document.getElementById('wxaFormPlatform').value = r ? r.platform : '麦芽';
+        document.getElementById('wxaFormUsername').value = r ? r.username : '';
+        document.getElementById('wxaFormPassword').value = r ? (pwdStore[idx] || '') : '';
+        document.getElementById('wxaFormApiKey').value = r ? (pwdStore['api_' + idx] || '') : '';
+        resetCounts();
+        wxaSyncCount('wxaFormUsername', 'wxaCountUser', 50);
+        wxaSyncCount('wxaFormPassword', 'wxaCountPwd', 50);
+        wxaSyncCount('wxaFormApiKey', 'wxaCountApi', 300);
+      }
+
+      window.wxaOpenCreateModal = function () {
+        currentIndex = -1;
+        setText('wxaFormTitle', '新增账号');
+        fillForm(null, -1);
+        setModalOpen(true);
+        setTimeout(function () {
+          var input = document.getElementById('wxaFormUsername');
+          if (input) input.focus();
+        }, 30);
+      };
+
+      window.wxaOpenEditModal = function (i) {
+        if (!rows[i]) return;
+        currentIndex = i;
+        setText('wxaFormTitle', '编辑账号');
+        fillForm(rows[i], i);
+        setModalOpen(true);
+      };
+
+      window.wxaCloseFormModal = function () {
+        setModalOpen(false);
+      };
+
+      window.wxaSubmitForm = function () {
+        var platform = (document.getElementById('wxaFormPlatform').value || '').trim();
+        var username = (document.getElementById('wxaFormUsername').value || '').trim();
+        var password = document.getElementById('wxaFormPassword').value || '';
+        var apiKey = (document.getElementById('wxaFormApiKey').value || '').trim();
+        if (!platform) { wxaToast('请选择平台'); return; }
+        if (!username) { wxaToast('请输入用户名'); return; }
+        if (!password) { wxaToast('请输入密码'); return; }
+        if (!apiKey) { wxaToast('请输入api密匙'); return; }
+        if (currentIndex < 0) {
+          var maxId = rows.reduce(function (m, r) { return Math.max(m, Number(r.id) || 0); }, 0);
+          rows.push({ id: maxId + 1, username: username, platform: platform, status: '正常', created: new Date().toISOString().slice(0, 19).replace('T', ' ') });
+          pwdStore[rows.length - 1] = password;
+          pwdStore['api_' + (rows.length - 1)] = apiKey;
+          wxaToast('新增账号成功：' + username);
+        } else {
+          var r = rows[currentIndex];
+          r.platform = platform;
+          r.username = username;
+          pwdStore[currentIndex] = password;
+          pwdStore['api_' + currentIndex] = apiKey;
+          wxaToast('账号信息已保存：' + username);
+        }
+        renderTable();
+        wxaCloseFormModal();
+      };
+
+      renderTable();
+    })();
+  </script>
 
   </body>
 </html>
