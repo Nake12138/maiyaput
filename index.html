@@ -23049,7 +23049,7 @@
                 '<button type="button" class="btn btn-sm wxh-btn-enter" onclick="wxhEnterSystem(' + i + ')">进入系统<svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5H9.5V7.5M9.5 2.5L2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
                 '<button type="button" class="btn btn-sm wxl-btn-detail" onclick="wxlOpenDetail(' + i + ')">登录详情</button>' +
                 '<button type="button" class="btn btn-sm wxh-btn-edit" onclick="wxhOpenEditModal(' + i + ')">编辑</button>' +
-                '<button type="button" class="btn btn-sm wxh-btn-unbind" onclick="wxhUnbind(' + i + ')">解绑</button>' +
+                '<button type="button" class="btn btn-sm wxh-btn-unbind" onclick="wxhUnbind(' + i + ')">删除</button>' +
               '</div></td></tr>';
           }).join('');
         }
@@ -23275,7 +23275,7 @@
 
       window.wxhUnbind = function (index) {
         var acc = accounts[index] || accounts[0];
-        wxhToast('解绑视频号：' + acc.name + '（原型演示）');
+        wxhToast('删除加热号：' + acc.name + '（原型演示）');
       };
 
       /* ===== 登录详情抽屉 ===== */
